@@ -1,0 +1,7 @@
+{
+  "forecast_min_periods_for_temporal_split": 5,
+  "exploration_min_entities": 30,
+  "exploration_min_features": 2,
+  "source_policy": "data.gov.ma uniquement",
+  "note": "Seuils conservateurs de gouvernance du projet, pas des règles statistiques universelles."
+}

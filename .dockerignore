@@ -1,0 +1,16 @@
+.git
+.venv
+.env
+work
+outputs
+docs/*
+!docs/jalon_02_audit_donnees/
+docs/jalon_02_audit_donnees/*
+!docs/jalon_02_audit_donnees/01_INVENTAIRE_SOURCES.csv
+data/*
+!data/mlops/
+data/mlops/*
+!data/mlops/observations.csv
+.dvc
+.pytest_cache
+**/__pycache__

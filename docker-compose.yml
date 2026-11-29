@@ -1,0 +1,119 @@
+name: beyond-numbers
+
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: mei_admin
+      POSTGRES_DB: ${MEI_DB_NAME:-mei}
+      POSTGRES_PASSWORD: ${MEI_DB_ADMIN_PASSWORD:?Set MEI_DB_ADMIN_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:${MEI_DB_PORT:-55432}:5432"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  migrate:
+    build: .
+    command: ["python", "-m", "app.migrate"]
+    environment: &migration_database
+      MEI_DB_HOST: postgres
+      MEI_DB_PORT: "5432"
+      MEI_DB_USER: mei_reader
+      MEI_DB_NAME: ${MEI_DB_NAME:-mei}
+      MEI_DB_PASSWORD: ${MEI_DB_READER_PASSWORD:?Set MEI_DB_READER_PASSWORD in .env}
+      MEI_DB_READER_PASSWORD: ${MEI_DB_READER_PASSWORD:?Set MEI_DB_READER_PASSWORD in .env}
+      MEI_DB_ADMIN_USER: mei_admin
+      MEI_DB_ADMIN_PASSWORD: ${MEI_DB_ADMIN_PASSWORD:?Set MEI_DB_ADMIN_PASSWORD in .env}
+      MEI_DB_PIPELINE_USER: mei_writer
+      MEI_DB_PIPELINE_PASSWORD: ${MEI_DB_PIPELINE_PASSWORD:?Set MEI_DB_PIPELINE_PASSWORD in .env}
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  backend:
+    build: .
+    command: ["python", "-m", "uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      MEI_DB_HOST: postgres
+      MEI_DB_PORT: "5432"
+      MEI_DB_USER: mei_reader
+      MEI_DB_NAME: ${MEI_DB_NAME:-mei}
+      MEI_DB_PASSWORD: ${MEI_DB_READER_PASSWORD:?Set MEI_DB_READER_PASSWORD in .env}
+      MEI_LLM_PROVIDER: ${MEI_LLM_PROVIDER:-ollama}
+      MEI_LLM_BASE_URL: ${MEI_LLM_BASE_URL:-http://host.docker.internal:11434}
+      MEI_LLM_MODEL: ${MEI_LLM_MODEL:-qwen2.5:7b}
+      MEI_RAG_INDEX_PATH: outputs/rag/index.joblib
+    volumes:
+      - ./data:/opt/mei/data:ro
+      - ./outputs:/opt/mei/outputs:ro
+    ports:
+      - "127.0.0.1:${MEI_API_PORT:-8003}:8000"
+    restart: unless-stopped
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=4).close()"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  frontend:
+    build: .
+    command: ["python", "-m", "streamlit", "run", "frontend/home.py", "--server.address=0.0.0.0", "--server.port=8501", "--server.headless=true", "--browser.gatherUsageStats=false"]
+    environment:
+      MEI_BACKEND_URL: http://backend:8000
+      MEI_DB_HOST: postgres
+      MEI_DB_PORT: "5432"
+      MEI_DB_USER: mei_reader
+      MEI_DB_NAME: ${MEI_DB_NAME:-mei}
+      MEI_DB_PASSWORD: ${MEI_DB_READER_PASSWORD:?Set MEI_DB_READER_PASSWORD in .env}
+      MEI_LLM_PROVIDER: ${MEI_LLM_PROVIDER:-ollama}
+      MEI_LLM_BASE_URL: ${MEI_LLM_BASE_URL:-http://host.docker.internal:11434}
+      MEI_LLM_MODEL: ${MEI_LLM_MODEL:-qwen2.5:7b}
+      MEI_RAG_INDEX_PATH: outputs/rag/index.joblib
+      PYTHONPATH: /opt/mei
+    volumes:
+      - ./data:/opt/mei/data:ro
+      - ./outputs:/opt/mei/outputs:ro
+    ports:
+      - "127.0.0.1:${MEI_UI_PORT:-8503}:8501"
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8501/_stcore/health', timeout=4).close()"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  pipeline:
+    build: .
+    profiles: ["pipeline"]
+    command: ["python", "-m", "app.data_pipeline.flow"]
+    environment:
+      MEI_DB_HOST: postgres
+      MEI_DB_PORT: "5432"
+      MEI_DB_USER: mei_reader
+      MEI_DB_NAME: ${MEI_DB_NAME:-mei}
+      MEI_DB_PASSWORD: ${MEI_DB_READER_PASSWORD:?Set MEI_DB_READER_PASSWORD in .env}
+      MEI_DB_PIPELINE_USER: mei_writer
+      MEI_DB_PIPELINE_PASSWORD: ${MEI_DB_PIPELINE_PASSWORD:?Set MEI_DB_PIPELINE_PASSWORD in .env}
+      PREFECT_SERVER_ANALYTICS_ENABLED: "false"
+      PREFECT_HOME: /opt/mei/work/prefect
+    volumes:
+      - ./data:/opt/mei/data
+      - ./work/prefect:/opt/mei/work/prefect
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+volumes:
+  pgdata:

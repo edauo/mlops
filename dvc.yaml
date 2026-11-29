@@ -1,0 +1,31 @@
+stages:
+  ml_feasibility:
+    cmd: .\.venv\Scripts\python.exe -m app.mlops.cli --input data/mlops/observations.csv --output outputs/mlops/assessment.json --policy configs/jalon_07_ml.json
+    deps:
+      - app/mlops/assessment.py
+      - app/mlops/workflow.py
+      - app/mlops/cli.py
+      - app/mlops/snapshot.py
+      - data/mlops/observations.csv
+      - configs/jalon_07_ml.json
+      - pyproject.toml
+      - requirements-win-py314.lock
+    metrics:
+      - outputs/mlops/assessment.json
+  rag_corpus:
+    cmd: .\.venv\Scripts\python.exe -m app.assistant.rag build-corpus --input data/mlops/observations.csv --output data/rag/corpus.jsonl
+    deps:
+      - app/assistant/rag.py
+      - app/mlops/snapshot.py
+      - data/mlops/observations.csv
+    outs:
+      - data/rag/corpus.jsonl
+  rag_index:
+    cmd: .\.venv\Scripts\python.exe -m app.assistant.rag build-index --input data/rag/corpus.jsonl --output outputs/rag/index.joblib
+    deps:
+      - app/assistant/rag.py
+      - data/rag/corpus.jsonl
+      - pyproject.toml
+      - requirements-win-py314.lock
+    outs:
+      - outputs/rag/index.joblib

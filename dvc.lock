@@ -1,0 +1,90 @@
+schema: '2.0'
+stages:
+  ml_feasibility:
+    cmd: .\.venv\Scripts\python.exe -m app.mlops.cli --input 
+      data/mlops/observations.csv --output outputs/mlops/assessment.json 
+      --policy configs/jalon_07_ml.json
+    deps:
+    - path: app/mlops/assessment.py
+      hash: md5
+      md5: 49b18dc33ca073da7d29a7a568d016e2
+      size: 5935
+    - path: app/mlops/cli.py
+      hash: md5
+      md5: 2927cff77ae67bc0a966ca35654052c4
+      size: 1059
+    - path: app/mlops/snapshot.py
+      hash: md5
+      md5: 35aa7314d8865ae26c8c1d2573395746
+      size: 2774
+    - path: app/mlops/workflow.py
+      hash: md5
+      md5: 9910ded94b2194fc806989768634617b
+      size: 4487
+    - path: configs/jalon_07_ml.json
+      hash: md5
+      md5: 05038bc097c933d7d157c9354d1ec255
+      size: 266
+    - path: data/mlops/observations.csv
+      hash: md5
+      md5: d700facb3a56353abb115b2524efbf8a
+      size: 13726
+    - path: pyproject.toml
+      hash: md5
+      md5: 6ecdb7f29e06c363007df7252502b69c
+      size: 755
+    - path: requirements-win-py314.lock
+      hash: md5
+      md5: b055a9017dc70109d1a66015631b83af
+      size: 3870
+    outs:
+    - path: outputs/mlops/assessment.json
+      hash: md5
+      md5: b27ddd7ab059fc6ec05a5f8b1e819e35
+      size: 2733
+  rag_corpus:
+    cmd: .\.venv\Scripts\python.exe -m app.assistant.rag build-corpus --input 
+      data/mlops/observations.csv --output data/rag/corpus.jsonl
+    deps:
+    - path: app/assistant/rag.py
+      hash: md5
+      md5: a1e9e2065332fd6e83c1e242898aaa8c
+      size: 7887
+    - path: app/mlops/snapshot.py
+      hash: md5
+      md5: cd6bd6192f9545d227aaf95976283520
+      size: 3029
+    - path: data/mlops/observations.csv
+      hash: md5
+      md5: d700facb3a56353abb115b2524efbf8a
+      size: 13726
+    outs:
+    - path: data/rag/corpus.jsonl
+      hash: md5
+      md5: 7e5c79255ad59a3004d2282e550ced67
+      size: 26874
+  rag_index:
+    cmd: .\.venv\Scripts\python.exe -m app.assistant.rag build-index --input 
+      data/rag/corpus.jsonl --output outputs/rag/index.joblib
+    deps:
+    - path: app/assistant/rag.py
+      hash: md5
+      md5: a1e9e2065332fd6e83c1e242898aaa8c
+      size: 7887
+    - path: data/rag/corpus.jsonl
+      hash: md5
+      md5: 7e5c79255ad59a3004d2282e550ced67
+      size: 26874
+    - path: pyproject.toml
+      hash: md5
+      md5: de771fbdad68dd446af645261fd57716
+      size: 808
+    - path: requirements-win-py314.lock
+      hash: md5
+      md5: b055a9017dc70109d1a66015631b83af
+      size: 3870
+    outs:
+    - path: outputs/rag/index.joblib
+      hash: md5
+      md5: 7f0cacb2dc57cbafdeec03f85474fb7a
+      size: 6934

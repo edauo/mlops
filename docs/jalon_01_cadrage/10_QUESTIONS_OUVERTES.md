@@ -1,0 +1,16 @@
+# 10 — Questions ouvertes et arbitrages
+
+Les propositions servent à préparer la décision. Elles restent révisables. La règle d'exclusivité de data.gov.ma s'applique dès le cadrage.
+
+| ID | Décision attendue | Options et conséquences | Proposition | Échéance et décideur |
+|---|---|---|---|---|
+| Q-01 | Cible pilote et décision principale | Nouvel entrepreneur pour tester l'ouverture. Dirigeant pour tester la sensibilité d'une activité existante. La priorité change le recrutement et les exemples. | Nouvel entrepreneur primaire, dirigeant secondaire. | Avant J2 · porteur du projet |
+| Q-02 | Priorité des données et niveau territorial ou sectoriel | CNSS pour un contexte d'activité, IPC pour un contexte macroéconomique, autre indicateur du portail si mieux adapté. Une coupe ancienne demande une validation d'usage. | Examiner CNSS 2022 en premier. Définir le signal qui justifie l'emploi de l'IPC en repli et accepter cette évolution de parcours au besoin. | Ordre avant J2, sélection à l'issue de J2 · porteur et données |
+| Q-03 | Fichier référencé mais hébergé hors du portail | Accepter une ressource explicitement publiée et vérifiable depuis la fiche, ou restreindre aux fichiers hébergés sur data.gov.ma. L'accessibilité et la licence doivent être examinées dans les deux options. | Exiger une publication explicite et garder en attente les cas externes jusqu'à décision. | Avant J2 · porteur |
+| Q-04 | Conventions du simulateur | Mono-offre et flux simplifiés sur 12 mois, ou extension aux stocks, taxes, dette et multi-offre. Chaque extension augmente le risque de saisie, de calcul et de délai. | Valider les règles de FON-C01 à C04 pour le premier MVP et accepter leurs limites d'usage. | Avant J2 · porteur, avec revue métier |
+| Q-05 | Place du ML et de l'IA générative | MVP combiné et expérimentation conditionnelle, livrable académique distinct si exigé, ou intégration produit obligatoire avec effet sur le calendrier. | Confirmer les obligations de cours. Si ML obligatoire et série admissible, privilégier une étude reproductible avant tout affichage public. | Avant J2 · porteur et encadrant |
+| Q-06 | Contraintes académiques, équipe et moyens | Liste des outils imposés ou permis, disponibilité des membres, environnement de démonstration, calendrier et livrables. | Fixer les contraintes de cours et le jalon de gel. Garder le choix de stack dépendant du résultat de l'audit. | Contraintes avant J2, stack après J2 · porteur et encadrant |
+| Q-07 | Confidentialité, accès et conservation | Pilote restreint avec saisies en session. Comptes et sauvegardes si le besoin est confirmé, avec exigences supplémentaires. | Pilote restreint sans persistance des saisies métier. | Avant la réalisation · porteur et architecture |
+| Q-08 | Seuils de recette et fraîcheur des indicateurs | Confirmer les seuils ENF, la date minimale utile et les critères spécifiques à la décision pilote. | Approuver une exigence de fraîcheur par indicateur lors de la sélection, et reprendre les cibles ENF de pilote pour la recette. | Seuil d'usage avant sélection finale, ENF avant réalisation · produit et qualité |
+
+Le porteur du projet peut approuver les propositions avant l'audit, préciser les exceptions ou demander un changement du MVP. Le passage au Jalon 2 reste soumis à une validation explicite.

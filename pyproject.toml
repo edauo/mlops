@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "morocco-economic-intelligence"
+version = "0.1.0"
+requires-python = ">=3.14,<3.15"
+dependencies = [
+  "asyncpg==0.32.0",
+  "fastapi==0.143.1",
+  "pydantic-settings==2.15.0",
+  "streamlit==1.67.0",
+  "uvicorn==0.54.0",
+]
+
+[project.optional-dependencies]
+dev = ["httpx==0.28.1", "pytest==9.1.1", "ruff>=0.14,<1"]
+mlops = ["dvc==3.67.1", "mlflow==3.16.1", "prefect==3.9.0"]
+pipeline = ["openpyxl==3.1.5", "prefect==3.9.0"]
+assistant = ["joblib==1.6.0", "scikit-learn==1.9.1"]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+namespaces = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py314"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
