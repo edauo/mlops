@@ -1,0 +1,145 @@
+{
+  "domain": "Energie",
+  "raw_file_count": 4,
+  "silver_observation_count": 566,
+  "gold_candidate_count": 566,
+  "review_count": 0,
+  "periods": [
+    "2005",
+    "2006",
+    "2007",
+    "2008",
+    "2009",
+    "2010",
+    "2011",
+    "2012",
+    "2013"
+  ],
+  "units": [
+    "%",
+    "En %",
+    "En milliers de TEP",
+    "En millions de KWh",
+    "En millions de kWh",
+    "En millions de m3"
+  ],
+  "duplicate_source_cells": 0,
+  "duplicate_grains": 0,
+  "inventory": [
+    {
+      "resource_id": "687c1eaa-effd-43da-9abd-18c6c7562ada",
+      "dataset_id": "8d161a46-cb12-4a19-b69c-8df278bd4cba",
+      "source_url": "https://data.gov.ma/data/fr/dataset/8d161a46-cb12-4a19-b69c-8df278bd4cba/resource/687c1eaa-effd-43da-9abd-18c6c7562ada/download/energie-et-eau-2012-mef-1.xls",
+      "source_file": "data/raw/Energie/Activités_sectorielles_-Energie_et_eau_687c1eaa-effd-43da-9abd-18c6c7562ada.xls",
+      "source_sha256": "e2f84443fb6f8eae02f8a44482780ebae7cb13e0b17f108e511db292c5bddfe3",
+      "file_name": "Activités_sectorielles_-Energie_et_eau_687c1eaa-effd-43da-9abd-18c6c7562ada.xls",
+      "bytes": 31232,
+      "format": ".xls",
+      "status": "CANDIDATE",
+      "tables": [
+        {
+          "sheet": "Feuil1",
+          "rows": 58,
+          "columns": 8
+        },
+        {
+          "sheet": "Feuil2",
+          "rows": 0,
+          "columns": 0
+        },
+        {
+          "sheet": "Feuil3",
+          "rows": 0,
+          "columns": 0
+        }
+      ],
+      "reason": ""
+    },
+    {
+      "resource_id": "ecd09913-94b6-49b0-9de1-895d767b70da",
+      "dataset_id": "8d161a46-cb12-4a19-b69c-8df278bd4cba",
+      "source_url": "https://data.gov.ma/data/fr/dataset/8d161a46-cb12-4a19-b69c-8df278bd4cba/resource/ecd09913-94b6-49b0-9de1-895d767b70da/download/sectoriel-energie-eau-mef-2014.xls",
+      "source_file": "data/raw/Energie/Activités_sectorielles_-Energie_et_eau_ecd09913-94b6-49b0-9de1-895d767b70da.xls",
+      "source_sha256": "d9962b68b833fd455b06da61c034cd9942b01e9ec895ba86f58a70fca1cd0142",
+      "file_name": "Activités_sectorielles_-Energie_et_eau_ecd09913-94b6-49b0-9de1-895d767b70da.xls",
+      "bytes": 45568,
+      "format": ".xls",
+      "status": "CANDIDATE",
+      "tables": [
+        {
+          "sheet": "Feuil1",
+          "rows": 48,
+          "columns": 8
+        },
+        {
+          "sheet": "Feuil2",
+          "rows": 0,
+          "columns": 0
+        },
+        {
+          "sheet": "Feuil3",
+          "rows": 0,
+          "columns": 0
+        }
+      ],
+      "reason": ""
+    },
+    {
+      "resource_id": "354ca9a3-04ad-45e8-97d4-9ff2ddab543b",
+      "dataset_id": "eda379cf-2da9-4de3-b4a9-3a675da373c3",
+      "source_url": "https://data.gov.ma/data/fr/dataset/eda379cf-2da9-4de3-b4a9-3a675da373c3/resource/354ca9a3-04ad-45e8-97d4-9ff2ddab543b/download/indicateurs-sectoriels-energie-et-eau.xlsx",
+      "source_file": "data/raw/Energie/Indicateurs_sectoriels_-_Energie_et_eau_2010-2020_354ca9a3-04ad-45e8-97d4-9ff2ddab543b.xlsx",
+      "source_sha256": "4c8b7af3b7ad3b582faf8c67c75a238adea8f393ebb95431b3a94a59ba412be2",
+      "file_name": "Indicateurs_sectoriels_-_Energie_et_eau_2010-2020_354ca9a3-04ad-45e8-97d4-9ff2ddab543b.xlsx",
+      "bytes": 66759,
+      "format": ".xlsx",
+      "status": "EXCLUDED",
+      "tables": [
+        {
+          "sheet": "Energie & eau",
+          "rows": 95,
+          "columns": 8
+        }
+      ],
+      "reason": "Aucun tableau avec au moins trois colonnes année civiles et une unité explicite; périodes moyennes et académiques exclues."
+    },
+    {
+      "resource_id": "9c189455-cdeb-485b-8b1e-acceda0baaec",
+      "dataset_id": "c4d9b436-87d0-44d9-80cd-0e94d32d55f1",
+      "source_url": "https://data.gov.ma/data/fr/dataset/c4d9b436-87d0-44d9-80cd-0e94d32d55f1/resource/9c189455-cdeb-485b-8b1e-acceda0baaec/download/indicateurs-energie-mef-2011.xls",
+      "source_file": "data/raw/Energie/Indicateurs_énergie_2011_9c189455-cdeb-485b-8b1e-acceda0baaec.xls",
+      "source_sha256": "61c73da5cbc30d28b485b232407e869dede39de28ad97fd4fcc4dbc8e4406741",
+      "file_name": "Indicateurs_énergie_2011_9c189455-cdeb-485b-8b1e-acceda0baaec.xls",
+      "bytes": 30208,
+      "format": ".xls",
+      "status": "CANDIDATE",
+      "tables": [
+        {
+          "sheet": "Feuil1",
+          "rows": 56,
+          "columns": 7
+        },
+        {
+          "sheet": "Feuil2",
+          "rows": 0,
+          "columns": 0
+        },
+        {
+          "sheet": "Feuil3",
+          "rows": 0,
+          "columns": 0
+        }
+      ],
+      "reason": ""
+    }
+  ],
+  "exclusions": [
+    {
+      "resource_id": "354ca9a3-04ad-45e8-97d4-9ff2ddab543b",
+      "file": "data/raw/Energie/Indicateurs_sectoriels_-_Energie_et_eau_2010-2020_354ca9a3-04ad-45e8-97d4-9ff2ddab543b.xlsx",
+      "reason": "Aucun tableau avec au moins trois colonnes année civiles et une unité explicite; périodes moyennes et académiques exclues."
+    }
+  ],
+  "silver_path": "data/processed/environment/Energie/silver.csv",
+  "gold_candidates_path": "data/processed/environment/Energie/gold_candidates.csv"
+}

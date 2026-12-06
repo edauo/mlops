@@ -1,0 +1,736 @@
+{
+  "domain": "Education",
+  "raw_file_count": 30,
+  "silver_observation_count": 160,
+  "gold_candidate_count": 0,
+  "review_count": 160,
+  "periods": [
+    "2023/2024"
+  ],
+  "units": [
+    "étudiants"
+  ],
+  "duplicate_source_cells": 0,
+  "duplicate_grains": 0,
+  "inventory": [
+    {
+      "resource_id": "a29e2041-1ce6-46e6-89cc-0b343fca6f12",
+      "dataset_id": "9c2fe5f9-bd18-4cd2-9772-03c72ec2bbb8",
+      "source_url": "https://data.gov.ma/data/ar/dataset/9c2fe5f9-bd18-4cd2-9772-03c72ec2bbb8/resource/a29e2041-1ce6-46e6-89cc-0b343fca6f12/download/etablissements-de-formation-des-cadres-formation-pedagogique-enssup-2014-1.xls",
+      "source_file": "data/raw/Education/Etablissements_de_formation_des_cadres-Formation_pédagogique_2014_a29e2041-1ce6-46e6-89cc-0b343fca6f12.xls",
+      "source_sha256": "f441ebc18258d2364d4d3beb635eeb6a0c84f39f2d15ff8287aac9fe55c1acf5",
+      "file_name": "Etablissements_de_formation_des_cadres-Formation_pédagogique_2014_a29e2041-1ce6-46e6-89cc-0b343fca6f12.xls",
+      "bytes": 30720,
+      "format": ".xls",
+      "status": "EXCLUDED",
+      "tables": [
+        {
+          "sheet": "FORMATION_PÉDAGOGIQUE",
+          "rows": 23,
+          "columns": 6
+        }
+      ],
+      "reason": "Ressource hors série d'effectifs universitaires exploitable; listes d'établissements, anciennes adresses et comptes nationaux FBCF exclus du domaine éducation."
+    },
+    {
+      "resource_id": "3e5d7eed-180d-49b1-a67c-b3ffb04306e0",
+      "dataset_id": "819876ba-7266-4ded-9051-dad44a693d39",
+      "source_url": "https://data.gov.ma/data/ar/dataset/819876ba-7266-4ded-9051-dad44a693d39/resource/3e5d7eed-180d-49b1-a67c-b3ffb04306e0/download/etablissements-de-formation-des-cadres-formation-scientifique-et-technique-enssup-2014.xls",
+      "source_file": "data/raw/Education/Etablissements_de_formation_des_cadres-Formation_scientifique_et__3e5d7eed-180d-49b1-a67c-b3ffb04306e0.xls",
+      "source_sha256": "600368fa887e83e6734ad987bd4b6f478de40e1dcb6b88b0aefdf53bbe0ead4c",
+      "file_name": "Etablissements_de_formation_des_cadres-Formation_scientifique_et__3e5d7eed-180d-49b1-a67c-b3ffb04306e0.xls",
+      "bytes": 28672,
+      "format": ".xls",
+      "status": "EXCLUDED",
+      "tables": [
+        {
+          "sheet": "Scientifique_Technique ",
+          "rows": 25,
+          "columns": 6
+        }
+      ],
+      "reason": "Ressource hors série d'effectifs universitaires exploitable; listes d'établissements, anciennes adresses et comptes nationaux FBCF exclus du domaine éducation."
+    },
+    {
+      "resource_id": "71725f87-8d6a-42ae-8d75-cbe2f9bd773b",
+      "dataset_id": "f18ca19c-a090-4712-bbea-dce38012100b",
+      "source_url": "https://data.gov.ma/data/ar/dataset/f18ca19c-a090-4712-bbea-dce38012100b/resource/71725f87-8d6a-42ae-8d75-cbe2f9bd773b/download/etablissements-de-formation-des-cadres-formation-economique-juridique-administrative-et-sociale-.xls",
+      "source_file": "data/raw/Education/Etablissements_de_formation_des_cadres-Formation_économique_jurid_71725f87-8d6a-42ae-8d75-cbe2f9bd773b.xls",
+      "source_sha256": "e7135f81feff7cbb6630de6e8516dccd85df7946073fdbccba6bebb4b36c4b22",
+      "file_name": "Etablissements_de_formation_des_cadres-Formation_économique_jurid_71725f87-8d6a-42ae-8d75-cbe2f9bd773b.xls",
+      "bytes": 32256,
+      "format": ".xls",
+      "status": "EXCLUDED",
+      "tables": [
+        {
+          "sheet": "Econom_Juridique_Admin_Sociale",
+          "rows": 15,
+          "columns": 6
+        }
+      ],
+      "reason": "Ressource hors série d'effectifs universitaires exploitable; listes d'établissements, anciennes adresses et comptes nationaux FBCF exclus du domaine éducation."
+    },
+    {
+      "resource_id": "fb9c2300-77f7-461c-86a5-9184b00e57d9",
+      "dataset_id": "90572d12-5c23-4187-b151-12923a1587ac",
+      "source_url": "https://data.gov.ma/data/fr/dataset/90572d12-5c23-4187-b151-12923a1587ac/resource/fb9c2300-77f7-461c-86a5-9184b00e57d9/download/universites-publiques-2024-2025.xlsx",
+      "source_file": "data/raw/Education/Etablissements_de_l_enseignement_supérieur_universitaire_public_o_fb9c2300-77f7-461c-86a5-9184b00e57d9.xlsx",
+      "source_sha256": "82e7226679c617c7095af2e1f452323993dd4fd7dd746071234aa299600c00b1",
+      "file_name": "Etablissements_de_l_enseignement_supérieur_universitaire_public_o_fb9c2300-77f7-461c-86a5-9184b00e57d9.xlsx",
+      "bytes": 290189,
+      "format": ".xlsx",
+      "status": "REVIEW",
+      "tables": [
+        {
+          "sheet": "Universités Publiques",
+          "rows": 169,
+          "columns": 10
+        }
+      ],
+      "reason": "Période académique non convertible en période annuelle Gold sans convention explicite"
+    },
+    {
+      "resource_id": "2ecdbbad-4825-439d-b873-fcd1a9c33aa9",
+      "dataset_id": "1df65104-a5f8-458e-8c9c-8673277846b5",
+      "source_url": "https://data.gov.ma/data/dataset/1df65104-a5f8-458e-8c9c-8673277846b5/resource/2ecdbbad-4825-439d-b873-fcd1a9c33aa9/download/i_i1449_metadata.xlsx",
+      "source_file": "data/raw/Education/Formation_brut_du_capital_fixe_aux_prix_constants__Annuelle_Base__2ecdbbad-4825-439d-b873-fcd1a9c33aa9.xlsx",
+      "source_sha256": "79f1454773f08676109f18b74d5663418fde9bf985edd8500cb50a2989f4808b",
+      "file_name": "Formation_brut_du_capital_fixe_aux_prix_constants__Annuelle_Base__2ecdbbad-4825-439d-b873-fcd1a9c33aa9.xlsx",
+      "bytes": 3761,
+      "format": ".xlsx",
+      "status": "EXCLUDED",
+      "tables": [
+        {
+          "sheet": "Metadata",
+          "rows": 6,
+          "columns": 2
+        }
+      ],
+      "reason": "Ressource hors série d'effectifs universitaires exploitable; listes d'établissements, anciennes adresses et comptes nationaux FBCF exclus du domaine éducation."
+    },
+    {
+      "resource_id": "fe7870d3-97a6-445a-ba95-9efaf85e76d5",
+      "dataset_id": "1df65104-a5f8-458e-8c9c-8673277846b5",
+      "source_url": "https://data.gov.ma/data/dataset/1df65104-a5f8-458e-8c9c-8673277846b5/resource/fe7870d3-97a6-445a-ba95-9efaf85e76d5/download/i_i1449_data.xlsx",
+      "source_file": "data/raw/Education/Formation_brut_du_capital_fixe_aux_prix_constants__Annuelle_Base__fe7870d3-97a6-445a-ba95-9efaf85e76d5.xlsx",
+      "source_sha256": "111bbc3034c2a3f1bfd2fe2e20a8e8ca295dc5c81998e8d0a3c2840c00d49704",
+      "file_name": "Formation_brut_du_capital_fixe_aux_prix_constants__Annuelle_Base__fe7870d3-97a6-445a-ba95-9efaf85e76d5.xlsx",
+      "bytes": 4165,
+      "format": ".xlsx",
+      "status": "EXCLUDED",
+      "tables": [
+        {
+          "sheet": "Data",
+          "rows": 7,
+          "columns": 15
+        }
+      ],
+      "reason": "Ressource hors série d'effectifs universitaires exploitable; listes d'établissements, anciennes adresses et comptes nationaux FBCF exclus du domaine éducation."
+    },
+    {
+      "resource_id": "d6a2de2e-b3bd-41dc-807e-a22faff1e57a",
+      "dataset_id": "f6ebe9b3-6654-44ff-bbb2-a9bc2d85c503",
+      "source_url": "https://data.gov.ma/data/dataset/f6ebe9b3-6654-44ff-bbb2-a9bc2d85c503/resource/d6a2de2e-b3bd-41dc-807e-a22faff1e57a/download/i_i1448_metadata.xlsx",
+      "source_file": "data/raw/Education/Formation_brut_du_capital_fixe_aux_prix_courants__Annuelle_Base_2_d6a2de2e-b3bd-41dc-807e-a22faff1e57a.xlsx",
+      "source_sha256": "4303a06ce68322388c8312fb54addea12f155cca62b7903995681da40bd5b0e3",
+      "file_name": "Formation_brut_du_capital_fixe_aux_prix_courants__Annuelle_Base_2_d6a2de2e-b3bd-41dc-807e-a22faff1e57a.xlsx",
+      "bytes": 3732,
+      "format": ".xlsx",
+      "status": "EXCLUDED",
+      "tables": [
+        {
+          "sheet": "Metadata",
+          "rows": 6,
+          "columns": 2
+        }
+      ],
+      "reason": "Ressource hors série d'effectifs universitaires exploitable; listes d'établissements, anciennes adresses et comptes nationaux FBCF exclus du domaine éducation."
+    },
+    {
+      "resource_id": "fb7b22b0-f39a-48fb-90d6-94795f240d04",
+      "dataset_id": "f6ebe9b3-6654-44ff-bbb2-a9bc2d85c503",
+      "source_url": "https://data.gov.ma/data/dataset/f6ebe9b3-6654-44ff-bbb2-a9bc2d85c503/resource/fb7b22b0-f39a-48fb-90d6-94795f240d04/download/i_i1448_data.xlsx",
+      "source_file": "data/raw/Education/Formation_brut_du_capital_fixe_aux_prix_courants__Annuelle_Base_2_fb7b22b0-f39a-48fb-90d6-94795f240d04.xlsx",
+      "source_sha256": "6c0d25a8d816dc8d63eee8b8f19c0c495a24897463c7ae641fbd2d78ad30ceca",
+      "file_name": "Formation_brut_du_capital_fixe_aux_prix_courants__Annuelle_Base_2_fb7b22b0-f39a-48fb-90d6-94795f240d04.xlsx",
+      "bytes": 4175,
+      "format": ".xlsx",
+      "status": "EXCLUDED",
+      "tables": [
+        {
+          "sheet": "Data",
+          "rows": 7,
+          "columns": 15
+        }
+      ],
+      "reason": "Ressource hors série d'effectifs universitaires exploitable; listes d'établissements, anciennes adresses et comptes nationaux FBCF exclus du domaine éducation."
+    },
+    {
+      "resource_id": "c10ecd26-8e0b-4731-bce0-245e308fe261",
+      "dataset_id": "bbb96a7b-3b4e-420f-83f7-3c86964112f5",
+      "source_url": "https://data.gov.ma/data/dataset/bbb96a7b-3b4e-420f-83f7-3c86964112f5/resource/c10ecd26-8e0b-4731-bce0-245e308fe261/download/i_i4267_metadata.xlsx",
+      "source_file": "data/raw/Education/Formation_brute_de_capital_fixe_par_produit_en_volume_aux_prix_de_c10ecd26-8e0b-4731-bce0-245e308fe261.xlsx",
+      "source_sha256": "f6e69f8c0fc5dd4a6a19a0a80ccbd199601cffcc9f216a472d7ec96ba6a7e52d",
+      "file_name": "Formation_brute_de_capital_fixe_par_produit_en_volume_aux_prix_de_c10ecd26-8e0b-4731-bce0-245e308fe261.xlsx",
+      "bytes": 3821,
+      "format": ".xlsx",
+      "status": "EXCLUDED",
+      "tables": [
+        {
+          "sheet": "Metadata",
+          "rows": 5,
+          "columns": 2
+        }
+      ],
+      "reason": "Ressource hors série d'effectifs universitaires exploitable; listes d'établissements, anciennes adresses et comptes nationaux FBCF exclus du domaine éducation."
+    },
+    {
+      "resource_id": "fa58f054-3381-4568-b029-9e6863cd0b8d",
+      "dataset_id": "bbb96a7b-3b4e-420f-83f7-3c86964112f5",
+      "source_url": "https://data.gov.ma/data/dataset/bbb96a7b-3b4e-420f-83f7-3c86964112f5/resource/fa58f054-3381-4568-b029-9e6863cd0b8d/download/i_i4267_data.xlsx",
+      "source_file": "data/raw/Education/Formation_brute_de_capital_fixe_par_produit_en_volume_aux_prix_de_fa58f054-3381-4568-b029-9e6863cd0b8d.xlsx",
+      "source_sha256": "98560be4669f025a5998b3afc348b6e57c9b3d5ea0c0900eef0fcbd7321d213b",
+      "file_name": "Formation_brute_de_capital_fixe_par_produit_en_volume_aux_prix_de_fa58f054-3381-4568-b029-9e6863cd0b8d.xlsx",
+      "bytes": 4146,
+      "format": ".xlsx",
+      "status": "EXCLUDED",
+      "tables": [
+        {
+          "sheet": "Data",
+          "rows": 7,
+          "columns": 13
+        }
+      ],
+      "reason": "Ressource hors série d'effectifs universitaires exploitable; listes d'établissements, anciennes adresses et comptes nationaux FBCF exclus du domaine éducation."
+    },
+    {
+      "resource_id": "2c98508b-d650-4d9b-919a-4710780cdf8c",
+      "dataset_id": "6e057d59-6503-4e4e-85e3-9cb8d594d504",
+      "source_url": "https://data.gov.ma/data/dataset/6e057d59-6503-4e4e-85e3-9cb8d594d504/resource/2c98508b-d650-4d9b-919a-4710780cdf8c/download/i_i4268_data.xlsx",
+      "source_file": "data/raw/Education/Formation_brute_de_capital_fixe_par_produit_à_prix_courants__Annu_2c98508b-d650-4d9b-919a-4710780cdf8c.xlsx",
+      "source_sha256": "424d6fab07b443f904d778768f25d42ccffe9f1897fe0a0cdaa5ab51a3a14df4",
+      "file_name": "Formation_brute_de_capital_fixe_par_produit_à_prix_courants__Annu_2c98508b-d650-4d9b-919a-4710780cdf8c.xlsx",
+      "bytes": 4115,
+      "format": ".xlsx",
+      "status": "EXCLUDED",
+      "tables": [
+        {
+          "sheet": "Data",
+          "rows": 7,
+          "columns": 13
+        }
+      ],
+      "reason": "Ressource hors série d'effectifs universitaires exploitable; listes d'établissements, anciennes adresses et comptes nationaux FBCF exclus du domaine éducation."
+    },
+    {
+      "resource_id": "bdf552d8-0a71-44df-915e-0ad0b1673cfd",
+      "dataset_id": "6e057d59-6503-4e4e-85e3-9cb8d594d504",
+      "source_url": "https://data.gov.ma/data/dataset/6e057d59-6503-4e4e-85e3-9cb8d594d504/resource/bdf552d8-0a71-44df-915e-0ad0b1673cfd/download/i_i4268_metadata.xlsx",
+      "source_file": "data/raw/Education/Formation_brute_de_capital_fixe_par_produit_à_prix_courants__Annu_bdf552d8-0a71-44df-915e-0ad0b1673cfd.xlsx",
+      "source_sha256": "aa4094e9a17e0732afaf4271698469ca959299ea148e593c3af6955e6cdb09ae",
+      "file_name": "Formation_brute_de_capital_fixe_par_produit_à_prix_courants__Annu_bdf552d8-0a71-44df-915e-0ad0b1673cfd.xlsx",
+      "bytes": 3791,
+      "format": ".xlsx",
+      "status": "EXCLUDED",
+      "tables": [
+        {
+          "sheet": "Metadata",
+          "rows": 5,
+          "columns": 2
+        }
+      ],
+      "reason": "Ressource hors série d'effectifs universitaires exploitable; listes d'établissements, anciennes adresses et comptes nationaux FBCF exclus du domaine éducation."
+    },
+    {
+      "resource_id": "ee46d857-ad0e-42ee-9659-762394d745b0",
+      "dataset_id": "d645ea0d-bd3c-4155-8124-9a2fda8976f5",
+      "source_url": "https://data.gov.ma/data/fr/dataset/d645ea0d-bd3c-4155-8124-9a2fda8976f5/resource/ee46d857-ad0e-42ee-9659-762394d745b0/download/formation-brute-capital-fixe-prix-courant_2010-2020.xlsx",
+      "source_file": "data/raw/Education/Formation_brute_du_capital_fixe_aux_prix_courants__en_millions_de_ee46d857-ad0e-42ee-9659-762394d745b0.xlsx",
+      "source_sha256": "49e9aa4222c698d24bb63f017297b17bded7e6c2b5b40620c58f465182a526b8",
+      "file_name": "Formation_brute_du_capital_fixe_aux_prix_courants__en_millions_de_ee46d857-ad0e-42ee-9659-762394d745b0.xlsx",
+      "bytes": 56120,
+      "format": ".xlsx",
+      "status": "EXCLUDED",
+      "tables": [
+        {
+          "sheet": "Formation-brutecapitalfixe prix",
+          "rows": 22,
+          "columns": 8
+        }
+      ],
+      "reason": "Ressource hors série d'effectifs universitaires exploitable; listes d'établissements, anciennes adresses et comptes nationaux FBCF exclus du domaine éducation."
+    },
+    {
+      "resource_id": "fffc9164-14f8-4984-ab76-07c04d9db24d",
+      "dataset_id": "826ccd22-2ab8-475f-85ce-e28584b4353f",
+      "source_url": "https://data.gov.ma/data/fr/dataset/826ccd22-2ab8-475f-85ce-e28584b4353f/resource/fffc9164-14f8-4984-ab76-07c04d9db24d/download/formation-brute-capital-fixe-en-volume_2010-2020.xlsx",
+      "source_file": "data/raw/Education/Formation_brute_du_capital_fixe_en_volume__en____2010-2020_fffc9164-14f8-4984-ab76-07c04d9db24d.xlsx",
+      "source_sha256": "3f9cfb32d717618877ddbc171f44d1a02cca5d09af670c2a48eb6323325adbf1",
+      "file_name": "Formation_brute_du_capital_fixe_en_volume__en____2010-2020_fffc9164-14f8-4984-ab76-07c04d9db24d.xlsx",
+      "bytes": 55947,
+      "format": ".xlsx",
+      "status": "EXCLUDED",
+      "tables": [
+        {
+          "sheet": "formation brute du capital fixe",
+          "rows": 18,
+          "columns": 8
+        }
+      ],
+      "reason": "Ressource hors série d'effectifs universitaires exploitable; listes d'établissements, anciennes adresses et comptes nationaux FBCF exclus du domaine éducation."
+    },
+    {
+      "resource_id": "9413eac0-cbce-4db2-b2f3-51ab18ae2363",
+      "dataset_id": "1b32e32f-b190-498e-a07e-dbf44a53c856",
+      "source_url": "https://data.gov.ma/data/fr/dataset/1b32e32f-b190-498e-a07e-dbf44a53c856/resource/9413eac0-cbce-4db2-b2f3-51ab18ae2363/download/classement_du_maroc_indice-de-transformation-de-bertelsmman-bti_data.xlsx",
+      "source_file": "data/raw/Education/Indice_de_Transformation_de_Bertelsmann__BTI___2006-_2024__9413eac0-cbce-4db2-b2f3-51ab18ae2363.xlsx",
+      "source_sha256": "8d428bf3ab74c8cf336263c4642a3e18309ec5259e5d86bb5f643c7ef59b7177",
+      "file_name": "Indice_de_Transformation_de_Bertelsmann__BTI___2006-_2024__9413eac0-cbce-4db2-b2f3-51ab18ae2363.xlsx",
+      "bytes": 11759,
+      "format": ".xlsx",
+      "status": "EXCLUDED",
+      "tables": [
+        {
+          "sheet": "BTI_DATA",
+          "rows": 11,
+          "columns": 28
+        }
+      ],
+      "reason": "Ressource hors série d'effectifs universitaires exploitable; listes d'établissements, anciennes adresses et comptes nationaux FBCF exclus du domaine éducation."
+    },
+    {
+      "resource_id": "ffb248f5-d059-45b3-93ca-90da47b86d12",
+      "dataset_id": "1b32e32f-b190-498e-a07e-dbf44a53c856",
+      "source_url": "https://data.gov.ma/data/fr/dataset/1b32e32f-b190-498e-a07e-dbf44a53c856/resource/ffb248f5-d059-45b3-93ca-90da47b86d12/download/classement_du_maroc_indice-de-transformation-de-bertelsmman-bti_metho.xlsx",
+      "source_file": "data/raw/Education/Indice_de_Transformation_de_Bertelsmann__BTI___2006-_2024__ffb248f5-d059-45b3-93ca-90da47b86d12.xlsx",
+      "source_sha256": "f9a97e8f354b4d3c9d39dd944fe41d31f58f0c8c0efaac6938295ad0c547777f",
+      "file_name": "Indice_de_Transformation_de_Bertelsmann__BTI___2006-_2024__ffb248f5-d059-45b3-93ca-90da47b86d12.xlsx",
+      "bytes": 12688,
+      "format": ".xlsx",
+      "status": "EXCLUDED",
+      "tables": [
+        {
+          "sheet": "BTI_METHO",
+          "rows": 20,
+          "columns": 2
+        }
+      ],
+      "reason": "Ressource hors série d'effectifs universitaires exploitable; listes d'établissements, anciennes adresses et comptes nationaux FBCF exclus du domaine éducation."
+    },
+    {
+      "resource_id": "2c98c6ee-af7d-4b36-9015-c56dab502b36",
+      "dataset_id": "8ce11423-7906-4011-a755-b73f9a05e39d",
+      "source_url": "https://data.gov.ma/data/fr/dataset/8ce11423-7906-4011-a755-b73f9a05e39d/resource/2c98c6ee-af7d-4b36-9015-c56dab502b36/download/liste-des-chroniques-des-programmes-et-emissions-dinformations-2m.xlsx",
+      "source_file": "data/raw/Education/Liste_des_chroniques_des_programmes___émissions_d_informations_2M_2c98c6ee-af7d-4b36-9015-c56dab502b36.xlsx",
+      "source_sha256": "172f584e3cc317c4f9b53fbc4d53bb2df21767752c5182df03866bdcd69514d3",
+      "file_name": "Liste_des_chroniques_des_programmes___émissions_d_informations_2M_2c98c6ee-af7d-4b36-9015-c56dab502b36.xlsx",
+      "bytes": 1556741,
+      "format": ".xlsx",
+      "status": "EXCLUDED",
+      "tables": [
+        {
+          "sheet": "Data-01-09",
+          "rows": 12090,
+          "columns": 17
+        }
+      ],
+      "reason": "Ressource hors série d'effectifs universitaires exploitable; listes d'établissements, anciennes adresses et comptes nationaux FBCF exclus du domaine éducation."
+    },
+    {
+      "resource_id": "52bdcdfb-3d94-4fd0-9eb3-03acca2e8aca",
+      "dataset_id": "06cd9ff3-81f9-4feb-81c1-664602f9edd7",
+      "source_url": "https://data.gov.ma/data/fr/dataset/06cd9ff3-81f9-4feb-81c1-664602f9edd7/resource/52bdcdfb-3d94-4fd0-9eb3-03acca2e8aca/download/liste-des-chroniques-des-programmes-et-emissions-dinformations-2m-2022.xlsx",
+      "source_file": "data/raw/Education/Liste_des_chroniques_des_programmes___émissions_d_informations_2M_52bdcdfb-3d94-4fd0-9eb3-03acca2e8aca.xlsx",
+      "source_sha256": "8ffc76e5319c718cb94c7220d9652afbe2eb65370aae2b56059f416ef74f155a",
+      "file_name": "Liste_des_chroniques_des_programmes___émissions_d_informations_2M_52bdcdfb-3d94-4fd0-9eb3-03acca2e8aca.xlsx",
+      "bytes": 2106089,
+      "format": ".xlsx",
+      "status": "EXCLUDED",
+      "tables": [
+        {
+          "sheet": "Data-01-12 2021",
+          "rows": 16483,
+          "columns": 17
+        }
+      ],
+      "reason": "Ressource hors série d'effectifs universitaires exploitable; listes d'établissements, anciennes adresses et comptes nationaux FBCF exclus du domaine éducation."
+    },
+    {
+      "resource_id": "7f4ed5f0-690e-49e5-b251-e2c0f0ec2669",
+      "dataset_id": "83b77d4d-3c23-4d10-bd0f-f05acee8633e",
+      "source_url": "https://data.gov.ma/data/fr/dataset/83b77d4d-3c23-4d10-bd0f-f05acee8633e/resource/7f4ed5f0-690e-49e5-b251-e2c0f0ec2669/download/liste-des-chroniques-des-programmes-et-emissions-dinformations-2m-01-et-02-2022.xlsx",
+      "source_file": "data/raw/Education/Liste_des_chroniques_des_programmes___émissions_d_informations_2M_7f4ed5f0-690e-49e5-b251-e2c0f0ec2669.xlsx",
+      "source_sha256": "0434a0aabce074e70945f5b4e956baaa1ef6cb9881f1f65172e6d1ff1abde268",
+      "file_name": "Liste_des_chroniques_des_programmes___émissions_d_informations_2M_7f4ed5f0-690e-49e5-b251-e2c0f0ec2669.xlsx",
+      "bytes": 362893,
+      "format": ".xlsx",
+      "status": "EXCLUDED",
+      "tables": [
+        {
+          "sheet": "Data0102_2022",
+          "rows": 2732,
+          "columns": 17
+        }
+      ],
+      "reason": "Ressource hors série d'effectifs universitaires exploitable; listes d'établissements, anciennes adresses et comptes nationaux FBCF exclus du domaine éducation."
+    },
+    {
+      "resource_id": "1efc3be5-046e-438a-a6d0-9d9bac2dd492",
+      "dataset_id": "63ae019b-1e5c-409a-b53f-0ccac9ddc223",
+      "source_url": "https://data.gov.ma/data/fr/dataset/63ae019b-1e5c-409a-b53f-0ccac9ddc223/resource/1efc3be5-046e-438a-a6d0-9d9bac2dd492/download/etablissement_prives_juillet-2026.xlsx",
+      "source_file": "data/raw/Education/Liste_des_établissements_de_l_enseignement_privés_1efc3be5-046e-438a-a6d0-9d9bac2dd492.xlsx",
+      "source_sha256": "1f535cb1daa810df40532819123b0ae93d994bcb104e7b8959b2113ba2f29b8d",
+      "file_name": "Liste_des_établissements_de_l_enseignement_privés_1efc3be5-046e-438a-a6d0-9d9bac2dd492.xlsx",
+      "bytes": 614855,
+      "format": ".xlsx",
+      "status": "EXCLUDED",
+      "tables": [
+        {
+          "sheet": "Etablissements_Privés",
+          "rows": 6388,
+          "columns": 7
+        }
+      ],
+      "reason": "Ressource hors série d'effectifs universitaires exploitable; listes d'établissements, anciennes adresses et comptes nationaux FBCF exclus du domaine éducation."
+    },
+    {
+      "resource_id": "4f6dd560-bad6-4418-b5e8-73ca57811b13",
+      "dataset_id": "63ae019b-1e5c-409a-b53f-0ccac9ddc223",
+      "source_url": "https://data.gov.ma/data/fr/dataset/63ae019b-1e5c-409a-b53f-0ccac9ddc223/resource/4f6dd560-bad6-4418-b5e8-73ca57811b13/download/etab_priv_juin-2023.xlsx",
+      "source_file": "data/raw/Education/Liste_des_établissements_de_l_enseignement_privés_4f6dd560-bad6-4418-b5e8-73ca57811b13.xlsx",
+      "source_sha256": "4eea5565c83cea9b49fa76b568f8dbc0ceda464c4c604da4580f04c5de2bc2db",
+      "file_name": "Liste_des_établissements_de_l_enseignement_privés_4f6dd560-bad6-4418-b5e8-73ca57811b13.xlsx",
+      "bytes": 502105,
+      "format": ".xlsx",
+      "status": "EXCLUDED",
+      "tables": [
+        {
+          "sheet": "Etab_Priv",
+          "rows": 5685,
+          "columns": 7
+        }
+      ],
+      "reason": "Ressource hors série d'effectifs universitaires exploitable; listes d'établissements, anciennes adresses et comptes nationaux FBCF exclus du domaine éducation."
+    },
+    {
+      "resource_id": "445627e2-b1ba-48f5-95ec-7e3aa9a1570f",
+      "dataset_id": "93f014c7-2b83-4fe9-b06b-48364bc8e8e8",
+      "source_url": "https://data.gov.ma/data/fr/dataset/93f014c7-2b83-4fe9-b06b-48364bc8e8e8/resource/445627e2-b1ba-48f5-95ec-7e3aa9a1570f/download/etab_pub_collegial_juin-2023.xlsx",
+      "source_file": "data/raw/Education/Liste_des_établissements_publics_de_l_enseignement_collégial_445627e2-b1ba-48f5-95ec-7e3aa9a1570f.xlsx",
+      "source_sha256": "6bbc8cf18d855a34fd9610e772c3385007e85e06082c11aa193f146d86a2d7c1",
+      "file_name": "Liste_des_établissements_publics_de_l_enseignement_collégial_445627e2-b1ba-48f5-95ec-7e3aa9a1570f.xlsx",
+      "bytes": 190530,
+      "format": ".xlsx",
+      "status": "EXCLUDED",
+      "tables": [
+        {
+          "sheet": "Etab_Pub_Collegial",
+          "rows": 2160,
+          "columns": 7
+        }
+      ],
+      "reason": "Ressource hors série d'effectifs universitaires exploitable; listes d'établissements, anciennes adresses et comptes nationaux FBCF exclus du domaine éducation."
+    },
+    {
+      "resource_id": "c9598629-cf29-42eb-882e-90f4cbc4579e",
+      "dataset_id": "a8831dfc-7116-473c-8670-05acd4ffe3e1",
+      "source_url": "https://data.gov.ma/data/fr/dataset/a8831dfc-7116-473c-8670-05acd4ffe3e1/resource/c9598629-cf29-42eb-882e-90f4cbc4579e/download/etab-ensseccollegial-public-men-2013-2014-1.xls",
+      "source_file": "data/raw/Education/Liste_des_établissements_publics_de_l_enseignement_collégial__201_c9598629-cf29-42eb-882e-90f4cbc4579e.xls",
+      "source_sha256": "6bd2a98b5f60ef0510045a296e83771034e002a746c070781ef861ce9050b685",
+      "file_name": "Liste_des_établissements_publics_de_l_enseignement_collégial__201_c9598629-cf29-42eb-882e-90f4cbc4579e.xls",
+      "bytes": 349696,
+      "format": ".xls",
+      "status": "EXCLUDED",
+      "tables": [
+        {
+          "sheet": "ETAB_PUBLICS_COL2013-2014",
+          "rows": 1793,
+          "columns": 7
+        }
+      ],
+      "reason": "Ressource hors série d'effectifs universitaires exploitable; listes d'établissements, anciennes adresses et comptes nationaux FBCF exclus du domaine éducation."
+    },
+    {
+      "resource_id": "e13f4f7f-054e-4186-8197-bccf1bb251d2",
+      "dataset_id": "93f014c7-2b83-4fe9-b06b-48364bc8e8e8",
+      "source_url": "https://data.gov.ma/data/fr/dataset/93f014c7-2b83-4fe9-b06b-48364bc8e8e8/resource/e13f4f7f-054e-4186-8197-bccf1bb251d2/download/etablissements_publics_collegial_juillet-2026.xlsx",
+      "source_file": "data/raw/Education/Liste_des_établissements_publics_de_l_enseignement_collégial_e13f4f7f-054e-4186-8197-bccf1bb251d2.xlsx",
+      "source_sha256": "a56d7d382fb296aedc4eb00a50ca5b37908534ce2a1659a1a640f21380a91726",
+      "file_name": "Liste_des_établissements_publics_de_l_enseignement_collégial_e13f4f7f-054e-4186-8197-bccf1bb251d2.xlsx",
+      "bytes": 210449,
+      "format": ".xlsx",
+      "status": "EXCLUDED",
+      "tables": [
+        {
+          "sheet": "Etab_Publics_Collegial",
+          "rows": 2402,
+          "columns": 7
+        }
+      ],
+      "reason": "Ressource hors série d'effectifs universitaires exploitable; listes d'établissements, anciennes adresses et comptes nationaux FBCF exclus du domaine éducation."
+    },
+    {
+      "resource_id": "df6bb4cc-b694-4520-9637-69700e52817f",
+      "dataset_id": "d4589781-4f02-4fbf-9317-2088b315fa97",
+      "source_url": "https://data.gov.ma/data/fr/dataset/d4589781-4f02-4fbf-9317-2088b315fa97/resource/df6bb4cc-b694-4520-9637-69700e52817f/download/etab-ensprimaire-public-men-2013-2014-2.xls",
+      "source_file": "data/raw/Education/Liste_des_établissements_publics_de_l_enseignement_primaire__2013_df6bb4cc-b694-4520-9637-69700e52817f.xls",
+      "source_sha256": "b6e782df478e8b765856c6bcd425f6ba27197af77dcb1ec2c0cbb6bf3a57c93f",
+      "file_name": "Liste_des_établissements_publics_de_l_enseignement_primaire__2013_df6bb4cc-b694-4520-9637-69700e52817f.xls",
+      "bytes": 1352192,
+      "format": ".xls",
+      "status": "EXCLUDED",
+      "tables": [
+        {
+          "sheet": "ETAB_PUBLICS_PRIMAIRE2013-2014",
+          "rows": 7644,
+          "columns": 7
+        }
+      ],
+      "reason": "Ressource hors série d'effectifs universitaires exploitable; listes d'établissements, anciennes adresses et comptes nationaux FBCF exclus du domaine éducation."
+    },
+    {
+      "resource_id": "f1ac441c-01e5-4a63-ab3a-e45a930b9a07",
+      "dataset_id": "4de8f7dc-c536-44e8-93a8-3efd2aca2c52",
+      "source_url": "https://data.gov.ma/data/fr/dataset/4de8f7dc-c536-44e8-93a8-3efd2aca2c52/resource/f1ac441c-01e5-4a63-ab3a-e45a930b9a07/download/etab_pub_primaire_juin-2023.xlsx",
+      "source_file": "data/raw/Education/Liste_des_établissements_publics_de_l_enseignement_primaires_f1ac441c-01e5-4a63-ab3a-e45a930b9a07.xlsx",
+      "source_sha256": "fc32a4b01d8185c4000870de6c89e31835192228d14e0ddb0e7899e986bdf261",
+      "file_name": "Liste_des_établissements_publics_de_l_enseignement_primaires_f1ac441c-01e5-4a63-ab3a-e45a930b9a07.xlsx",
+      "bytes": 632747,
+      "format": ".xlsx",
+      "status": "EXCLUDED",
+      "tables": [
+        {
+          "sheet": "Etab_Pub_Primaire",
+          "rows": 7826,
+          "columns": 7
+        }
+      ],
+      "reason": "Ressource hors série d'effectifs universitaires exploitable; listes d'établissements, anciennes adresses et comptes nationaux FBCF exclus du domaine éducation."
+    },
+    {
+      "resource_id": "f98bdb47-19a8-4f4d-8407-ae08b56305d5",
+      "dataset_id": "4de8f7dc-c536-44e8-93a8-3efd2aca2c52",
+      "source_url": "https://data.gov.ma/data/fr/dataset/4de8f7dc-c536-44e8-93a8-3efd2aca2c52/resource/f98bdb47-19a8-4f4d-8407-ae08b56305d5/download/etablissements_publics_primaire_juillet-2026.xlsx",
+      "source_file": "data/raw/Education/Liste_des_établissements_publics_de_l_enseignement_primaires_f98bdb47-19a8-4f4d-8407-ae08b56305d5.xlsx",
+      "source_sha256": "e3967f57b114c01c07e5664b01a02fab6393796af4be28fb66d59945880ab148",
+      "file_name": "Liste_des_établissements_publics_de_l_enseignement_primaires_f98bdb47-19a8-4f4d-8407-ae08b56305d5.xlsx",
+      "bytes": 649492,
+      "format": ".xlsx",
+      "status": "EXCLUDED",
+      "tables": [
+        {
+          "sheet": "Etablissements_Publics_Primaire",
+          "rows": 7964,
+          "columns": 7
+        }
+      ],
+      "reason": "Ressource hors série d'effectifs universitaires exploitable; listes d'établissements, anciennes adresses et comptes nationaux FBCF exclus du domaine éducation."
+    },
+    {
+      "resource_id": "e9016d20-be2e-4fbf-9166-d316ab162deb",
+      "dataset_id": "d489657b-e0d3-4764-855a-f2e8396b9e55",
+      "source_url": "https://data.gov.ma/data/fr/dataset/d489657b-e0d3-4764-855a-f2e8396b9e55/resource/e9016d20-be2e-4fbf-9166-d316ab162deb/download/etab-enssecqualifiant-public-men-2013-2014-2.xls",
+      "source_file": "data/raw/Education/Liste_des_établissements_publics_de_l_enseignement_qualifiant__20_e9016d20-be2e-4fbf-9166-d316ab162deb.xls",
+      "source_sha256": "dbcb1041a1582028473a3fc18ea994274313d05b0a704f886c2dbe89765e145e",
+      "file_name": "Liste_des_établissements_publics_de_l_enseignement_qualifiant__20_e9016d20-be2e-4fbf-9166-d316ab162deb.xls",
+      "bytes": 215040,
+      "format": ".xls",
+      "status": "EXCLUDED",
+      "tables": [
+        {
+          "sheet": "ETAB_PUBLICS_QUAL2013-2014",
+          "rows": 1041,
+          "columns": 7
+        }
+      ],
+      "reason": "Ressource hors série d'effectifs universitaires exploitable; listes d'établissements, anciennes adresses et comptes nationaux FBCF exclus du domaine éducation."
+    },
+    {
+      "resource_id": "79be3591-0613-4277-a3c4-57c88ddd5954",
+      "dataset_id": "c6e7f5ea-8873-488d-af1d-eb8ca4b8752c",
+      "source_url": "https://data.gov.ma/data/fr/dataset/c6e7f5ea-8873-488d-af1d-eb8ca4b8752c/resource/79be3591-0613-4277-a3c4-57c88ddd5954/download/formation_2022.xlsx",
+      "source_file": "data/raw/Education/Mer_en_chiffres_2022_-_Formation_79be3591-0613-4277-a3c4-57c88ddd5954.xlsx",
+      "source_sha256": "0a90bf045ae470a85f3231891161add541dc15d8d1054d4c26d10d14d2d71c13",
+      "file_name": "Mer_en_chiffres_2022_-_Formation_79be3591-0613-4277-a3c4-57c88ddd5954.xlsx",
+      "bytes": 31597,
+      "format": ".xlsx",
+      "status": "EXCLUDED",
+      "tables": [
+        {
+          "sheet": "Formation",
+          "rows": 262,
+          "columns": 15
+        }
+      ],
+      "reason": "Ressource hors série d'effectifs universitaires exploitable; listes d'établissements, anciennes adresses et comptes nationaux FBCF exclus du domaine éducation."
+    },
+    {
+      "resource_id": "35f13300-a1db-4d64-8af0-bbe619e0a2f1",
+      "dataset_id": "d79c0267-1852-4da5-b1e8-291560899244",
+      "source_url": "https://data.gov.ma/data/ar/dataset/d79c0267-1852-4da5-b1e8-291560899244/resource/35f13300-a1db-4d64-8af0-bbe619e0a2f1/download/universites-marocaines-enssup-2014.xls",
+      "source_file": "data/raw/Education/Universités_Marocaines_2014_35f13300-a1db-4d64-8af0-bbe619e0a2f1.xls",
+      "source_sha256": "df013fec3b44c97bdc42a7a334304687b107da024dea81ccfb42208dd5db7d5e",
+      "file_name": "Universités_Marocaines_2014_35f13300-a1db-4d64-8af0-bbe619e0a2f1.xls",
+      "bytes": 24576,
+      "format": ".xls",
+      "status": "EXCLUDED",
+      "tables": [
+        {
+          "sheet": "Universités marocaines",
+          "rows": 16,
+          "columns": 6
+        }
+      ],
+      "reason": "Ressource hors série d'effectifs universitaires exploitable; listes d'établissements, anciennes adresses et comptes nationaux FBCF exclus du domaine éducation."
+    }
+  ],
+  "exclusions": [
+    {
+      "resource_id": "a29e2041-1ce6-46e6-89cc-0b343fca6f12",
+      "file": "data/raw/Education/Etablissements_de_formation_des_cadres-Formation_pédagogique_2014_a29e2041-1ce6-46e6-89cc-0b343fca6f12.xls",
+      "reason": "Ressource hors série d'effectifs universitaires exploitable; listes d'établissements, anciennes adresses et comptes nationaux FBCF exclus du domaine éducation."
+    },
+    {
+      "resource_id": "3e5d7eed-180d-49b1-a67c-b3ffb04306e0",
+      "file": "data/raw/Education/Etablissements_de_formation_des_cadres-Formation_scientifique_et__3e5d7eed-180d-49b1-a67c-b3ffb04306e0.xls",
+      "reason": "Ressource hors série d'effectifs universitaires exploitable; listes d'établissements, anciennes adresses et comptes nationaux FBCF exclus du domaine éducation."
+    },
+    {
+      "resource_id": "71725f87-8d6a-42ae-8d75-cbe2f9bd773b",
+      "file": "data/raw/Education/Etablissements_de_formation_des_cadres-Formation_économique_jurid_71725f87-8d6a-42ae-8d75-cbe2f9bd773b.xls",
+      "reason": "Ressource hors série d'effectifs universitaires exploitable; listes d'établissements, anciennes adresses et comptes nationaux FBCF exclus du domaine éducation."
+    },
+    {
+      "resource_id": "2ecdbbad-4825-439d-b873-fcd1a9c33aa9",
+      "file": "data/raw/Education/Formation_brut_du_capital_fixe_aux_prix_constants__Annuelle_Base__2ecdbbad-4825-439d-b873-fcd1a9c33aa9.xlsx",
+      "reason": "Ressource hors série d'effectifs universitaires exploitable; listes d'établissements, anciennes adresses et comptes nationaux FBCF exclus du domaine éducation."
+    },
+    {
+      "resource_id": "fe7870d3-97a6-445a-ba95-9efaf85e76d5",
+      "file": "data/raw/Education/Formation_brut_du_capital_fixe_aux_prix_constants__Annuelle_Base__fe7870d3-97a6-445a-ba95-9efaf85e76d5.xlsx",
+      "reason": "Ressource hors série d'effectifs universitaires exploitable; listes d'établissements, anciennes adresses et comptes nationaux FBCF exclus du domaine éducation."
+    },
+    {
+      "resource_id": "d6a2de2e-b3bd-41dc-807e-a22faff1e57a",
+      "file": "data/raw/Education/Formation_brut_du_capital_fixe_aux_prix_courants__Annuelle_Base_2_d6a2de2e-b3bd-41dc-807e-a22faff1e57a.xlsx",
+      "reason": "Ressource hors série d'effectifs universitaires exploitable; listes d'établissements, anciennes adresses et comptes nationaux FBCF exclus du domaine éducation."
+    },
+    {
+      "resource_id": "fb7b22b0-f39a-48fb-90d6-94795f240d04",
+      "file": "data/raw/Education/Formation_brut_du_capital_fixe_aux_prix_courants__Annuelle_Base_2_fb7b22b0-f39a-48fb-90d6-94795f240d04.xlsx",
+      "reason": "Ressource hors série d'effectifs universitaires exploitable; listes d'établissements, anciennes adresses et comptes nationaux FBCF exclus du domaine éducation."
+    },
+    {
+      "resource_id": "c10ecd26-8e0b-4731-bce0-245e308fe261",
+      "file": "data/raw/Education/Formation_brute_de_capital_fixe_par_produit_en_volume_aux_prix_de_c10ecd26-8e0b-4731-bce0-245e308fe261.xlsx",
+      "reason": "Ressource hors série d'effectifs universitaires exploitable; listes d'établissements, anciennes adresses et comptes nationaux FBCF exclus du domaine éducation."
+    },
+    {
+      "resource_id": "fa58f054-3381-4568-b029-9e6863cd0b8d",
+      "file": "data/raw/Education/Formation_brute_de_capital_fixe_par_produit_en_volume_aux_prix_de_fa58f054-3381-4568-b029-9e6863cd0b8d.xlsx",
+      "reason": "Ressource hors série d'effectifs universitaires exploitable; listes d'établissements, anciennes adresses et comptes nationaux FBCF exclus du domaine éducation."
+    },
+    {
+      "resource_id": "2c98508b-d650-4d9b-919a-4710780cdf8c",
+      "file": "data/raw/Education/Formation_brute_de_capital_fixe_par_produit_à_prix_courants__Annu_2c98508b-d650-4d9b-919a-4710780cdf8c.xlsx",
+      "reason": "Ressource hors série d'effectifs universitaires exploitable; listes d'établissements, anciennes adresses et comptes nationaux FBCF exclus du domaine éducation."
+    },
+    {
+      "resource_id": "bdf552d8-0a71-44df-915e-0ad0b1673cfd",
+      "file": "data/raw/Education/Formation_brute_de_capital_fixe_par_produit_à_prix_courants__Annu_bdf552d8-0a71-44df-915e-0ad0b1673cfd.xlsx",
+      "reason": "Ressource hors série d'effectifs universitaires exploitable; listes d'établissements, anciennes adresses et comptes nationaux FBCF exclus du domaine éducation."
+    },
+    {
+      "resource_id": "ee46d857-ad0e-42ee-9659-762394d745b0",
+      "file": "data/raw/Education/Formation_brute_du_capital_fixe_aux_prix_courants__en_millions_de_ee46d857-ad0e-42ee-9659-762394d745b0.xlsx",
+      "reason": "Ressource hors série d'effectifs universitaires exploitable; listes d'établissements, anciennes adresses et comptes nationaux FBCF exclus du domaine éducation."
+    },
+    {
+      "resource_id": "fffc9164-14f8-4984-ab76-07c04d9db24d",
+      "file": "data/raw/Education/Formation_brute_du_capital_fixe_en_volume__en____2010-2020_fffc9164-14f8-4984-ab76-07c04d9db24d.xlsx",
+      "reason": "Ressource hors série d'effectifs universitaires exploitable; listes d'établissements, anciennes adresses et comptes nationaux FBCF exclus du domaine éducation."
+    },
+    {
+      "resource_id": "9413eac0-cbce-4db2-b2f3-51ab18ae2363",
+      "file": "data/raw/Education/Indice_de_Transformation_de_Bertelsmann__BTI___2006-_2024__9413eac0-cbce-4db2-b2f3-51ab18ae2363.xlsx",
+      "reason": "Ressource hors série d'effectifs universitaires exploitable; listes d'établissements, anciennes adresses et comptes nationaux FBCF exclus du domaine éducation."
+    },
+    {
+      "resource_id": "ffb248f5-d059-45b3-93ca-90da47b86d12",
+      "file": "data/raw/Education/Indice_de_Transformation_de_Bertelsmann__BTI___2006-_2024__ffb248f5-d059-45b3-93ca-90da47b86d12.xlsx",
+      "reason": "Ressource hors série d'effectifs universitaires exploitable; listes d'établissements, anciennes adresses et comptes nationaux FBCF exclus du domaine éducation."
+    },
+    {
+      "resource_id": "2c98c6ee-af7d-4b36-9015-c56dab502b36",
+      "file": "data/raw/Education/Liste_des_chroniques_des_programmes___émissions_d_informations_2M_2c98c6ee-af7d-4b36-9015-c56dab502b36.xlsx",
+      "reason": "Ressource hors série d'effectifs universitaires exploitable; listes d'établissements, anciennes adresses et comptes nationaux FBCF exclus du domaine éducation."
+    },
+    {
+      "resource_id": "52bdcdfb-3d94-4fd0-9eb3-03acca2e8aca",
+      "file": "data/raw/Education/Liste_des_chroniques_des_programmes___émissions_d_informations_2M_52bdcdfb-3d94-4fd0-9eb3-03acca2e8aca.xlsx",
+      "reason": "Ressource hors série d'effectifs universitaires exploitable; listes d'établissements, anciennes adresses et comptes nationaux FBCF exclus du domaine éducation."
+    },
+    {
+      "resource_id": "7f4ed5f0-690e-49e5-b251-e2c0f0ec2669",
+      "file": "data/raw/Education/Liste_des_chroniques_des_programmes___émissions_d_informations_2M_7f4ed5f0-690e-49e5-b251-e2c0f0ec2669.xlsx",
+      "reason": "Ressource hors série d'effectifs universitaires exploitable; listes d'établissements, anciennes adresses et comptes nationaux FBCF exclus du domaine éducation."
+    },
+    {
+      "resource_id": "1efc3be5-046e-438a-a6d0-9d9bac2dd492",
+      "file": "data/raw/Education/Liste_des_établissements_de_l_enseignement_privés_1efc3be5-046e-438a-a6d0-9d9bac2dd492.xlsx",
+      "reason": "Ressource hors série d'effectifs universitaires exploitable; listes d'établissements, anciennes adresses et comptes nationaux FBCF exclus du domaine éducation."
+    },
+    {
+      "resource_id": "4f6dd560-bad6-4418-b5e8-73ca57811b13",
+      "file": "data/raw/Education/Liste_des_établissements_de_l_enseignement_privés_4f6dd560-bad6-4418-b5e8-73ca57811b13.xlsx",
+      "reason": "Ressource hors série d'effectifs universitaires exploitable; listes d'établissements, anciennes adresses et comptes nationaux FBCF exclus du domaine éducation."
+    },
+    {
+      "resource_id": "445627e2-b1ba-48f5-95ec-7e3aa9a1570f",
+      "file": "data/raw/Education/Liste_des_établissements_publics_de_l_enseignement_collégial_445627e2-b1ba-48f5-95ec-7e3aa9a1570f.xlsx",
+      "reason": "Ressource hors série d'effectifs universitaires exploitable; listes d'établissements, anciennes adresses et comptes nationaux FBCF exclus du domaine éducation."
+    },
+    {
+      "resource_id": "c9598629-cf29-42eb-882e-90f4cbc4579e",
+      "file": "data/raw/Education/Liste_des_établissements_publics_de_l_enseignement_collégial__201_c9598629-cf29-42eb-882e-90f4cbc4579e.xls",
+      "reason": "Ressource hors série d'effectifs universitaires exploitable; listes d'établissements, anciennes adresses et comptes nationaux FBCF exclus du domaine éducation."
+    },
+    {
+      "resource_id": "e13f4f7f-054e-4186-8197-bccf1bb251d2",
+      "file": "data/raw/Education/Liste_des_établissements_publics_de_l_enseignement_collégial_e13f4f7f-054e-4186-8197-bccf1bb251d2.xlsx",
+      "reason": "Ressource hors série d'effectifs universitaires exploitable; listes d'établissements, anciennes adresses et comptes nationaux FBCF exclus du domaine éducation."
+    },
+    {
+      "resource_id": "df6bb4cc-b694-4520-9637-69700e52817f",
+      "file": "data/raw/Education/Liste_des_établissements_publics_de_l_enseignement_primaire__2013_df6bb4cc-b694-4520-9637-69700e52817f.xls",
+      "reason": "Ressource hors série d'effectifs universitaires exploitable; listes d'établissements, anciennes adresses et comptes nationaux FBCF exclus du domaine éducation."
+    },
+    {
+      "resource_id": "f1ac441c-01e5-4a63-ab3a-e45a930b9a07",
+      "file": "data/raw/Education/Liste_des_établissements_publics_de_l_enseignement_primaires_f1ac441c-01e5-4a63-ab3a-e45a930b9a07.xlsx",
+      "reason": "Ressource hors série d'effectifs universitaires exploitable; listes d'établissements, anciennes adresses et comptes nationaux FBCF exclus du domaine éducation."
+    },
+    {
+      "resource_id": "f98bdb47-19a8-4f4d-8407-ae08b56305d5",
+      "file": "data/raw/Education/Liste_des_établissements_publics_de_l_enseignement_primaires_f98bdb47-19a8-4f4d-8407-ae08b56305d5.xlsx",
+      "reason": "Ressource hors série d'effectifs universitaires exploitable; listes d'établissements, anciennes adresses et comptes nationaux FBCF exclus du domaine éducation."
+    },
+    {
+      "resource_id": "e9016d20-be2e-4fbf-9166-d316ab162deb",
+      "file": "data/raw/Education/Liste_des_établissements_publics_de_l_enseignement_qualifiant__20_e9016d20-be2e-4fbf-9166-d316ab162deb.xls",
+      "reason": "Ressource hors série d'effectifs universitaires exploitable; listes d'établissements, anciennes adresses et comptes nationaux FBCF exclus du domaine éducation."
+    },
+    {
+      "resource_id": "79be3591-0613-4277-a3c4-57c88ddd5954",
+      "file": "data/raw/Education/Mer_en_chiffres_2022_-_Formation_79be3591-0613-4277-a3c4-57c88ddd5954.xlsx",
+      "reason": "Ressource hors série d'effectifs universitaires exploitable; listes d'établissements, anciennes adresses et comptes nationaux FBCF exclus du domaine éducation."
+    },
+    {
+      "resource_id": "35f13300-a1db-4d64-8af0-bbe619e0a2f1",
+      "file": "data/raw/Education/Universités_Marocaines_2014_35f13300-a1db-4d64-8af0-bbe619e0a2f1.xls",
+      "reason": "Ressource hors série d'effectifs universitaires exploitable; listes d'établissements, anciennes adresses et comptes nationaux FBCF exclus du domaine éducation."
+    }
+  ],
+  "silver_path": "data/processed/environment/Education/silver.csv",
+  "gold_candidates_path": "data/processed/environment/Education/gold_candidates.csv"
+}
