@@ -1,0 +1,110 @@
+{
+  "domain": "Transport_Logistique",
+  "raw_file_count": 3,
+  "silver_observation_count": 55,
+  "gold_candidate_count": 54,
+  "review_count": 1,
+  "periods": [
+    "2005",
+    "2006",
+    "2007",
+    "2008",
+    "2009",
+    "2010"
+  ],
+  "units": [
+    "En %",
+    "En Km",
+    "En milliers",
+    "En milliers de Km",
+    "En million vehicules / jour",
+    "En millions DH",
+    "En nombre",
+    "En vehicules / jour"
+  ],
+  "duplicate_source_cells": 0,
+  "duplicate_grains": 0,
+  "inventory": [
+    {
+      "resource_id": "c225be74-70c2-4abc-8bae-e65033508f11",
+      "dataset_id": "15d4322e-0579-4f05-aa7e-ee8d645c141a",
+      "source_url": "https://data.gov.ma/data/fr/dataset/15d4322e-0579-4f05-aa7e-ee8d645c141a/resource/c225be74-70c2-4abc-8bae-e65033508f11/download/indicateurs-transport-mef-2011.xls",
+      "source_file": "data/raw/Transport_Logistique/Indicateurs_du_transport_2011_c225be74-70c2-4abc-8bae-e65033508f11.xls",
+      "source_sha256": "8596557001770fd4b313e8029a241c4a52a6cc4d0e1889eeb10e236c57fcc718",
+      "file_name": "Indicateurs_du_transport_2011_c225be74-70c2-4abc-8bae-e65033508f11.xls",
+      "bytes": 26624,
+      "format": ".xls",
+      "status": "REVIEW",
+      "tables": [
+        {
+          "sheet": "Feuil1",
+          "rows": 36,
+          "columns": 7
+        },
+        {
+          "sheet": "Feuil2",
+          "rows": 0,
+          "columns": 0
+        },
+        {
+          "sheet": "Feuil3",
+          "rows": 0,
+          "columns": 0
+        }
+      ],
+      "reason": "Valeur nulle à vérifier dans source historique"
+    },
+    {
+      "resource_id": "685bf1e2-adbc-483b-b252-b53eea9f06f3",
+      "dataset_id": "6ca04917-33fa-4f83-9723-98f2d740fecf",
+      "source_url": "https://data.gov.ma/data/fr/dataset/6ca04917-33fa-4f83-9723-98f2d740fecf/resource/685bf1e2-adbc-483b-b252-b53eea9f06f3/download/indicateurs-sectoriels-transport.xlsx",
+      "source_file": "data/raw/Transport_Logistique/Indicateurs_sectoriels_-_Transport_2010-2020_685bf1e2-adbc-483b-b252-b53eea9f06f3.xlsx",
+      "source_sha256": "76cf3cd0452a6a3ab99c2651071e0613d867203ef9cd8f68e5e1cd05d0ab8ea6",
+      "file_name": "Indicateurs_sectoriels_-_Transport_2010-2020_685bf1e2-adbc-483b-b252-b53eea9f06f3.xlsx",
+      "bytes": 60039,
+      "format": ".xlsx",
+      "status": "EXCLUDED",
+      "tables": [
+        {
+          "sheet": "Transports",
+          "rows": 32,
+          "columns": 8
+        }
+      ],
+      "reason": "Aucun tableau transport de séries annuelles civiles et unités explicites; les données télécoms logées dans ce dossier sont hors domaine."
+    },
+    {
+      "resource_id": "2b5ab40f-9d4e-4463-b095-e63c970bdc7c",
+      "dataset_id": "8ef47f03-8816-40a3-86f0-ac756360e154",
+      "source_url": "https://data.gov.ma/data/fr/dataset/8ef47f03-8816-40a3-86f0-ac756360e154/resource/2b5ab40f-9d4e-4463-b095-e63c970bdc7c/download/trafic-voix_sms.xlsx",
+      "source_file": "data/raw/Transport_Logistique/Trafic_sortant_de_la_Voix_et_des_SMS_2b5ab40f-9d4e-4463-b095-e63c970bdc7c.xlsx",
+      "source_sha256": "2ffd472d68c220b4c4db5cf86454d6f1fa00674336a8ce37f50ef4dcf414f0c3",
+      "file_name": "Trafic_sortant_de_la_Voix_et_des_SMS_2b5ab40f-9d4e-4463-b095-e63c970bdc7c.xlsx",
+      "bytes": 12907,
+      "format": ".xlsx",
+      "status": "EXCLUDED",
+      "tables": [
+        {
+          "sheet": "Trafic Voix_SMS",
+          "rows": 88,
+          "columns": 12
+        }
+      ],
+      "reason": "Aucun tableau transport de séries annuelles civiles et unités explicites; les données télécoms logées dans ce dossier sont hors domaine."
+    }
+  ],
+  "exclusions": [
+    {
+      "resource_id": "685bf1e2-adbc-483b-b252-b53eea9f06f3",
+      "file": "data/raw/Transport_Logistique/Indicateurs_sectoriels_-_Transport_2010-2020_685bf1e2-adbc-483b-b252-b53eea9f06f3.xlsx",
+      "reason": "Aucun tableau transport de séries annuelles civiles et unités explicites; les données télécoms logées dans ce dossier sont hors domaine."
+    },
+    {
+      "resource_id": "2b5ab40f-9d4e-4463-b095-e63c970bdc7c",
+      "file": "data/raw/Transport_Logistique/Trafic_sortant_de_la_Voix_et_des_SMS_2b5ab40f-9d4e-4463-b095-e63c970bdc7c.xlsx",
+      "reason": "Aucun tableau transport de séries annuelles civiles et unités explicites; les données télécoms logées dans ce dossier sont hors domaine."
+    }
+  ],
+  "silver_path": "data/processed/environment/Transport_Logistique/silver.csv",
+  "gold_candidates_path": "data/processed/environment/Transport_Logistique/gold_candidates.csv"
+}

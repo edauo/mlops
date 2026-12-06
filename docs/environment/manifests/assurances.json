@@ -1,0 +1,287 @@
+{
+  "domain": "Assurances",
+  "raw_file_count": 11,
+  "silver_observation_count": 278,
+  "gold_candidate_count": 253,
+  "review_count": 25,
+  "periods": [
+    "2005",
+    "2006",
+    "2007",
+    "2008",
+    "2009",
+    "2011",
+    "2012",
+    "2013",
+    "2014",
+    "2015",
+    "2015/16",
+    "2016",
+    "2016/17",
+    "2017",
+    "2017/18",
+    "2018",
+    "2018/19",
+    "2019",
+    "2019/20",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+  ],
+  "units": [
+    "%",
+    "En %",
+    "En millions dh",
+    "million MAD"
+  ],
+  "duplicate_source_cells": 0,
+  "duplicate_grains": 0,
+  "inventory": [
+    {
+      "resource_id": "0d3d7164-a374-441e-9b88-78ccde196d44",
+      "dataset_id": "c06ff1a5-ab9a-4561-b8bc-75998018fbe3",
+      "source_url": "https://data.gov.ma/data/fr/dataset/c06ff1a5-ab9a-4561-b8bc-75998018fbe3/resource/0d3d7164-a374-441e-9b88-78ccde196d44/download/compte-technique-vie-simplifie-2022-2024.xlsx",
+      "source_file": "data/raw/Assurances/Compte_technique_simplifié_de_l_assurance_vie_0d3d7164-a374-441e-9b88-78ccde196d44.xlsx",
+      "source_sha256": "782899e4c0e2588eb90c5875c65204ad10a4abfbb40c55921b0d923448bd20ce",
+      "file_name": "Compte_technique_simplifié_de_l_assurance_vie_0d3d7164-a374-441e-9b88-78ccde196d44.xlsx",
+      "bytes": 10156,
+      "format": ".xlsx",
+      "status": "CANDIDATE",
+      "tables": [
+        {
+          "sheet": "Compte-technique-vie-simplifié ",
+          "rows": 8,
+          "columns": 19
+        }
+      ],
+      "reason": ""
+    },
+    {
+      "resource_id": "1da4fe39-891d-4574-a52a-cbe1aca6247b",
+      "dataset_id": "0667a7a6-fa24-44e6-847d-e95c42da42c8",
+      "source_url": "https://data.gov.ma/data/fr/dataset/0667a7a6-fa24-44e6-847d-e95c42da42c8/resource/1da4fe39-891d-4574-a52a-cbe1aca6247b/download/indicateurs-assurances-mef-2011.xls",
+      "source_file": "data/raw/Assurances/Indicateurs_Assurances_2011_1da4fe39-891d-4574-a52a-cbe1aca6247b.xls",
+      "source_sha256": "bdf2fd5735e536e51ef2cc3ea39d2435d4f6e1392f3ff7e82a1e46302b701305",
+      "file_name": "Indicateurs_Assurances_2011_1da4fe39-891d-4574-a52a-cbe1aca6247b.xls",
+      "bytes": 24064,
+      "format": ".xls",
+      "status": "CANDIDATE",
+      "tables": [
+        {
+          "sheet": "Feuil1",
+          "rows": 10,
+          "columns": 6
+        },
+        {
+          "sheet": "Feuil2",
+          "rows": 0,
+          "columns": 0
+        },
+        {
+          "sheet": "Feuil3",
+          "rows": 0,
+          "columns": 0
+        }
+      ],
+      "reason": ""
+    },
+    {
+      "resource_id": "925fc0cf-511a-4b19-9b53-c463e7b39c22",
+      "dataset_id": "a7ee9e5b-cc71-4415-a3ad-e52ddf5c5cee",
+      "source_url": "https://data.gov.ma/data/fr/dataset/a7ee9e5b-cc71-4415-a3ad-e52ddf5c5cee/resource/925fc0cf-511a-4b19-9b53-c463e7b39c22/download/indicateurs-sectoriels-assurances.xlsx",
+      "source_file": "data/raw/Assurances/Indicateurs_sectoriels_-Assurances_2010-2020_925fc0cf-511a-4b19-9b53-c463e7b39c22.xlsx",
+      "source_sha256": "226d96f171b6a163a1f4a90b5f9bc00667f50a03bd004961df759e448be5e99c",
+      "file_name": "Indicateurs_sectoriels_-Assurances_2010-2020_925fc0cf-511a-4b19-9b53-c463e7b39c22.xlsx",
+      "bytes": 56414,
+      "format": ".xlsx",
+      "status": "REVIEW",
+      "tables": [
+        {
+          "sheet": "Assurances",
+          "rows": 55,
+          "columns": 8
+        }
+      ],
+      "reason": "Période source 2015/16 etc. à valider avant projection Gold"
+    },
+    {
+      "resource_id": "45dc0f80-8b31-42ce-af3a-24ef2f1873ee",
+      "dataset_id": "c669161f-9093-4939-b615-96182db3b439",
+      "source_url": "https://data.gov.ma/data/dataset/c669161f-9093-4939-b615-96182db3b439/resource/45dc0f80-8b31-42ce-af3a-24ef2f1873ee/download/principaux-indicateurs-de-lassurance-maladie-obligatoire-de-base-2021.xlsx",
+      "source_file": "data/raw/Assurances/Principaux_indicateurs_de_l_assurance_maladie_obligatoire_de_base_45dc0f80-8b31-42ce-af3a-24ef2f1873ee.xlsx",
+      "source_sha256": "7a65fb3c95d18254c54475d02065f6ff7f0d0b4753aacdf8934e4ad6b7a5ab0f",
+      "file_name": "Principaux_indicateurs_de_l_assurance_maladie_obligatoire_de_base_45dc0f80-8b31-42ce-af3a-24ef2f1873ee.xlsx",
+      "bytes": 10304,
+      "format": ".xlsx",
+      "status": "EXCLUDED",
+      "tables": [
+        {
+          "sheet": "INDICATEURS DE L'AMO 2021",
+          "rows": 12,
+          "columns": 7
+        }
+      ],
+      "reason": "Pas de série annuelle dont les unités et dimensions sont explicites; annuaires, fiches narratives, tableaux AMO redondants et classeurs de métadonnées exclus."
+    },
+    {
+      "resource_id": "c629ed7c-8b7b-4b85-809d-382be8ffb3f5",
+      "dataset_id": "c669161f-9093-4939-b615-96182db3b439",
+      "source_url": "https://data.gov.ma/data/dataset/c669161f-9093-4939-b615-96182db3b439/resource/c629ed7c-8b7b-4b85-809d-382be8ffb3f5/download/principaux-indicateurs-de-lassurance-maladie-obligatoire-de-base-2023.xlsx",
+      "source_file": "data/raw/Assurances/Principaux_indicateurs_de_l_assurance_maladie_obligatoire_de_base_c629ed7c-8b7b-4b85-809d-382be8ffb3f5.xlsx",
+      "source_sha256": "58ff8d268c82be8afeaf82a546d4c31ea4561eed5b94839e88e8bf15596895a7",
+      "file_name": "Principaux_indicateurs_de_l_assurance_maladie_obligatoire_de_base_c629ed7c-8b7b-4b85-809d-382be8ffb3f5.xlsx",
+      "bytes": 9861,
+      "format": ".xlsx",
+      "status": "EXCLUDED",
+      "tables": [
+        {
+          "sheet": "INDICATEURS DE L'AMO 2023",
+          "rows": 12,
+          "columns": 7
+        }
+      ],
+      "reason": "Pas de série annuelle dont les unités et dimensions sont explicites; annuaires, fiches narratives, tableaux AMO redondants et classeurs de métadonnées exclus."
+    },
+    {
+      "resource_id": "2977ac9f-ea46-4f84-8315-15af0a863775",
+      "dataset_id": "64cc1126-a0ad-489d-80c4-ee87408ea276",
+      "source_url": "https://data.gov.ma/data/fr/dataset/64cc1126-a0ad-489d-80c4-ee87408ea276/resource/2977ac9f-ea46-4f84-8315-15af0a863775/download/statistiques-assurance-maladie-obligatoire-de-base-2023.xlsx",
+      "source_file": "data/raw/Assurances/Statistiques_de_l_assurance_maladie_obligatoire_de_base__2012-202_2977ac9f-ea46-4f84-8315-15af0a863775.xlsx",
+      "source_sha256": "4adfd49cf6ff25d27e38a1d68f99bbac40fbe77f8284c7e680fb3bf6d6cd6023",
+      "file_name": "Statistiques_de_l_assurance_maladie_obligatoire_de_base__2012-202_2977ac9f-ea46-4f84-8315-15af0a863775.xlsx",
+      "bytes": 16259,
+      "format": ".xlsx",
+      "status": "EXCLUDED",
+      "tables": [
+        {
+          "sheet": "AMO de base",
+          "rows": 82,
+          "columns": 15
+        }
+      ],
+      "reason": "Pas de série annuelle dont les unités et dimensions sont explicites; annuaires, fiches narratives, tableaux AMO redondants et classeurs de métadonnées exclus."
+    },
+    {
+      "resource_id": "1cc9b046-69e9-4ee6-9efd-3288a8febb40",
+      "dataset_id": "a0abac37-aa76-46b3-880b-d85927ddecd0",
+      "source_url": "https://data.gov.ma/data/dataset/a0abac37-aa76-46b3-880b-d85927ddecd0/resource/1cc9b046-69e9-4ee6-9efd-3288a8febb40/download/i_i2865_metadata.xlsx",
+      "source_file": "data/raw/Assurances/Taux_de_couverture_des_travailleurs_salariés_de_15_ans_et_plus_pa_1cc9b046-69e9-4ee6-9efd-3288a8febb40.xlsx",
+      "source_sha256": "fd308f4bc550b5bf60be97842e526bec9d7aff58da84d2c297ad70a2d9e11560",
+      "file_name": "Taux_de_couverture_des_travailleurs_salariés_de_15_ans_et_plus_pa_1cc9b046-69e9-4ee6-9efd-3288a8febb40.xlsx",
+      "bytes": 3664,
+      "format": ".xlsx",
+      "status": "EXCLUDED",
+      "tables": [
+        {
+          "sheet": "Metadata",
+          "rows": 5,
+          "columns": 2
+        }
+      ],
+      "reason": "Pas de série annuelle dont les unités et dimensions sont explicites; annuaires, fiches narratives, tableaux AMO redondants et classeurs de métadonnées exclus."
+    },
+    {
+      "resource_id": "d2bd1d1c-d419-4a64-94f0-3ac8342150e2",
+      "dataset_id": "a0abac37-aa76-46b3-880b-d85927ddecd0",
+      "source_url": "https://data.gov.ma/data/dataset/a0abac37-aa76-46b3-880b-d85927ddecd0/resource/d2bd1d1c-d419-4a64-94f0-3ac8342150e2/download/i_i2865_data.xlsx",
+      "source_file": "data/raw/Assurances/Taux_de_couverture_des_travailleurs_salariés_de_15_ans_et_plus_pa_d2bd1d1c-d419-4a64-94f0-3ac8342150e2.xlsx",
+      "source_sha256": "724436399214c9216b51e671631d50f6f00ac10be49d0f61e6055738d2afce7f",
+      "file_name": "Taux_de_couverture_des_travailleurs_salariés_de_15_ans_et_plus_pa_d2bd1d1c-d419-4a64-94f0-3ac8342150e2.xlsx",
+      "bytes": 3925,
+      "format": ".xlsx",
+      "status": "CANDIDATE",
+      "tables": [
+        {
+          "sheet": "Data",
+          "rows": 5,
+          "columns": 16
+        }
+      ],
+      "reason": ""
+    },
+    {
+      "resource_id": "debd50ad-c2eb-4d1e-b2b2-7affe92e0437",
+      "dataset_id": "6d25d007-07e4-4a4d-908b-f059603323ba",
+      "source_url": "https://data.gov.ma/data/fr/dataset/6d25d007-07e4-4a4d-908b-f059603323ba/resource/debd50ad-c2eb-4d1e-b2b2-7affe92e0437/download/evolution-des-charges-de-prestations-non-vie-2022-2024.xlsx",
+      "source_file": "data/raw/Assurances/Évolution_des_charges_de_prestations_en_assurance_non-vie_debd50ad-c2eb-4d1e-b2b2-7affe92e0437.xlsx",
+      "source_sha256": "69540def3c158d7af00307958df2be0926547f0d5d51e1997e051cc1409f2465",
+      "file_name": "Évolution_des_charges_de_prestations_en_assurance_non-vie_debd50ad-c2eb-4d1e-b2b2-7affe92e0437.xlsx",
+      "bytes": 9723,
+      "format": ".xlsx",
+      "status": "CANDIDATE",
+      "tables": [
+        {
+          "sheet": "Ev-charges-prestations-non-vie",
+          "rows": 17,
+          "columns": 4
+        }
+      ],
+      "reason": ""
+    },
+    {
+      "resource_id": "478eb22e-887f-4377-82f4-bb465bafb4be",
+      "dataset_id": "a1166f16-f122-4689-8710-f08d599debcc",
+      "source_url": "https://data.gov.ma/data/fr/dataset/a1166f16-f122-4689-8710-f08d599debcc/resource/478eb22e-887f-4377-82f4-bb465bafb4be/download/evolution-des-prestations-et-frais-payes-non-vie-2022-2024.xlsx",
+      "source_file": "data/raw/Assurances/Évolution_des_prestations_et_frais_payés_en_assurance_non-vie_478eb22e-887f-4377-82f4-bb465bafb4be.xlsx",
+      "source_sha256": "6b2d0ad81da6d7a380362dd26e000e522cee4f5e32f50469bddb2f2d9bb53ad2",
+      "file_name": "Évolution_des_prestations_et_frais_payés_en_assurance_non-vie_478eb22e-887f-4377-82f4-bb465bafb4be.xlsx",
+      "bytes": 9752,
+      "format": ".xlsx",
+      "status": "CANDIDATE",
+      "tables": [
+        {
+          "sheet": "Ev-prestations-fraispayés-nv",
+          "rows": 17,
+          "columns": 4
+        }
+      ],
+      "reason": ""
+    },
+    {
+      "resource_id": "4c916d8f-5583-43dc-92e4-5357c763332a",
+      "dataset_id": "486fe61d-76a7-46b1-8cf7-3c13e93129a1",
+      "source_url": "https://data.gov.ma/data/fr/dataset/486fe61d-76a7-46b1-8cf7-3c13e93129a1/resource/4c916d8f-5583-43dc-92e4-5357c763332a/download/evolution-des-primes-emises-non-vie-2022-2024.xlsx",
+      "source_file": "data/raw/Assurances/Évolution_des_primes_émises_en_assurance_non-vie_4c916d8f-5583-43dc-92e4-5357c763332a.xlsx",
+      "source_sha256": "faa2721b155fa88453822c60adb26c9e15bc764e9a834af2ec2e2426590c8a91",
+      "file_name": "Évolution_des_primes_émises_en_assurance_non-vie_4c916d8f-5583-43dc-92e4-5357c763332a.xlsx",
+      "bytes": 9727,
+      "format": ".xlsx",
+      "status": "CANDIDATE",
+      "tables": [
+        {
+          "sheet": "Ev-primes-émises-nonvie",
+          "rows": 17,
+          "columns": 4
+        }
+      ],
+      "reason": ""
+    }
+  ],
+  "exclusions": [
+    {
+      "resource_id": "45dc0f80-8b31-42ce-af3a-24ef2f1873ee",
+      "file": "data/raw/Assurances/Principaux_indicateurs_de_l_assurance_maladie_obligatoire_de_base_45dc0f80-8b31-42ce-af3a-24ef2f1873ee.xlsx",
+      "reason": "Pas de série annuelle dont les unités et dimensions sont explicites; annuaires, fiches narratives, tableaux AMO redondants et classeurs de métadonnées exclus."
+    },
+    {
+      "resource_id": "c629ed7c-8b7b-4b85-809d-382be8ffb3f5",
+      "file": "data/raw/Assurances/Principaux_indicateurs_de_l_assurance_maladie_obligatoire_de_base_c629ed7c-8b7b-4b85-809d-382be8ffb3f5.xlsx",
+      "reason": "Pas de série annuelle dont les unités et dimensions sont explicites; annuaires, fiches narratives, tableaux AMO redondants et classeurs de métadonnées exclus."
+    },
+    {
+      "resource_id": "2977ac9f-ea46-4f84-8315-15af0a863775",
+      "file": "data/raw/Assurances/Statistiques_de_l_assurance_maladie_obligatoire_de_base__2012-202_2977ac9f-ea46-4f84-8315-15af0a863775.xlsx",
+      "reason": "Pas de série annuelle dont les unités et dimensions sont explicites; annuaires, fiches narratives, tableaux AMO redondants et classeurs de métadonnées exclus."
+    },
+    {
+      "resource_id": "1cc9b046-69e9-4ee6-9efd-3288a8febb40",
+      "file": "data/raw/Assurances/Taux_de_couverture_des_travailleurs_salariés_de_15_ans_et_plus_pa_1cc9b046-69e9-4ee6-9efd-3288a8febb40.xlsx",
+      "reason": "Pas de série annuelle dont les unités et dimensions sont explicites; annuaires, fiches narratives, tableaux AMO redondants et classeurs de métadonnées exclus."
+    }
+  ],
+  "silver_path": "data/processed/environment/Assurances/silver.csv",
+  "gold_candidates_path": "data/processed/environment/Assurances/gold_candidates.csv"
+}

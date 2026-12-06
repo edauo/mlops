@@ -1,0 +1,275 @@
+{
+  "domain": "Numerique",
+  "raw_file_count": 7,
+  "silver_observation_count": 1521,
+  "gold_candidate_count": 1413,
+  "review_count": 108,
+  "periods": [
+    "2006",
+    "2006-Q1",
+    "2006-Q2",
+    "2006-Q3",
+    "2006-Q4",
+    "2007",
+    "2007-Q1",
+    "2007-Q2",
+    "2007-Q3",
+    "2007-Q4",
+    "2008",
+    "2008-Q1",
+    "2008-Q2",
+    "2008-Q3",
+    "2008-Q4",
+    "2009",
+    "2009-Q1",
+    "2009-Q2",
+    "2009-Q3",
+    "2009-Q4",
+    "2010",
+    "2010-Q1",
+    "2010-Q2",
+    "2010-Q3",
+    "2010-Q4",
+    "2011",
+    "2011-Q1",
+    "2011-Q2",
+    "2011-Q3",
+    "2011-Q4",
+    "2012",
+    "2012-Q1",
+    "2012-Q2",
+    "2012-Q3",
+    "2012-Q4",
+    "2013",
+    "2013-Q1",
+    "2013-Q2",
+    "2013-Q3",
+    "2013-Q4",
+    "2014",
+    "2014-Q1",
+    "2014-Q2",
+    "2014-Q3",
+    "2014-Q4",
+    "2015",
+    "2015-Q1",
+    "2015-Q2",
+    "2015-Q3",
+    "2015-Q4",
+    "2016",
+    "2016-Q1",
+    "2016-Q2",
+    "2016-Q3",
+    "2016-Q4",
+    "2017",
+    "2017-Q1",
+    "2017-Q2",
+    "2017-Q3",
+    "2017-Q4",
+    "2018",
+    "2018-Q1",
+    "2018-Q2",
+    "2018-Q3",
+    "2018-Q4",
+    "2019",
+    "2019-Q1",
+    "2019-Q2",
+    "2019-Q3",
+    "2019-Q4",
+    "2020",
+    "2020-Q1",
+    "2020-Q2",
+    "2020-Q3",
+    "2020-Q4",
+    "2021",
+    "2021-Q1",
+    "2021-Q2",
+    "2021-Q3",
+    "2021-Q4",
+    "2022",
+    "2022-Q1",
+    "2022-Q2",
+    "2022-Q3",
+    "2022-Q4",
+    "2023",
+    "2023-Q1",
+    "2023-Q2",
+    "2023-Q3",
+    "2023-Q4",
+    "2024",
+    "2024-Q1",
+    "2024-Q2",
+    "2024-Q3",
+    "2024-Q4",
+    "2025",
+    "2025-Q1",
+    "2025-Q2",
+    "2025-Q3",
+    "2025-Q4",
+    "2026-Q1",
+    "2026-Q2",
+    "2026-Q3"
+  ],
+  "units": [
+    "%",
+    "DHHT/min",
+    "DHHT/month",
+    "En milliers",
+    "Gb/s",
+    "en Mb/s",
+    "en milliers",
+    "en millisecondes",
+    "fixe + mobile",
+    "unit source non précisée"
+  ],
+  "duplicate_source_cells": 0,
+  "duplicate_grains": 0,
+  "inventory": [
+    {
+      "resource_id": "aa400e3e-1274-451c-8d84-9279092b16b0",
+      "dataset_id": "34e792eb-fa5a-4e22-ba4b-0bc3a8c3be44",
+      "source_url": "https://data.gov.ma/data/fr/dataset/34e792eb-fa5a-4e22-ba4b-0bc3a8c3be44/resource/aa400e3e-1274-451c-8d84-9279092b16b0/download/bande-passante-internet.xlsx",
+      "source_file": "data/raw/Numerique/Bande_passante_Internet_internationale_aa400e3e-1274-451c-8d84-9279092b16b0.xlsx",
+      "source_sha256": "ed40f93e3adac2558421529d68b06d1b2a430e38a63c144d6ef4b2e920ac9eef",
+      "file_name": "Bande_passante_Internet_internationale_aa400e3e-1274-451c-8d84-9279092b16b0.xlsx",
+      "bytes": 10067,
+      "format": ".xlsx",
+      "status": "CANDIDATE",
+      "tables": [
+        {
+          "sheet": "Bande passante Internet",
+          "rows": 21,
+          "columns": 3
+        }
+      ],
+      "reason": ""
+    },
+    {
+      "resource_id": "6898670a-b11f-416a-8aa3-30692b2841a7",
+      "dataset_id": "ae610ab4-9300-41cd-876b-f66ff60cc05e",
+      "source_url": "https://data.gov.ma/data/fr/dataset/ae610ab4-9300-41cd-876b-f66ff60cc05e/resource/6898670a-b11f-416a-8aa3-30692b2841a7/download/donnees-geoportail-open-data-2022.xlsx",
+      "source_file": "data/raw/Numerique/Coordonnées_alphanumériques_des_administrations_disponibles_sur_l_6898670a-b11f-416a-8aa3-30692b2841a7.xlsx",
+      "source_sha256": "7d1a4d308bd89089e18fff9639a2ab90e976d7efd1bfa13c1a28524c64a6f920",
+      "file_name": "Coordonnées_alphanumériques_des_administrations_disponibles_sur_l_6898670a-b11f-416a-8aa3-30692b2841a7.xlsx",
+      "bytes": 3197134,
+      "format": ".xlsx",
+      "status": "EXCLUDED",
+      "tables": [
+        {
+          "sheet": "Feuil1",
+          "rows": 17502,
+          "columns": 24
+        }
+      ],
+      "reason": "Ressource non temporelle ou schéma non certifiable (répertoires d'administrations, QoS sans période exploitable, ou feuilles de parc non documentées)."
+    },
+    {
+      "resource_id": "0b79a914-f31c-4d33-8cb2-6d95b4f35b66",
+      "dataset_id": "cd7e12a8-7a83-489f-9937-6672fc346ab9",
+      "source_url": "https://data.gov.ma/data/fr/dataset/cd7e12a8-7a83-489f-9937-6672fc346ab9/resource/0b79a914-f31c-4d33-8cb2-6d95b4f35b66/download/indicateurs-sectoriels-telecommunications.xlsx",
+      "source_file": "data/raw/Numerique/Indicateurs_sectoriels_-_Télécommunications_2010-2020_0b79a914-f31c-4d33-8cb2-6d95b4f35b66.xlsx",
+      "source_sha256": "c5f7975a715c99e88a1bfbe54c4d404a2fcccab358b09b79fba7925173a280d3",
+      "file_name": "Indicateurs_sectoriels_-_Télécommunications_2010-2020_0b79a914-f31c-4d33-8cb2-6d95b4f35b66.xlsx",
+      "bytes": 56390,
+      "format": ".xlsx",
+      "status": "CANDIDATE",
+      "tables": [
+        {
+          "sheet": "Télécommunications",
+          "rows": 56,
+          "columns": 8
+        }
+      ],
+      "reason": ""
+    },
+    {
+      "resource_id": "e84bedc1-7271-40bb-bf49-e9496a336bef",
+      "dataset_id": "b41969ab-b80f-48fc-a136-5d8434095098",
+      "source_url": "https://data.gov.ma/data/ar/dataset/b41969ab-b80f-48fc-a136-5d8434095098/resource/e84bedc1-7271-40bb-bf49-e9496a336bef/download/adresses-des-administrations-au-maroc.xlsx",
+      "source_file": "data/raw/Numerique/Liste_des_coordonnées_alphanumériques_des_administrations_publiqu_e84bedc1-7271-40bb-bf49-e9496a336bef.xlsx",
+      "source_sha256": "11036807cf3dafe3529994b37d2b47d83e4f3c2830539590d9e65348dd269a81",
+      "file_name": "Liste_des_coordonnées_alphanumériques_des_administrations_publiqu_e84bedc1-7271-40bb-bf49-e9496a336bef.xlsx",
+      "bytes": 1708608,
+      "format": ".xlsx",
+      "status": "EXCLUDED",
+      "tables": [
+        {
+          "sheet": "Administration",
+          "rows": 13972,
+          "columns": 15
+        }
+      ],
+      "reason": "Ressource non temporelle ou schéma non certifiable (répertoires d'administrations, QoS sans période exploitable, ou feuilles de parc non documentées)."
+    },
+    {
+      "resource_id": "cd2b6d02-2696-44a5-bf19-e3425623c989",
+      "dataset_id": "5ac8822c-6f27-4d1d-a34d-a6e05d6dec98",
+      "source_url": "https://data.gov.ma/data/fr/dataset/5ac8822c-6f27-4d1d-a34d-a6e05d6dec98/resource/cd2b6d02-2696-44a5-bf19-e3425623c989/download/parc_internet.xlsx",
+      "source_file": "data/raw/Numerique/Parc_de_l_Internet_cd2b6d02-2696-44a5-bf19-e3425623c989.xlsx",
+      "source_sha256": "196113aa5ef3add6bb428923630d2ad44b3fac21cfc300315e1c2628d9f0c8ad",
+      "file_name": "Parc_de_l_Internet_cd2b6d02-2696-44a5-bf19-e3425623c989.xlsx",
+      "bytes": 21949,
+      "format": ".xlsx",
+      "status": "REVIEW",
+      "tables": [
+        {
+          "sheet": "Parc_Internet",
+          "rows": 103,
+          "columns": 28
+        }
+      ],
+      "reason": "Unité non fournie dans l'en-tête; à valider avant Gold"
+    },
+    {
+      "resource_id": "62407d87-178d-4e7d-b0ef-899046212ab8",
+      "dataset_id": "df707cdf-52fb-4973-8891-9de29eaa64c9",
+      "source_url": "https://data.gov.ma/data/fr/dataset/df707cdf-52fb-4973-8891-9de29eaa64c9/resource/62407d87-178d-4e7d-b0ef-899046212ab8/download/indicateurs-qos.xlsx",
+      "source_file": "data/raw/Numerique/Qualité_de_service_des_réseaux_mobiles_des_télécommunications_62407d87-178d-4e7d-b0ef-899046212ab8.xlsx",
+      "source_sha256": "0cf801716f454c643013fa10c15cfeb5bee4b75be517d778a1f60d8a270bd79d",
+      "file_name": "Qualité_de_service_des_réseaux_mobiles_des_télécommunications_62407d87-178d-4e7d-b0ef-899046212ab8.xlsx",
+      "bytes": 10387,
+      "format": ".xlsx",
+      "status": "CANDIDATE",
+      "tables": [
+        {
+          "sheet": "Indicateurs QoS",
+          "rows": 26,
+          "columns": 11
+        }
+      ],
+      "reason": ""
+    },
+    {
+      "resource_id": "514a4e52-2d07-4a8f-871f-4029d8709927",
+      "dataset_id": "af8a7d86-6120-45ec-b191-deb412031d61",
+      "source_url": "https://data.gov.ma/data/fr/dataset/af8a7d86-6120-45ec-b191-deb412031d61/resource/514a4e52-2d07-4a8f-871f-4029d8709927/download/arpm_facture-internet.xlsx",
+      "source_file": "data/raw/Numerique/Revenu_moyen_par_minute_de_communication__ARPM___Facture_Internet_514a4e52-2d07-4a8f-871f-4029d8709927.xlsx",
+      "source_sha256": "ed90236675a5bdcb20987e838a58ebc2b21365eb11f73dbe7ec00344ac7b4378",
+      "file_name": "Revenu_moyen_par_minute_de_communication__ARPM___Facture_Internet_514a4e52-2d07-4a8f-871f-4029d8709927.xlsx",
+      "bytes": 11437,
+      "format": ".xlsx",
+      "status": "CANDIDATE",
+      "tables": [
+        {
+          "sheet": "ARPM_Facture Internet",
+          "rows": 70,
+          "columns": 10
+        }
+      ],
+      "reason": ""
+    }
+  ],
+  "exclusions": [
+    {
+      "resource_id": "6898670a-b11f-416a-8aa3-30692b2841a7",
+      "file": "data/raw/Numerique/Coordonnées_alphanumériques_des_administrations_disponibles_sur_l_6898670a-b11f-416a-8aa3-30692b2841a7.xlsx",
+      "reason": "Ressource non temporelle ou schéma non certifiable (répertoires d'administrations, QoS sans période exploitable, ou feuilles de parc non documentées)."
+    },
+    {
+      "resource_id": "e84bedc1-7271-40bb-bf49-e9496a336bef",
+      "file": "data/raw/Numerique/Liste_des_coordonnées_alphanumériques_des_administrations_publiqu_e84bedc1-7271-40bb-bf49-e9496a336bef.xlsx",
+      "reason": "Ressource non temporelle ou schéma non certifiable (répertoires d'administrations, QoS sans période exploitable, ou feuilles de parc non documentées)."
+    }
+  ],
+  "silver_path": "data/processed/environment/Numerique/silver.csv",
+  "gold_candidates_path": "data/processed/environment/Numerique/gold_candidates.csv"
+}
