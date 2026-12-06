@@ -145,7 +145,8 @@ def _load_index(index_path: str):
     return joblib.load(path)
 
 
-def retrieve(query: str, index_path: Path = DEFAULT_INDEX, top_k: int = 5, min_score: float = 0.08) -> list[dict]:
+def retrieve(query: str, index_path: Path = DEFAULT_INDEX, top_k: int = 5, min_score: float = 0.08,
+             allowed_kinds: set[str] | None = None) -> list[dict]:
     index = _load_index(str(index_path))
     vector = index["vectorizer"].transform([query])
     if vector.nnz == 0:
@@ -158,6 +159,8 @@ def retrieve(query: str, index_path: Path = DEFAULT_INDEX, top_k: int = 5, min_s
         if score < min_score:
             break
         chunk = index["chunks"][int(position)]
+        if allowed_kinds is not None and chunk.get("kind") not in allowed_kinds:
+            continue
         results.append({**chunk, "relevance": round(score, 4)})
         if len(results) >= top_k:
             break
