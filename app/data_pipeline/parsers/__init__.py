@@ -1,1 +1,1 @@
-"""Specialist, isolated parsers for market related data.gov.ma files."""
+"""Specialized parsers for source-specific Beyond Numbers datasets."""
