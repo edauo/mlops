@@ -11,6 +11,7 @@ from fastapi.responses import JSONResponse
 from app.config import Settings
 from app.assistant.api import router as assistant_router
 from app.finance import router as finance_router
+from app.gold_api import router as gold_router
 from app.mlops.api import router as mlops_router
 from app.observatory import router as observatory_router
 
@@ -32,6 +33,7 @@ def create_app(
     settings = Settings()
     application.state.settings = settings
     application.include_router(observatory_router)
+    application.include_router(gold_router)
     application.include_router(finance_router)
     application.include_router(mlops_router)
     application.include_router(assistant_router)

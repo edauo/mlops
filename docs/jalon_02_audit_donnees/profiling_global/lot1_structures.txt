@@ -1,0 +1,1142 @@
+
+============================================================
+DOMAIN: CNSS
+TABLES: 22
+============================================================
+
+FILE: source.xlsx
+SHEET: Nbre des entreprises déclarates
+SHAPE: 38 x 3
+MISSING: 30.7%
+Répartition du nombre des entreprises déclarantes  |  | 
+ Par Région Administrative |  | 
+ |  | 
+ | Nombre des entreprises déclarantes 2022 | EN%
+Marrakech-Safi | 30639 | 0.0969472025515919
+Rabat-Salé-Kénitra | 45621 | 0.14435289427220777
+Souss-Massa | 25908 | 0.08197748372031212
+Béni Mellal-Khénifra | 12005 | 0.03798593839981268
+Drâa-Tafilalet | 9338 | 0.029547079781545256
+Eddakhla-Oued Eddahab | 4998 | 0.015814553946044464
+
+FILE: Entreprises_déclarantes_auprès_de_la_CNSS_en_2022_d00ae7d1-67d3-4e90-99ab-2db35c58f810.xlsx
+SHEET: Nbre des entreprises déclarates
+SHAPE: 38 x 3
+MISSING: 30.7%
+Répartition du nombre des entreprises déclarantes  |  | 
+ Par Région Administrative |  | 
+ |  | 
+ | Nombre des entreprises déclarantes 2022 | EN%
+Marrakech-Safi | 30639 | 0.0969472025515919
+Rabat-Salé-Kénitra | 45621 | 0.14435289427220777
+Souss-Massa | 25908 | 0.08197748372031212
+Béni Mellal-Khénifra | 12005 | 0.03798593839981268
+Drâa-Tafilalet | 9338 | 0.029547079781545256
+Eddakhla-Oued Eddahab | 4998 | 0.015814553946044464
+
+FILE: Indicateur_sur_la_répartition_des_affiliés_CNSS_par_région_-_déce_cd22b17d-c03f-41c7-9abe-9fb9e3d06ce9.xlsx
+SHEET: Feuil1
+SHAPE: 16 x 3
+MISSING: 39.58%
+ Indicateur sur la répartition des affiliés par région (Situation à date de 13/12/2021)  |  | 
+ |  | 
+ | Région | Nombre d'affiliés déclarant
+ | Grand Casablanca-Settat                  | 91033
+ | Rabat-Salé-Kénitra                      | 39090
+ | Tanger-Tetouan-Al Hoceima                | 25860
+ | Marrakech-Safi                          | 25811
+ | Fès-Meknès                               | 22724
+ | Souss-Massa                             | 22118
+ | Oriental                                 | 14783
+
+FILE: Indicateur_sur_la_répartition_des_affiliés_CNSS_par_région_-_déce_cd22b17d-c03f-41c7-9abe-9fb9e3d06ce9.xlsx
+SHEET: Feuil2
+SHAPE: 0 x 0
+MISSING: 0%
+
+FILE: Indicateur_sur_la_répartition_des_affiliés_CNSS_par_région_-_déce_cd22b17d-c03f-41c7-9abe-9fb9e3d06ce9.xlsx
+SHEET: Feuil3
+SHAPE: 0 x 0
+MISSING: 0%
+
+FILE: Indicateur_sur_la_répartition_des_affiliés_CNSS_par_secteur_d_act_faaef531-f5ad-4ec6-a78a-72492e2e8247.xlsx
+SHEET: Feuil1
+SHAPE: 26 x 3
+MISSING: 37.18%
+ Indicateur sur la répartition des affiliés par secteur d'activité(Situation à date de 13/12/2021 ) |  | 
+ |  | 
+ | Secteur d'Activité | Nombre d'affiliés déclarant
+ | COMMERCE ; REPARATION D'AUTOMOBILES ET DE MOTOCYCLES                   | 69352
+ | CONSTRUCTION                                                           | 44858
+ | AGRICULTURE, SYLVICULTURE ET PECHE                                     | 23890
+ | ACTIVITES SPECIALISEES, SCIENTIFIQUES ET TECHNIQUES                    | 22672
+ | HEBERGEMENT ET RESTAURATION                                            | 20296
+ | INDUSTRIE MANUFACTURIERE                                               | 17001
+ | TRANSPORTS ET ENTREPOSAGE                                              | 15078
+
+FILE: Indicateur_sur_la_répartition_des_affiliés_CNSS_par_secteur_d_act_faaef531-f5ad-4ec6-a78a-72492e2e8247.xlsx
+SHEET: Feuil2
+SHAPE: 0 x 0
+MISSING: 0%
+
+FILE: Indicateur_sur_la_répartition_des_affiliés_CNSS_par_secteur_d_act_faaef531-f5ad-4ec6-a78a-72492e2e8247.xlsx
+SHEET: Feuil3
+SHAPE: 0 x 0
+MISSING: 0%
+
+FILE: Indicateurs_sur_les_déclarations_de_salaires_CNSS_effectuées_au_t_e9012df4-4965-488d-84b8-be9b1d32f202.xlsx
+SHEET: Feuil1
+SHAPE: 43 x 3
+MISSING: 41.09%
+1- Indicateurs sur les déclarations de salaires effectuées au titre de l'année 2020 |  | 
+ |  | 
+ | Nombre de salariés déclarés | 3,31 Millions salariés déclarés
+ | Masse salariale déclarée | 150 Milliards Dhs
+ | Nombre d'affiliés déclarant | 270 Mille entreprises déclarantes
+ |  | 
+2- Population des assurés éligibles à l'AMO CNSS au titre de l'année 2020 |  | 
+ |  | 
+ | Nombre des assurés actifs | 2983708
+ | Nombre des assurés Pensionnés | 588461
+
+FILE: Indicateurs_sur_les_déclarations_de_salaires_CNSS_effectuées_au_t_e9012df4-4965-488d-84b8-be9b1d32f202.xlsx
+SHEET: Feuil2
+SHAPE: 0 x 0
+MISSING: 0%
+
+FILE: Indicateurs_sur_les_déclarations_de_salaires_CNSS_effectuées_au_t_e9012df4-4965-488d-84b8-be9b1d32f202.xlsx
+SHEET: Feuil3
+SHAPE: 0 x 0
+MISSING: 0%
+
+FILE: Liste_des_agences_CNSS_ab5017f8-0529-49a3-8518-8a814522e804.xls
+SHEET: Feuil1
+SHAPE: 93 x 5
+MISSING: 25.16%
+N° DE L'AGENCE | NOM DE LA DELEGATION | ADRESSE  | CODE POSTAL | 
+03 | BEN MSIK SIDI OTHMAN | Boulevard 10 Mars N°2 Sidi Othmane | 20000 | 
+04 | SOCRATE | 37, RUE SOCRATE  MAARIF CASA BP 20100 |  | 
+05 | AIN SEBAA HAY MOHAMMADI | Place Dakar Maison de l'assuré | 20500 | 
+06 | DRISSIA | BD EL HARTI N0 225 |  | 
+07 | CASA PORT | Bd des FAR | 20000 | 
+08 | CASA-ANFA | Rue Bir Jdid et angle Bd Ziraoui Bourgone | 20050 | 
+09 | BEAUSEJOUR | BD LA GRANDE CEINTURE EX SIDI ABDERRAHMANE |  | 
+11 | SIDI BENNOUR | Rue Azrou Immeuble Kabil A | 24350 | 
+12 | MOHAMMEDIA | Angle Rue Farahat Hachad et Ibn Toumart | 20800 | 
+
+FILE: Liste_des_agences_CNSS_ab5017f8-0529-49a3-8518-8a814522e804.xls
+SHEET: Feuil2
+SHAPE: 0 x 0
+MISSING: 0%
+
+FILE: Liste_des_agences_CNSS_ab5017f8-0529-49a3-8518-8a814522e804.xls
+SHEET: Feuil3
+SHAPE: 0 x 0
+MISSING: 0%
+
+FILE: Nombre_des_salariés_déclarés_en_2022_auprès_de_la_CNSS_4e932ce5-8602-4705-9a29-783e99f76d2c.xlsx
+SHEET: répartition du nbr des salariés
+SHAPE: 33 x 3
+MISSING: 20.2%
+Répartition du nombre des salariés déclarés |  | 
+  Par Région Administrative |  | 
+ |  | 
+ | Nombre des salariés déclarés2022 | EN%
+Marrakech-Safi | 259573 | 0.06783847432232219
+Rabat-Salé-Kénitra | 573309 | 0.14983225480021503
+Souss-Massa | 383433 | 0.10020884192435642
+Béni Mellal-Khénifra | 59241 | 0.015482423277184798
+Drâa-Tafilalet | 56772 | 0.014837158965789493
+Eddakhla-Oued Eddahab | 43983 | 0.011494799598258283
+
+FILE: Prestations_de_services_de_la_CNSS_en_2021_c713fee2-a680-4472-9fae-c2aa6bbd6f02.xlsx
+SHEET: Prestations Servies2021
+SHAPE: 14 x 5
+MISSING: 45.71%
+CNSS : Prestations Servies en 2021 |  |  |  | 
+ |  |  |  | 
+ |  |  | Nombre de bénéficiaires 2021 | Dépenses en Prestations 2021 (en Millions de dhs)
+Allocations familiales  |  |  | 1601671 | 9824
+Prestations à court terme | Allocation décès |  | 16017 | 169
+ | Indemnité journalière de maladie |  | 134810 | 325
+ | Indemnité journalière de maternité |  | 30788 | 433
+ | Congé de naissance |  | 23691 | 11
+ | Indemnité pour perte d'emploi |  | 31947 | 307
+Prestations à long terme | Pension de vieillesse |  | 481410 | 11105
+
+FILE: Prestations_de_services_de_la_CNSS_en_2022_658fc2f3-be88-45b9-8a74-098cbd43b60b.xlsx
+SHEET: Prestations Servies2022
+SHAPE: 14 x 5
+MISSING: 45.71%
+Prestations Servies |  |  |  | 
+ |  |  |  | 
+ |  |  | Nombre de bénéficiaires 2022 | Dépenses en Prestations 2022 (en Millions de dhs)
+Allocations familiales  |  |  | 1684333 | 10498.132799
+Prestations à court terme | Allocation décès |  | 13660 | 143.235
+ | Indemnité journalière de maladie |  | 152020 | 349.16
+ | Indemnité journalière de maternité |  | 32509 | 455
+ | Congé de naissance |  | 24539 | 11.409
+ | Indemnité pour perte d'emploi |  | 32841 | 336
+Prestations à long terme | Pension de vieillesse |  | 491424 | 12376.30168543
+
+FILE: Récapitulatif_des_principaux_indicateurs_de_l_activité_CNSS_2021_af7bde30-7c35-4a5e-93f7-f9300666392f.xlsx
+SHEET: récapitulatif_2021
+SHAPE: 15 x 3
+MISSING: 60.0%
+ |  | 
+ Récapitulatif des principaux indicateurs de l'activité CNSS 2021 |  | 
+ |  | 
+ | Année 2021 | Evolution par rapport à 2020
+Nombre des entreprises déclarantes* | 295125 | 0.08
+Nombre des salariés déclarés** | 3481199 | 0.05
+Effectif Mensuel Moyen des Salariés déclarés  | 2655573 | 0.14
+Masse salariale déclarée (en Millions de dhs) | 169731 | 0.13
+ |  | 
+ |  | 
+
+FILE: Répartition_de_la_masse_salariale_déclarée_auprès_de_la_CNSS_en_2_476ef378-faad-497e-b8c6-6b160a5c9ccf.xlsx
+SHEET: répartition la masse salariale
+SHAPE: 33 x 3
+MISSING: 20.2%
+CNSS : Répartition de la masse salariale déclarée en 2021 |  | 
+  Par Région Administrative |  | 
+ |  | 
+ | Masse Salariale Déclarée 2021(en Millions de dhs) | EN%
+ Marrakech-Safi           | 8158 | 0.05
+ Rabat-Salé-Kénitra       | 24411 | 0.14
+ Souss-Massa              | 10219 | 0.06
+Béni Mellal-Khénifra      | 1342 | 0.01
+Drâa-Tafilalet            | 1168 | 0.01
+Eddakhla-Oued Eddahab     | 1340 | 0.01
+
+FILE: Répartition_de_la_masse_salariale_déclarée_auprès_de_la_CNSS_en_2_6378e36a-47cc-4ac1-bb85-3cbe3bfa6cf1.xlsx
+SHEET: répartition la masse salariale
+SHAPE: 33 x 3
+MISSING: 20.2%
+Répartition de la masse salariale déclarée |  | 
+  Par Région Administrative |  | 
+ |  | 
+ | Masse Salariale Déclarée 2022(en Millions de dhs) | EN%
+Marrakech-Safi | 9879.86173017 | 0.052465112670029
+Rabat-Salé-Kénitra | 26718.02245764 | 0.14188093890827436
+Souss-Massa | 11314.80726669 | 0.0600851159964907
+Béni Mellal-Khénifra | 1520.05830911 | 0.00807197839712051
+Drâa-Tafilalet | 1368.3073872100001 | 0.0072661342028690935
+Eddakhla-Oued Eddahab | 1369.80074857 | 0.00727406441223328
+
+FILE: Répartition_du_nombre_des_entreprises_déclarantes_auprès_de_la_CN_0b4ef808-a741-4249-a509-39866243fabc.xlsx
+SHEET: Nbr des entreprises déclarantes
+SHAPE: 33 x 3
+MISSING: 20.2%
+CNSS : Répartition du nombre des entreprises déclarantes en 2021 |  | 
+ Par Région Administrative |  | 
+ |  | 
+ | Nombre des entreprises déclarantes 2021 | EN%
+ Marrakech-Safi           | 27579 | 0.09
+ Rabat-Salé-Kénitra       | 43132 | 0.15
+ Souss-Massa              | 23970 | 0.08
+Béni Mellal-Khénifra      | 11279 | 0.04
+Drâa-Tafilalet            | 8084 | 0.03
+Eddakhla-Oued Eddahab     | 5016 | 0.02
+
+FILE: Répartition_du_nombre_des_salariés_déclarés_en_2021_b6dc4c4c-25d7-4596-a387-ca30d46fef5c.xlsx
+SHEET: répartition du nbr des salariés
+SHAPE: 33 x 3
+MISSING: 20.2%
+CNSS : Répartition du nombre des salariés déclarés en 2021 |  | 
+  Par Région Administrative |  | 
+ |  | 
+ | Nombre des salariés déclarés2021 | EN%
+ Marrakech-Safi           | 231076 | 0.07
+ Rabat-Salé-Kénitra       | 531804 | 0.15
+ Souss-Massa              | 351303 | 0.1
+Béni Mellal-Khénifra      | 51139 | 0.01
+Drâa-Tafilalet            | 48559 | 0.01
+Eddakhla-Oued Eddahab     | 38831 | 0.01
+
+============================================================
+DOMAIN: HCP_Chomage
+TABLES: 37
+============================================================
+
+FILE: Activité__emploi_et_chômage_6dab86cc-8cb3-4e22-8629-a024e8ed1b76.xls
+SHEET: Feuil1
+SHAPE: 86 x 9
+MISSING: 24.68%
+3.1- Activité, emploi et chômage (15 ans et plus) |  |  |  |  |  |  |  | 
+Population active 15 ans et plus (En milliers) | 10479.564666666667 | 10824.623 | 10990.217 | 11148.373 | 11267.162 | 11313.784 | 11442.0 | 11538.0
+Urbain | 5328.163166666666 | 5449.015 | 5577.905 | 5746.262 | 5873.837 | 5916.174 | 5993.0 | 6090.0
+Rural | 5151.4015 | 5375.608 | 5412.312 | 5402.111 | 5393.325 | 5397.61 | 5449.0 | 5448.0
+Structure de la population active selon les groupes d'âges (En %) |  |  |  |  |  |  |  | 
+National |  |  |  |  |  |  |  | 
+15 - 24 ans | 25.366816706674587 | 23.59551921577315 | 22.796756424372695 | 22.346184506026127 | 21.848909246179296 | 20.73314286360779 | 20.07407795839888 | 
+25 - 44 ans | 51.087124893880834 | 50.976482044686456 | 50.622121474034586 | 50.607097555849634 | 50.565688147556585 | 50.66850312857307 | 50.80307638524734 | 
+45 - 59 ans | 17.409968748070476 | 19.022731784746682 | 20.720700965231167 | 21.10183252749078 | 21.71242412241876 | 22.682826541500173 | 22.751511973431217 | 
+Urbain |  |  |  |  |  |  |  | 
+
+FILE: Activité__emploi_et_chômage_6dab86cc-8cb3-4e22-8629-a024e8ed1b76.xls
+SHEET: Feuil2
+SHAPE: 0 x 0
+MISSING: 0%
+
+FILE: Activité__emploi_et_chômage_6dab86cc-8cb3-4e22-8629-a024e8ed1b76.xls
+SHEET: Feuil3
+SHAPE: 0 x 0
+MISSING: 0%
+
+FILE: Durée_de_chômage_par_milieu__Trimestriel__e5cbf02b-5e0e-426c-a440-590e39afde29.xlsx
+SHEET: Data
+SHAPE: 8 x 82
+MISSING: 12.35%
+Durée de chômage par milieu (Trimestriel) (%) |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+Durée de chômage | Milieu | T4-2025 | T3-2025 | T2-2025 | T1-2025 | T4-2024 | T3-2024 | T2-2024 | T1-2024 | T4-2023 | T3-2023 | T2-2023 | T1-2023 | T4-2022
+0 à 11 mois | National | 34.6 | 33.6 | 34.4 | 38 | 36.1 | 36 | 38.5 | 39.5 | 36.8 | 34.1 | 31.3 | 31.7 | 32.2
+0 à 11 mois | Urbain | 31.3 | 30.2 | 30.9 | 35.2 | 34 | 32.3 | 34.8 | 36.6 | 35 | 31.5 | 27.4 | 29.1 | 28.7
+0 à 11 mois | Rural | 51 | 49.2 | 51.2 | 49.4 | 46.9 | 51.6 | 54.7 | 53 | 44.4 | 45.4 | 50.1 | 45.3 | 46.9
+12 mois et plus | National | 65.4 | 66.4 | 65.6 | 62 | 63.9 | 64 | 61.5 | 60.5 | 63.2 | 65.9 | 68.7 | 68.3 | 67.8
+12 mois et plus | Urbain | 68.7 | 69.8 | 69.1 | 64.8 | 66 | 67.7 | 65.2 | 63.4 | 65 | 68.5 | 72.6 | 70.9 | 71.3
+12 mois et plus | Rural | 49 | 50.8 | 48.8 | 50.6 | 53.1 | 48.4 | 45.3 | 47 | 55.6 | 54.6 | 49.9 | 54.7 | 53.1
+
+FILE: Durée_de_chômage_par_milieu__Trimestriel__fba8a819-8d16-4e5f-a8c3-f56e3bf5ebd0.xlsx
+SHEET: Metadata
+SHAPE: 5 x 2
+MISSING: 0.0%
+L'indicateur | Durée de chômage par milieu (Trimestriel)
+Définition | Pour plus d'information consulter la BDS en ligne: https://bds.hcp.ma
+Périodicité | Trimestrielle
+Unité | %
+Source | Enquête nationale sur l'emploi, Haut Commissariat au Plan
+
+FILE: La_population_active_occupée_selon_le_sexe_et_la_profession_1a093ea1-41ef-4c0b-b24a-9fea1cfc3d13.xlsx
+SHEET: Metadata
+SHAPE: 5 x 2
+MISSING: 0.0%
+L'indicateur | La population active occupée selon le sexe et la profession
+Définition | La population active occupée comprend toutes les personnes, âgées de 7 ans et plus, participant à la production de biens et services pendant une brève période de référence spécifiée et toutes les personnes pourvues normalement d'un emploi, mais absentes de leur travail pour un empêchement temporaire. Il s'agit d'un concept large qui englobe tous les types d'emplois, y compris le travail occasionnel, le travail à temps partiel et toutes les formes d'emplois irréguliers.
+Périodicité | Annuelle
+Unité | POURCENTAGE
+Source | MAR_HCP ENQUETE NATIONALE SUR L'EMPLOI
+
+FILE: La_population_active_occupée_selon_le_sexe_et_la_profession_369fb01e-9c50-4b68-bbcd-be43687412ea.xlsx
+SHEET: Data
+SHAPE: 32 x 10
+MISSING: 2.81%
+La population active occupée selon le sexe et la profession (POURCENTAGE) |  |  |  |  |  |  |  |  | 
+Sexe | Profession | 2025.0 | 2024.0 | 2023.0 | 2022.0 | 2021.0 | 2020.0 | 2019.0 | 2018.0
+Total | Total | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0
+Total | Responsables hiérarchiques, cadres supérieurs, membres des professions libérales | 5.7 | 5.6 | 5.3 | 5.1 | 5.2 | 4.8 | 5.1 | 4.6
+Total | Techniciens et professions intermédiaires | 3.6 | 3.6 | 3.5 | 3.3 | 3.2 | 3.3 | 3.2 | 3.2
+Total | Employés | 14.2 | 13.8 | 13.2 | 12.0 | 11.6 | 12.6 | 12.4 | 10.5
+Total | Commerçants et intermédiaires commerciaux et financiers | 8.4 | 8.4 | 8.1 | 9.4 | 8.7 | 8.8 | 8.7 | 9.6
+Total | Exploitants agricoles, pêcheurs de poissons et assimilés, forestiers, chasseurs et travailleurs assimilés | 8.9 | 9.4 | 10.3 | 11.2 | 11.9 | 12.4 | 12.6 | 13.3
+Total | Artisans et ouvriers qualifiés des métiers artisanaux (sauf ouvriers de l'agriculture) | 18.6 | 18.6 | 18.9 | 19.6 | 19.1 | 19.3 | 18.6 | 18.6
+Total | Ouvriers et manœuvres agricoles et de la pêche (y compris ouvriers qualifiés) | 16.3 | 16.7 | 17.3 | 17.8 | 19.0 | 18.4 | 19.4 | 20.5
+
+FILE: Part_de_la_population_active_en_chômage_00baff6b-3db4-4415-be3b-6997d0f40db1.xlsx
+SHEET: Data
+SHAPE: 38 x 33
+MISSING: 2.55%
+Part de la population active en chômage (POURCENTAGE) |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+Milieu de résidence | Sexe | Durée de chômage | 2025.0 | 2024.0 | 2023.0 | 2022.0 | 2021.0 | 2020.0 | 2019.0 | 2018.0 | 2017.0 | 2016.0 | 2015.0 | 2014.0
+National | Total | Moins de 12 mois | 35.2 | 37.6 | 33.6 | 31.5 | 27.5 | 43.7 | 31.8 | 32.1 | 28.6 | 32.6 | 13.2 | 37.9
+National | Total | 12-35 mois | 30.5 | 29.5 | 31.7 | 32.4 | 41.9 | 28.2 | 31.0 | 32.2 | 33.2 | 32.7 | 34.5 | 28.1
+National | Total | 36-59 mois | 14.2 | 14.7 | 16.7 | 17.4 | 14.3 | 12.8 | 17.4 | 32.3 | 15.8 | 14.5 | 34.5 | 13.0
+National | Total | 60 mois et plus | 20.1 | 18.2 | 18.0 | 18.7 | 16.3 | 15.2 | 21.4 | 32.4 | 22.2 | 19.9 | 21.6 | 20.6
+National | Masculin | Moins de 12 mois | 39.7 | 41.9 | 37.4 | 33.9 | 29.6 | 48.6 | 36.2 | 32.5 | 32.4 | 36.4 | 38.1 | 42.2
+National | Masculin | 12-35 mois | 27.9 | 27.0 | 29.3 | 31.1 | 41.1 | 25.9 | 28.8 | 32.6 | 32.0 | 30.7 | 20.6 | 26.1
+National | Masculin | 36-59 mois | 13.2 | 13.6 | 16.2 | 17.2 | 14.1 | 11.7 | 15.2 | 32.7 | 15.1 | 13.9 | 15.6 | 12.2
+National | Masculin | 60 mois et plus | 19.2 | 17.5 | 17.2 | 17.8 | 15.2 | 13.7 | 19.8 | 32.8 | 20.2 | 18.8 | 29.8 | 19.2
+
+FILE: Part_de_la_population_active_en_chômage_7bc27f7c-f213-411b-aa30-054b2f49ae96.xlsx
+SHEET: Metadata
+SHAPE: 5 x 2
+MISSING: 0.0%
+L'indicateur | Part de la population active en chômage
+Définition | Pour plus d'information consulter la BDS en ligne: https://bds.hcp.ma
+Périodicité | Annuelle
+Unité | POURCENTAGE
+Source | MAR_HCP ENQUETE NATIONALE SUR L'EMPLOI
+
+FILE: Solde_budgétaire__taux_d_intérêts_et_taux_de_chômage_-_Environnem_66957e42-52a8-4aa3-9a6a-4c719fb47ffd.xls
+SHEET: Feuil1
+SHAPE: 34 x 9
+MISSING: 30.07%
+Solde budgétaire, taux d'intérêts et taux de chômage |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  | 
+ | Moyenne |  |  |  |  |  | Prévisions | 
+ | 2000-06 | 2007.0 | 2008.0 | 2009.0 | 2010.0 | 2011.0 | 2012 | 2013.0
+Solde budgétaire de l'administration générale (en % du PIB) |  |  |  |  |  |  |  | 
+Principaux pays industrialisés (2) | -3.2 | -2.1 | -4.5 | -10.1 | -9.0 | -7.8 | -7.2 | -6.1
+Dont: États-Unis | -2.4 | -2.7 | -6.7 | -13.3 | -11.2 | -10.1 | -8.7 | -7.3
+ Japon | -6.3 | -2.1 | -4.1 | -10.4 | -9.4 | -9.8 | -10 | -9.1
+Zone euro | -2.1 | -0.7 | -2.1 | -6.4 | -6.2 | -4.1 | -3.3 | -2.6
+  Dont: Allemagne | -2.6 | 0.2 | -0.1 | -3.2 | -4.1 | -0.8 | -0.4 | -0.4
+
+FILE: Solde_budgétaire__taux_d_intérêts_et_taux_de_chômage_-_Environnem_66957e42-52a8-4aa3-9a6a-4c719fb47ffd.xls
+SHEET: Feuil2
+SHAPE: 0 x 0
+MISSING: 0%
+
+FILE: Solde_budgétaire__taux_d_intérêts_et_taux_de_chômage_-_Environnem_66957e42-52a8-4aa3-9a6a-4c719fb47ffd.xls
+SHEET: Feuil3
+SHAPE: 0 x 0
+MISSING: 0%
+
+FILE: Solde_budgétaire__taux_d_intérêts_et_taux_de_chômage_-_Environnem_81b60abe-d3a4-46c1-8d90-a53248e9d57a.xls
+SHEET: Feuil1
+SHAPE: 36 x 9
+MISSING: 32.41%
+Environnement international - Solde budgétaire, taux d'intérêts et taux de chômage |  |  |  |  |  |  |  | 
+ | Moyenne |  |  |  |  |  | Prévisions | 
+ | 2002-08 | 2009.0 | 2010.0 | 2011.0 | 2012.0 | 2013 | 2014 | 2015.0
+Solde budgétaire de l'administration générale (en % du PIB) |  |  |  |  |  |  |  | 
+Principaux pays industrialisés (1) | -4.2664285714285715 | -10.845 | -9.612 | -8.187 | -7.321 | -5.86 | -5.103 | -4.387
+Dont: États-Unis | -5.282285714285714 | -14.719 | -12.538 | -11.034 | -9.672 | -7.339 | -6.416 | -5.637
+Japon | -5.157428571428572 | -10.393 | -9.303 | -9.82 | -8.706 | -8.361 | -7.226 | -6.384
+Zone euro | -2.1927142857142856 | -6.354 | -6.208 | -4.16 | -3.692 | -2.99 | -2.604 | -2.014
+Dont: Allemagne | -2.369714285714285 | -3.075 | -4.152 | -0.753 | 0.085 | 0.009 | 0.021 | -0.108
+France | -3.2042857142857146 | -7.564 | -7.091 | -5.289 | -4.83 | -4.202 | -3.681 | -2.97
+
+FILE: Solde_budgétaire__taux_d_intérêts_et_taux_de_chômage_-_Environnem_81b60abe-d3a4-46c1-8d90-a53248e9d57a.xls
+SHEET: Feuil2
+SHAPE: 0 x 0
+MISSING: 0%
+
+FILE: Solde_budgétaire__taux_d_intérêts_et_taux_de_chômage_-_Environnem_81b60abe-d3a4-46c1-8d90-a53248e9d57a.xls
+SHEET: Feuil3
+SHAPE: 0 x 0
+MISSING: 0%
+
+FILE: Taux_d_emploi_par_branche_d_activité_de_la_population_active_occu_19f37e5e-f051-4d37-98ad-1abf41c0e927.xlsx
+SHEET: Data
+SHAPE: 11 x 82
+MISSING: 8.98%
+Taux d'emploi par branche d'activité de la population active occupée (Trimestriel) (%) |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+Branches | Milieu | T4-2025 | T3-2025 | T2-2025 | T1-2025 | T4-2024 | T3-2024 | T2-2024 | T1-2024 | T4-2023 | T3-2023 | T2-2023 | T1-2023 | T4-2022
+Agriculture, forêt et pêche  | National | 26.6 | 23.5 | 26.5 | 25 | 26.5 | 24.3 | 27.4 | 26.4 | 28 | 25.9 | 28.6 | 28.1 | 28.1
+Agriculture, forêt et pêche  | Rural | 61.2 | 56.7 | 63.1 | 59.9 | 61.3 | 58.2 | 63.9 | 61.6 | 64.1 | 61.3 | 65.1 | 64.3 | 63.5
+Agriculture, forêt et pêche  | Urbain | 5.7 | 4.1 | 4.1 | 4 | 5.2 | 4 | 4.3 | 4.1 | 4.9 | 4 | 4.4 | 4.1 | 4.6
+Industrie (y compris bâtiment)  | National | 24.4 | 25.1 | 24.3 | 25.7 | 24.3 | 24.4 | 23.6 | 25 | 24 | 24.1 | 23.2 | 24.3 | 24.2
+Industrie (y compris bâtiment)  | Rural | 18.1 | 19.5 | 16.7 | 18.6 | 17.6 | 18.7 | 15.8 | 18.4 | 16.3 | 17 | 14.4 | 16.6 | 16.2
+Industrie (y compris bâtiment)  | Urbain | 28.2 | 28.4 | 29 | 29.9 | 28.4 | 27.7 | 28.6 | 29.2 | 29 | 28.5 | 29.1 | 29.4 | 29.6
+Services  | National | 49 | 51.4 | 49.2 | 49.2 | 49.2 | 51.3 | 48.9 | 48.5 | 47.9 | 49.9 | 48.1 | 47.5 | 47.6
+Services  | Rural | 20.7 | 23.7 | 20.2 | 21.5 | 21.1 | 23.1 | 20.4 | 20 | 19.7 | 21.7 | 20.4 | 19.2 | 20.3
+
+FILE: Taux_d_emploi_par_branche_d_activité_de_la_population_active_occu_a49d2b92-6552-4495-98bf-0a38f327fb00.xlsx
+SHEET: Metadata
+SHAPE: 5 x 2
+MISSING: 0.0%
+L'indicateur | Taux d'emploi par branche d'activité de la population active occupée (Trimestriel)
+Définition | Pour plus d'information consulter la BDS en ligne: https://bds.hcp.ma
+Périodicité | Trimestrielle
+Unité | %
+Source | Enquête nationale sur l'emploi, Haut Commissariat au Plan
+
+FILE: Taux_de_chômage_par_sexe_et_région_24fcc252-a294-484a-87ca-a08b2ab10405.xlsx
+SHEET: Data
+SHAPE: 101 x 14
+MISSING: 0.92%
+Taux de chômage par sexe et région (%) |  |  |  |  |  |  |  |  |  |  |  |  | 
+Milieu | Région | Sexe | 2025 | 2024 | 2023.0 | 2022 | 2021 | 2020 | 2019 | 2018.0 | 2017.0 | 2016 | 2015.0
+National | Ensemble | Total | 13 | 13.3 | 13.0 | 11.8 | 12.3 | 11.9 | 9.2 | 9.5 | 10.2 | 9.4 | 9.7
+National | Ensemble | Masculin | 10.8 | 0 | 11.5 | 10.3 | 10.8 | 10.7 | 7.8 | 8.1 | 8.8 | 8.9 | 9.4
+National | Ensemble | Féminin | 20.5 | 0 | 18.3 | 17.2 | 16.8 | 16.2 | 13.5 | 14.1 | 14.7 | 10.9 | 10.5
+National | Tanger-Tétouan-Al Hoceïma | Total | 9.4 | 10.2 | 10.1 | 9.7 | 10.8 | 10.4 | 8.6 | 7.5 | 8.2 | 9.6 | 10.7
+National | Tanger-Tétouan-Al Hoceïma | Masculin | 8.1 | 9.2 | 9.4 | 8.8 | 9.6 | 8.9 | 7.1 | 6.7 | 7.0 | 8.6 | 10.4
+National | Tanger-Tétouan-Al Hoceïma | Féminin | 13.3 | 13.3 | 12.3 | 12 | 12.5 | 16.1 | 14.7 | 13.0 | 13.3 | 13.8 | 12.3
+National | Oriental | Total | 22.1 | 20.9 | 19.6 | 17.4 | 18.1 | 20.7 | 13.8 | 15.6 | 17.1 | 15.7 | 15.0
+National | Oriental | Masculin | 18.4 | 18.5 | 17.9 | 15.3 | 16.7 | 19.7 | 12.4 | 13.9 | 15.0 | 14.2 | 14.4
+
+FILE: Taux_de_chômage_par_sexe_et_région_b16af23d-7c83-44a5-9da6-05d238ec16d1.xlsx
+SHEET: Metadata
+SHAPE: 5 x 2
+MISSING: 0.0%
+L'indicateur | Taux de chômage par sexe et région
+Définition | Le taux de chômage exprime la part des chômeurs dans la population active âgée de 15 ans et plus. Ce taux est obtenu par le rapport de l'effectif des chômeurs à celui des actifs âgés de 15 ans et plus.
+Périodicité | Annuelle
+Unité | %
+Source | Enquête Emploi
+
+FILE: Taux_de_chômage_selon_le_diplôme_et_le_milieu__Trimestriel__096335c9-e066-4d31-8116-6a44e372be66.xlsx
+SHEET: Metadata
+SHAPE: 5 x 2
+MISSING: 0.0%
+L'indicateur | Taux de chômage selon le diplôme et le milieu (Trimestriel)
+Définition | Pour plus d'information consulter la BDS en ligne: https://bds.hcp.ma
+Périodicité | Trimestrielle
+Unité | %
+Source | Enquête nationale sur l'emploi, Haut Commissariat au Plan
+
+FILE: Taux_de_chômage_selon_le_diplôme_et_le_milieu__Trimestriel__bb0ddda6-1c76-4666-97f0-9034944be628.xlsx
+SHEET: Data
+SHAPE: 14 x 82
+MISSING: 7.06%
+Taux de chômage selon le diplôme et le milieu (Trimestriel) (%) |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+Type Diplôme | Milieu | T4-2025 | T3-2025 | T2-2025 | T1-2025 | T4-2024 | T3-2024 | T2-2024 | T1-2024 | T4-2023 | T3-2023 | T2-2023 | T1-2023 | T4-2022
+Ensemble | National | 12.9 | 13.1 | 12.8 | 13.3 | 12.9 | 13.6 | 13.1 | 13.7 | 13.3 | 13.5 | 12.4 | 12.9 | 12.9
+Ensemble | Rural | 6.2 | 6.9 | 6.2 | 7.3 | 6.2 | 7.4 | 6.7 | 6.8 | 7 | 7 | 5.7 | 5.7 | 6.6
+Ensemble | Urbain | 16.5 | 16.3 | 16.4 | 16.6 | 16.5 | 17 | 16.7 | 17.6 | 16.9 | 17 | 16.3 | 17.1 | 16.6
+Sans diplôme  | National | 4.2 | 4.7 | 4.6 | 5.2 | 4.6 | 5.5 | 5.3 | 5.5 | 4.9 | 5.5 | 4.5 | 4.9 | 4.6
+Sans diplôme  | Rural | 2.6 | 3.1 | 2.6 | 3 | 2.7 | 4 | 3.4 | 3.2 | 2.7 | 3.1 | 2.4 | 2.6 | 2.5
+Sans diplôme  | Urbain | 6.1 | 6.4 | 6.8 | 7.6 | 6.6 | 7.2 | 7.6 | 8.3 | 7.5 | 8.2 | 7 | 7.8 | 7.1
+Ayant un diplôme:  Niveau moyen  | National | 14.6 | 14.5 | 15.2 | 16.1 | 14.9 | 15.5 | 15.6 | 16.9 | 16.1 | 15.7 | 15.3 | 16.2 | 15.2
+Ayant un diplôme:  Niveau moyen  | Rural | 8 | 9.2 | 9.9 | 12.5 | 8.3 | 10.6 | 10.7 | 11.6 | 11.9 | 10.6 | 10.6 | 9.8 | 11.3
+
+FILE: Taux_de_chômage_selon_le_diplôme_et_le_sexe__Trimestriel__71f7529c-8553-4bf3-b3e1-5641adf2466f.xlsx
+SHEET: Metadata
+SHAPE: 5 x 2
+MISSING: 0.0%
+L'indicateur | Taux de chômage selon le diplôme et le sexe (Trimestriel)
+Définition | Pour plus d'information consulter la BDS en ligne: https://bds.hcp.ma
+Périodicité | Trimestrielle
+Unité | %
+Source | Enquête nationale sur l'emploi, Haut Commissariat au Plan
+
+FILE: Taux_de_chômage_selon_le_diplôme_et_le_sexe__Trimestriel__cd68da2a-0114-4e24-9438-4101dc232479.xlsx
+SHEET: Data
+SHAPE: 14 x 82
+MISSING: 7.06%
+Taux de chômage selon le diplôme et le sexe (Trimestriel) (%) |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+Type diplôme | Sexe | T4-2025 | T3-2025 | T2-2025 | T1-2025 | T4-2024 | T3-2024 | T2-2024 | T1-2024 | T4-2023 | T3-2023 | T2-2023 | T1-2023 | T4-2022
+Ensemble | Total | 12.9 | 13.1 | 12.8 | 13.3 | 12.9 | 13.6 | 13.1 | 13.7 | 13.3 | 13.5 | 12.4 | 12.9 | 12.9
+Ensemble | Féminin | 20.8 | 21.7 | 19.9 | 19.9 | 19.4 | 20.8 | 17.7 | 20.1 | 18.6 | 19.8 | 17 | 18.1 | 18.8
+Ensemble | Masculin | 10.6 | 10.6 | 10.8 | 11.5 | 11.1 | 11.6 | 11.7 | 12 | 11.9 | 11.7 | 11 | 11.5 | 11.2
+Sans diplôme  | Total | 4.2 | 4.7 | 4.6 | 5.2 | 4.6 | 5.5 | 5.3 | 5.5 | 4.9 | 5.5 | 4.5 | 4.9 | 4.6
+Sans diplôme  | Féminin | 4.8 | 4.8 | 4.7 | 5.1 | 4.9 | 4.5 | 4.4 | 5.8 | 4.5 | 4.8 | 3.9 | 4.5 | 3.9
+Sans diplôme  | Masculin | 4.1 | 4.6 | 4.5 | 5.2 | 4.5 | 5.7 | 5.5 | 5.5 | 5.1 | 5.6 | 4.6 | 5 | 4.8
+Ayant un diplôme:  Niveau moyen  | Total | 14.6 | 14.5 | 15.2 | 16.1 | 14.9 | 15.5 | 15.6 | 16.9 | 16.1 | 15.7 | 15.3 | 16.2 | 15.2
+Ayant un diplôme:  Niveau moyen  | Féminin | 23.8 | 25.4 | 25.8 | 25.3 | 23.2 | 25.6 | 23.6 | 23.6 | 22.4 | 24.8 | 22.1 | 24.3 | 20.8
+
+FILE: Taux_de_chômage_selon_le_Milieu__le_sexe_et_le_groupe_d_âges_226fefb1-c687-4f32-bf62-13d302d5ce8f.xlsx
+SHEET: Metadata
+SHAPE: 5 x 2
+MISSING: 0.0%
+L'indicateur | Taux de chômage selon le Milieu, le sexe et le groupe d'âges
+Définition | Le taux de chômage exprime la part des chômeurs dans la population active âgée de 15 ans et plus. Ce taux est obtenu par le rapport de l'effectif des chômeurs à celui des actifs âgés de 15 ans et plus.
+Périodicité | Annuelle
+Unité | POURCENTAGE
+Source | MAR_HCP ENQUETE NATIONALE SUR L'EMPLOI
+
+FILE: Taux_de_chômage_selon_le_Milieu__le_sexe_et_le_groupe_d_âges_76a534f0-357f-427c-b511-7e8818cfc08f.xlsx
+SHEET: Data
+SHAPE: 47 x 15
+MISSING: 1.99%
+Taux de chômage selon le Milieu, le sexe et le groupe d'âges (POURCENTAGE) |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+Mileu | Age | Sexe | 2025.0 | 2024.0 | 2023.0 | 2022.0 | 2021.0 | 2020.0 | 2019.0 | 2018.0 | 2017.0 | 2016.0 | 2015.0 | 2014.0
+National | 15 ans et plus | Total | 13.0 | 13.3 | 13.0 | 11.8 | 12.3 | 11.9 | 9.2 | 9.5 | 10.2 | 9.4 | 9.7 | 9.9
+National | 15 ans et plus | Masculin | 10.8 | 11.6 | 11.5 | 10.3 | 10.9 | 10.7 | 7.8 | 8.1 | 8.8 | 8.9 | 9.4 | 9.7
+National | 15 ans et plus | Feminin | 20.5 | 19.4 | 18.3 | 17.2 | 16.8 | 16.2 | 13.5 | 14.1 | 14.7 | 10.9 | 10.5 | 10.4
+National | 15-24 ans | Total | 37.2 | 36.7 | 35.8 | 32.7 | 31.8 | 31.2 | 24.9 | 25.6 | 26.5 | 22.5 | 20.8 | 20.0
+National | 15-24 ans | Masculin | 31.9 | 31.9 | 32.0 | 28.7 | 28.4 | 28.0 | 22.0 | 22.5 | 23.8 | 22.2 | 20.6 | 20.3
+National | 15-24 ans | Feminin | 52.7 | 50.2 | 47.5 | 44.4 | 41.9 | 41.2 | 33.4 | 34.3 | 34.3 | 23.3 | 21.4 | 19.1
+National | 25-34 ans | Total | 20.9 | 21.0 | 20.6 | 19.2 | 19.6 | 18.5 | 15.1 | 15.0 | 15.4 | 13.5 | 13.9 | 13.9
+National | 25-34 ans | Masculin | 17.2 | 18.2 | 17.9 | 16.4 | 17.2 | 16.2 | 12.6 | 12.4 | 12.7 | 12.1 | 12.9 | 12.7
+
+FILE: Taux_de_chômage_selon_le_Milieu__le_sexe_et_les_régions_90e82b3b-4902-44f7-92ba-581aa082ad58.xlsx
+SHEET: Data
+SHAPE: 137 x 40
+MISSING: 0.71%
+Taux de chômage selon le Milieu, le sexe et les régions (POURCENTAGE) |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+Milieu de résidence | Sexe | Régions | 2014.0 | 2013.0 | 2011.0 | 2010.0 | 2009.0 | 2008.0 | 2007.0 | 2006.0 | 2005.0 | 2004.0 | 2003.0 | 2002.0
+National | Total | Ensemble | 9.9 | 9.2 | 8.9 | 9.1 | 9.1 | 9.6 | 9.8 | 9.7 | 11.1 | 10.8 | 11.5 | 11.3
+National | Total | Souss-Massa-Draâ | 9.1 | 7.0 | 6.5 | 7.0 | 7.2 | 7.1 | 7.6 | 8.3 | 8.9 | 7.6 | 8.8 | 9.0
+National | Total | Gharb-Chrarda-Beni Hssen | 11.0 | 10.7 | 9.5 | 10.9 | 11.3 | 11.3 | 10.4 | 9.7 | 11.1 | 9.8 | 11.2 | 9.9
+National | Total | Chaouia-Ourdigha | 5.4 | 5.9 | 5.9 | 6.4 | 6.1 | 6.4 | 6.2 | 6.1 | 9.6 | 9.4 | 8.7 | 9.0
+National | Total | Marrakech-Tensift- Al Haouz | 6.3 | 5.8 | 4.5 | 5.8 | 4.9 | 4.3 | 5.9 | 5.3 | 5.9 | 6.3 | 7.4 | 8.1
+National | Total | Oriental | 17.0 | 16.2 | 17.7 | 18.0 | 18.2 | 20.0 | 17.7 | 17.8 | 17.3 | 15.1 | 15.7 | 17.8
+National | Total | Grand Casablanca | 11.3 | 10.5 | 10.1 | 10.8 | 11.6 | 12.5 | 14.2 | 15.1 | 20.3 | 21.3 | 21.6 | 21.0
+National | Total | Rabat-Salé-Zemmour-Zaër | 12.8 | 10.8 | 12.8 | 12.2 | 12.5 | 14.1 | 13.2 | 13.8 | 16.6 | 15.8 | 18.0 | 15.1
+
+FILE: Taux_de_chômage_selon_le_Milieu__le_sexe_et_les_régions_e8f17290-d153-43c3-b0be-448dfa06d5a3.xlsx
+SHEET: Metadata
+SHAPE: 5 x 2
+MISSING: 0.0%
+L'indicateur | Taux de chômage selon le Milieu, le sexe et les régions
+Définition | Pour plus d'information consulter la BDS en ligne: https://bds.hcp.ma
+Périodicité | Annuelle
+Unité | POURCENTAGE
+Source | MAR_HCP ENQUETE NATIONALE SUR L'EMPLOI
+
+FILE: Taux_de_chômage_selon_le_Milieu__les_diplômes_b1047b76-b975-481a-b9b5-cd4163c61b6b.xlsx
+SHEET: Metadata
+SHAPE: 5 x 2
+MISSING: 0.0%
+L'indicateur | Taux de chômage selon le Milieu, les diplômes
+Définition | Pour plus d'information consulter la BDS en ligne: https://bds.hcp.ma
+Périodicité | Annuelle
+Unité | POURCENTAGE
+Source | MAR_HCP ENQUETE NATIONALE SUR L'EMPLOI
+
+FILE: Taux_de_chômage_selon_le_Milieu__les_diplômes_e717bf2a-7e78-4184-8a8c-34f99264b723.xlsx
+SHEET: Data
+SHAPE: 23 x 8
+MISSING: 3.8%
+Taux de chômage selon le Milieu, les diplômes (POURCENTAGE) |  |  |  |  |  |  | 
+Milieu | Diplômes | 2025.0 | 2024.0 | 2023.0 | 2022.0 | 2021.0 | 2020.0
+National | Total | 13.0 | 13.3 | 13.0 | 11.8 | 12.3 | 11.9
+National | Diplômes et certificats de l'enseignement primaire et secondaire collégial | 14.0 | 14.4 | 14.6 | 12.8 | 14.3 | 14.1
+National | Diplômes de l'enseignement secondaire qualifiant | 24.3 | 24.6 | 23.3 | 21.8 | 21.8 | 19.2
+National | Diplômes de l'enseignement supérieur | 24.1 | 24.5 | 25.7 | 25.9 | 25.4 | 23.9
+National | Diplômes de techniciens spécialisés et supérieurs, de techniciens, de cadres moyens | 27.3 | 28.3 | 27.9 | 27.9 | 28.8 | 26.4
+National | Diplômes en qualification/spécialisation professionnelle | 22.3 | 24.1 | 23.0 | 23.0 | 25.5 | 23.6
+National | Aucun diplôme | 4.7 | 5.2 | 4.9 | 4.2 | 4.6 | 5.6
+Urbain | Total | 16.4 | 16.9 | 16.8 | 15.8 | 16.9 | 15.8
+
+FILE: Taux_de_chômage_selon_les_Provinces_Préfectures_et_le_Milieu_8146c6d7-46ce-44f4-aade-91e0f044ab49.xlsx
+SHEET: Metadata
+SHAPE: 5 x 2
+MISSING: 0.0%
+L'indicateur | Taux de chômage selon les Provinces/Préfectures et le Milieu
+Définition | Taux de chômage selon les Provinces/Préfectures et le Milieu
+Périodicité | Annuelle
+Unité | POURCENTAGE
+Source | MAR_HCP ENQUETE NATIONALE SUR L'EMPLOI
+
+FILE: Taux_de_chômage_selon_les_Provinces_Préfectures_et_le_Milieu_8ee85745-bf8c-4f50-a094-04c6af0afe4a.xlsx
+SHEET: Data
+SHAPE: 181 x 11
+MISSING: 0.5%
+Taux de chômage selon les Provinces/Préfectures et le Milieu (POURCENTAGE) |  |  |  |  |  |  |  |  |  | 
+Milieu | Provinces/Préfectures | 2025 | 2024 | 2023 | 2022 | 2021 | 2020 | 2019 | 2018 | 2017
+National | Al Hoceima | 6.7 | 8 | 10.2 | 8.5 | 10 | 11.4 | 8.4 | 7 | 7.8
+National | Chefchaouen | 4.6 | 6 | 6 | 5 | 4.6 | 5.5 | 4.7 | 3.8 | 3.9
+National | Larache | 8.7 | 9.1 | 10.1 | 9.6 | 9.2 | 9.2 | 6.5 | 6.5 | 9.1
+National | Ouezzane | 7.4 | 6.4 | 4.9 | 4.3 | 5.5 | 4.5 | 8.4 | 7.2 | 7.2
+National | Tanger-Assilah | 10.9 | 12.1 | 10.5 | 12.4 | 12.9 | 11 | 8.9 | 7.4 | 8.4
+National | Tétouan | 11.2 | 12 | 12.8 | 11.1 | 11.7 | 13.2 | 11.7 | 11.1 | 11.4
+National | M'Diq-Fnideq | 15.3 | 18 | 18.4 | 14.9 | 19.7 | 18.8 | 13.1 | 11.3 | 10.1
+National | Berkane | 20.8 | 18.7 | 20.5 | 17.5 | 19.6 | 19.8 | 11.9 | 15.5 | 18.1
+
+FILE: Taux_de_chômage_selon_les_tranches_d_âge_et_le_milieu__Trimestrie_07162000-1293-447c-8a64-5849f2119595.xlsx
+SHEET: Data
+SHAPE: 17 x 82
+MISSING: 5.81%
+Taux de chômage selon les tranches d'âge et le milieu (Trimestriel) (%) |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+Tranches d'âge | Milieu | T4-2025 | T3-2025 | T2-2025 | T1-2025 | T4-2024 | T3-2024 | T2-2024 | T1-2024 | T4-2023 | T3-2023 | T2-2023 | T1-2023 | T4-2022
+Ensemble | National | 12.9 | 13.1 | 12.8 | 13.3 | 12.9 | 13.6 | 13.1 | 13.7 | 13.3 | 13.5 | 12.4 | 12.9 | 12.9
+Ensemble | Rural | 6.2 | 6.9 | 6.2 | 7.3 | 6.2 | 7.4 | 6.7 | 6.8 | 7 | 7 | 5.7 | 5.7 | 6.6
+Ensemble | Urbain | 16.5 | 16.3 | 16.4 | 16.6 | 16.5 | 17 | 16.7 | 17.6 | 16.9 | 17 | 16.3 | 17.1 | 16.6
+15 - 24  | National | 37.2 | 38.4 | 35.8 | 37.7 | 35.7 | 39.5 | 36.1 | 35.9 | 36.5 | 38.2 | 33.6 | 35.3 | 35.7
+15 - 24  | Rural | 20.4 | 24.3 | 21.3 | 25.5 | 20.6 | 24.7 | 20.2 | 20.2 | 22.1 | 23.3 | 18.4 | 18.9 | 20.3
+15 - 24  | Urbain | 50.1 | 48.2 | 46.9 | 46.9 | 47.3 | 50.3 | 48.8 | 47.7 | 48 | 49.7 | 46.1 | 49.6 | 48.8
+25 - 34  | National | 20 | 20.8 | 21.9 | 21.2 | 20.1 | 20.9 | 21.4 | 22 | 20.9 | 20.9 | 19.8 | 20.9 | 20.6
+25 - 34  | Rural | 7.8 | 9.3 | 9 | 10.4 | 7.8 | 9 | 10 | 10 | 9.6 | 10.2 | 6.9 | 7.6 | 9.4
+
+FILE: Taux_de_chômage_selon_les_tranches_d_âge_et_le_milieu__Trimestrie_9605c5f1-7ae9-4539-9647-ba2d68a4e0f5.xlsx
+SHEET: Metadata
+SHAPE: 5 x 2
+MISSING: 0.0%
+L'indicateur | Taux de chômage selon les tranches d'âge et le milieu (Trimestriel)
+Définition | Pour plus d'information consulter la BDS en ligne: https://bds.hcp.ma
+Périodicité | Trimestrielle
+Unité | %
+Source | Enquête nationale sur l'emploi, Haut Commissariat au Plan
+
+FILE: Taux_de_chômage_selon_les_tranches_d_âge_et_le_sexe__Trimestriel__2753a859-db48-48c4-8e90-c645d4c98175.xlsx
+SHEET: Data
+SHAPE: 17 x 82
+MISSING: 5.81%
+Taux de chômage selon les tranches d'âge et le sexe (Trimestriel) (%) |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+Tranches d'âge | Sexe | T4-2025 | T3-2025 | T2-2025 | T1-2025 | T4-2024 | T3-2024 | T2-2024 | T1-2024 | T4-2023 | T3-2023 | T2-2023 | T1-2023 | T4-2022
+Ensemble | Total | 12.9 | 13.1 | 12.8 | 13.3 | 12.9 | 13.6 | 13.1 | 13.7 | 13.3 | 13.5 | 12.4 | 12.9 | 12.9
+Ensemble | Féminin | 20.8 | 21.6 | 19.9 | 19.9 | 19.4 | 20.8 | 17.7 | 20.1 | 18.6 | 19.8 | 17 | 18.1 | 18.8
+Ensemble | Masculin | 10.6 | 10.6 | 10.8 | 11.5 | 11.1 | 11.6 | 11.7 | 12 | 11.9 | 11.7 | 11 | 11.5 | 11.2
+15 - 24 | Total | 37.2 | 38.4 | 35.8 | 37.7 | 35.7 | 39.5 | 36.1 | 35.9 | 36.5 | 38.2 | 33.6 | 35.3 | 35.7
+15 - 24 | Féminin | 53.4 | 55.2 | 52.4 | 49.4 | 49.8 | 56.5 | 46.7 | 48.5 | 46.5 | 54.4 | 42.1 | 47.5 | 47.3
+15 - 24 | Masculin | 31.5 | 32.3 | 30.3 | 33.7 | 30.8 | 33.7 | 32.2 | 31.5 | 33.3 | 33.2 | 30.7 | 31.1 | 31.9
+25 - 34 | Total | 20 | 20.8 | 21.9 | 21.2 | 20.1 | 20.9 | 21.4 | 22 | 20.9 | 20.9 | 19.8 | 20.9 | 20.6
+25 - 34 | Féminin | 31.2 | 34 | 32 | 30.1 | 28.7 | 30.9 | 28.2 | 30.8 | 29.5 | 29.8 | 27.2 | 29 | 30.5
+
+FILE: Taux_de_chômage_selon_les_tranches_d_âge_et_le_sexe__Trimestriel__99cec666-0a21-40d2-96c8-f9a91bad9f05.xlsx
+SHEET: Metadata
+SHAPE: 5 x 2
+MISSING: 0.0%
+L'indicateur | Taux de chômage selon les tranches d'âge et le sexe (Trimestriel)
+Définition | Le taux de chômage exprime la part des chômeurs dans la population active âgée de 15 ans et plus. Ce taux est obtenu par le rapport de l'effectif des chômeurs à celui des actifs âgés de 15 ans et plus.
+Périodicité | Trimestrielle
+Unité | %
+Source | Enquête nationale sur l'emploi, Haut Commissariat au Plan
+
+FILE: Type_de_chômage__Trimestriel__16b03c19-5ad9-4343-8186-a49f3beb4b50.xlsx
+SHEET: Metadata
+SHAPE: 5 x 2
+MISSING: 0.0%
+L'indicateur | Type de chômage (Trimestriel)
+Définition | Pour plus d'information consulter la BDS en ligne: https://bds.hcp.ma
+Périodicité | Trimestrielle
+Unité | %
+Source | Enquête nationale sur l'emploi, Haut Commissariat au Plan
+
+FILE: Type_de_chômage__Trimestriel__8b6943af-c2e8-459d-9a78-6c7f46d67d8d.xlsx
+SHEET: Data
+SHAPE: 6 x 82
+MISSING: 16.46%
+Type de chômage (Trimestriel) (%) |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+Type de chômage | Milieu | T4-2025 | T3-2025 | T2-2025 | T1-2025 | T4-2024 | T3-2024 | T2-2024 | T1-2024 | T4-2023 | T3-2023 | T2-2023 | T1-2023 | T4-2022
+Chômeurs ayant déjà travaillé | National | 45.8 | 45.1 | 47.1 | 50.1 | 48.9 | 50.3 | 51.4 | 51.7 | 48.5 | 48.3 | 48.7 | 49.5 | 45.7
+Chômeurs ayant déjà travaillé | Urbain | 45.4 | 44.6 | 45.9 | 49.7 | 48.6 | 49.1 | 49.1 | 50.5 | 48 | 47.8 | 47.2 | 48.5 | 44.7
+Chômeurs n'ayant jamais travaillé | National | 54.2 | 54.9 | 52.9 | 49.9 | 51.1 | 49.7 | 48.6 | 48.3 | 51.5 | 51.7 | 51.3 | 50.5 | 54.3
+Chômeurs n'ayant jamais travaillé | Urbain | 54.6 | 55.4 | 54.1 | 50.3 | 51.4 | 50.9 | 50.9 | 49.5 | 52 | 52.2 | 52.8 | 51.5 | 55.3
+
+============================================================
+DOMAIN: HCP_PIB
+TABLES: 21
+============================================================
+
+FILE: Comptes_Nationaux__PIB_en_volume_et_contribution_à_la_croissance_824ab1dc-8bb6-4206-bbb4-39ef07399de7.xls
+SHEET: MAJ site(Comptes nationaux)
+SHAPE: 338 x 8
+MISSING: 42.83%
+ |  |  |  |  |  |  | 
+Indicateurs macro-économiques |  |  |  |  |  |  | 
+ |  | Moyenne |  |  |  |  | 
+ | 1996.0 | 2000-06 | 2007.0 | 2008.0 | 2009.0 | 2010.0 | 2011.0
+1 - PIB en volume (Croissance aux prix de l'année précédente) (En %) | 4.8 | 4.89062917889469 | 2.7 | 5.6 | 4.8 | 3.6 | 5.0
+Valeurs ajoutées par branche en volume (Croissance aux prix de l'année précédente) (En %) |  |  |  |  |  |  | 
+Secteur primaire |  | 5.72063731713226 | -20.0 | 16.6 | 28.9 | -2.3 | 5.1
+Agriculture, chasse et services annexes |  | 6.953655316254093 | -20.8 | 16.3 | 30.4 | -1.9 | 5.6
+Pêche, aquaculture |  | -6.7343699152565435 | -10.1 | 19.0 | 12.2 | -9.5 | -1.5
+Secteur secondaire |  | 4.183242447612079 | 6.6 | 3.6 | -4.7 | 6.4 | 4.0
+
+FILE: Décomposition_du_PIB__CVS__aux_prix_de_l_année_precedente_chainés_41b9b510-7224-44d7-8759-631fb8e3f4e5.xlsx
+SHEET: Data
+SHAPE: 9 x 51
+MISSING: 10.89%
+Décomposition du PIB (CVS) aux prix de l'année precedente chainés (Trimestrielle Base 2014) (En millions de dhs) |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+Décomposition du PIB | T2-2026 | T1-2026 | T4-2025 | T3-2025 | T2-2025 | T1-2025 | T4-2024 | T3-2024 | T2-2024 | T1-2024 | T4-2023 | T3-2023 | T2-2023 | T1-2023
+Produit intérieur brut PIB | 350273 | 347396 | 347177 | 342402 | 336832 | 332157 | 332388 | 328531 | 318457 | 316240 | 317357 | 311301 | 307465 | 305331
+Importations de biens et services | 213787 | 201822 | 198350 | 199328 | 195995 | 179116 | 187358 | 179789 | 174885 | 166899 | 164921 | 161063 | 153602 | 152493
+Dépenses de consommation finale des ménages | 197181 | 194856 | 194045 | 192246 | 189415 | 186286 | 191914 | 191049 | 186087 | 184240 | 185532 | 185997 | 180593 | 179618
+Dépenses de Consommation Finale des Administrations Publique | 76399 | 74949 | 75661 | 74324 | 73039 | 71448 | 71253 | 70319 | 69688 | 69012 | 65528 | 65177 | 64828 | 63969
+CF ISBL | 3030 | 3030 | 2991 | 2977 | 2977 | 2948 | 3004 | 2951 | 2896 | 2831 | 3080 | 2952 | 2815 | 2716
+Formation Brute de Capital | 132215 | 127364 | 129466 | 129985 | 123778 | 114990 | 117533 | 111783 | 102920 | 96110 | 102048 | 97400 | 87672 | 89094
+Exportations de biens et services | 146589 | 147287 | 144625 | 141955 | 136228 | 134911 | 134923 | 131821 | 131539 | 125077 | 124758 | 120261 | 120339 | 120611
+
+FILE: Décomposition_du_PIB__CVS__aux_prix_de_l_année_precedente_chainés_d039afca-e308-455d-82ab-6e0f3072a6d7.xlsx
+SHEET: Metadata
+SHAPE: 5 x 2
+MISSING: 0.0%
+L'indicateur | Décomposition du PIB (CVS) aux prix de l'année precedente chainés (Trimestrielle Base 2014)
+Définition | Optique dépense : Le PIB au prix de marché est la somme des emplois finals de biens et de services (dépenses de consommation finale, formation brute de capital fixe, variation des stocks et exportations moins importations de biens et services).
+Périodicité | Trimestrielle
+Unité | En millions de dhs
+Source | HCP-Direction de la comptabilité nationale
+
+FILE: Décomposition_du_PIB_aux_prix_courants__Trimestrielle_Base_2014__8c2d216f-2034-41b8-aa78-9298a3cf3936.xlsx
+SHEET: Metadata
+SHAPE: 5 x 2
+MISSING: 0.0%
+L'indicateur | Décomposition du PIB aux prix courants (Trimestrielle Base 2014)
+Définition | Optique dépense : Le PIB au prix de marché est la somme des emplois finals de biens et de services (dépenses de consommation finale, formation brute de capital fixe, variation des stocks et exportations moins importations de biens et services).
+Périodicité | Trimestrielle
+Unité | En millions de dhs
+Source | HCP-Direction de la comptabilité nationale
+
+FILE: Décomposition_du_PIB_aux_prix_courants__Trimestrielle_Base_2014__a860a446-e6cb-4b8a-a402-4d421b74f34f.xlsx
+SHEET: Data
+SHAPE: 11 x 51
+MISSING: 8.91%
+Décomposition du PIB aux prix courants (Trimestrielle Base 2014) (En millions de dhs) |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+Décomposition du PIB | T2-2026 | T1-2026 | T4-2025 | T3-2025 | T2-2025 | T1-2025 | T4-2024 | T3-2024 | T2-2024 | T1-2024 | T4-2023 | T3-2023 | T2-2023 | T1-2023
+Produit intérieur brut | 442867 | 436788 | 447916 | 434885 | 424351 | 413049 | 420024 | 412509 | 394727 | 387310 | 382258 | 376783 | 366619 | 359974
+Importations de biens et services | 259882 | 224185 | 226750 | 228654 | 218370 | 200575 | 212405 | 205348 | 197474 | 186286 | 193907 | 185368 | 182159 | 188846
+Dépenses de consommation finale des ménages | 251785 | 247722 | 246111 | 245335 | 239345 | 236975 | 241440 | 240204 | 233338 | 229083 | 227222 | 228828 | 220220 | 218731
+Dépenses de Consommation finale des Administrations Publique | 81194 | 80348 | 81116 | 79294 | 77572 | 76606 | 75187 | 73951 | 72747 | 71572 | 69186 | 68084 | 67013 | 65974
+CF ISBL | 3346 | 3323 | 3301 | 3279 | 3258 | 3239 | 3213 | 3197 | 3185 | 3176 | 3245 | 3213 | 3155 | 3071
+Formation brute de capital fixe | 131703 | 126363 | 123205 | 120703 | 119843 | 118213 | 108749 | 106868 | 102075 | 100612 | 94939 | 92190 | 92771 | 91276
+Variation de stocks | 25254 | 16523 | 35329 | 28074 | 21870 | 7927 | 30750 | 22689 | 15479 | 4018 | 21478 | 16252 | 8628 | 10342
+ACQUISITION OBJETS VALEUR | 632 | 631 | 627 | 621 | 614 | 605 | 579 | 573 | 572 | 574 | 602 | 605 | 606 | 602
+
+FILE: PIB_au_prix_courant_2011_ab8960c5-61e4-4b53-ab4c-95c4589598c2.xls
+SHEET: MAJ site(Comptes nationaux)
+SHAPE: 277 x 14
+MISSING: 67.53%
+PIB en volume et contribution à la croissance |  |  |  |  |  |  |  |  |  |  |  |  | 
+ | 2005.0 | 2006.0 | 2007.0 | 2008.0 | 2009.0 |  |  |  |  |  |  |  | 
+1 - PIB en volume (Croissance aux prix de l'année précédente) (En %) | 3.0 | 7.8 | 2.7 | 5.6 | 4.9 |  |  |  |  |  |  |  | 
+Valeurs ajoutées par branche en volume (Croissance aux prix de l'année précédente) (En %) |  |  |  |  |  |  |  |  |  |  |  |  | 
+Secteur primaire | -11.1 | 21.1 | -20.0 | 16.6 | 29.0 |  |  |  |  |  |  |  | 
+Agriculture, chasse et services annexes | -13.5 | 25.3 | -20.8 | 16.3 | 30.6 |  |  |  |  |  |  |  | 
+Pêche, aquaculture | 21.2 | -19.3 | -10.1 | 19.0 | 12.2 |  |  |  |  |  |  |  | 
+Secteur secondaire | 4.9 | 4.8 | 6.6 | 3.6 | -4.7 |  |  |  |  |  |  |  | 
+Industrie d'extraction | 7.4 | 1.6 | 9.1 | -5.9 | -23.8 |  |  |  |  |  |  |  | 
+Industrie (hors raffinage de pétrole) | 3.5 | 3.8 | 3.8 | 2.1 | 0.9 |  |  |  |  |  |  |  | 
+
+FILE: PIB_en_volume_et_aux_prix_courants_2010-2020_591551dd-9be8-45ee-b303-f6443f006827.xlsx
+SHEET: PIB en volume_au prix courant
+SHAPE: 130 x 8
+MISSING: 21.73%
+ |  |  |  |  |  |  | 
+Indicateurs macro-économiques |  |  |  |  |  |  | 
+ |  | Moyenne |  |  |  |  | 
+ | 1905-06-18 00:00:00 | 2010-15 | 2016.0 | 2017.0 | 2018.0 | 2019.0 | 2020.0
+1 - PIB en volume (Croissance aux prix de l'année précédente) (En %) | 4.8 | 3.9648445400764842 | 1.1 | 4.2 | 3.1 | 2.6 | -6.3
+Valeurs ajoutées par branche en volume (Croissance aux prix de l'année précédente) (En %) |  | 3.7057616218364897 | 0.1 | 4.4 | 3.0 | 2.7 | -6.1
+Secteur primaire |  | 4.138375926519777 | -12.5 | 13.1 | 2.4 | -4.6 | -6.9
+Agriculture, chasse et services annexes |  | 3.91545667330071 | -13.7 | 15.2 | 3.7 | -5.8 | -8.6
+Pêche, aquaculture |  | 7.042962585936463 | 1.1 | -8.3 | -11.0 | 8.3 | 12.7
+Secteur secondaire |  | 3.806267594632584 | 0.6 | 3.6 | 3.0 | 3.6 | -3.8
+
+FILE: Produit_intérieur_brut__approche_par_le_revenu___Annuelle_Base_20_23ef8d32-e741-4163-ae17-3eb0afaab6c3.xlsx
+SHEET: Metadata
+SHAPE: 5 x 2
+MISSING: 0.0%
+L'indicateur | Produit intérieur brut (approche par le revenu) (Annuelle Base 2007)
+Définition | Pour plus d'information consulter la BDS en ligne: https://bds.hcp.ma
+Périodicité | Annuelle
+Unité | Millions de dhs
+Source | Direction de la comptabilité nationale
+
+FILE: Produit_intérieur_brut__approche_par_le_revenu___Annuelle_Base_20_9fb2dea0-0ee6-4799-88e2-03bdb0b04abf.xlsx
+SHEET: Data
+SHAPE: 7 x 14
+MISSING: 13.27%
+Produit intérieur brut (approche par le revenu) (Annuelle Base 2007) (Millions de dhs) |  |  |  |  |  |  |  |  |  |  |  |  | 
+Composante de revenu | 2019.0 | 2018.0 | 2017.0 | 2016.0 | 2015.0 | 2014.0 | 2013.0 | 2012.0 | 2011.0 | 2010.0 | 2009.0 | 2008.0 | 2007.0
+Total | 1152806.0 | 1108463.0 | 1063045.0 | 1013229.0 | 987950.0 | 925376.0 | 897923.0 | 847881.0 | 820077.0 | 784624.0 | 748483.0 | 716959.0 | 647530.0
+Rémunérations de salariés | 354499.0 | 340054.0 | 328045.0 | 320966.0 | 312560.0 | 305248.0 | 293755.0 | 282084.0 | 265885.0 | 244305.0 | 233931.0 | 219527.0 | 203811.0
+Excédent brut d’exploitation et revenu mixte brut | 651943.0 | 625390.0 | 601070.0 | 561148.0 | 550278.0 | 515648.0 | 513921.0 | 490363.0 | 481414.0 | 451334.0 | 422556.0 | 417752.0 | 365377.0
+Impôts sur la production et les importations | 161912.0 | 157501.0 | 150406.0 | 143763.0 | 139759.0 | 136562.0 | 132485.0 | 131622.0 | 124937.0 | 120238.0 | 106660.0 | 113544.0 | 97311.0
+Subventions | 15548.0 | 14482.0 | 16476.0 | 12648.0 | 14647.0 | 32082.0 | 42238.0 | 56188.0 | 52159.0 | 31253.0 | 14664.0 | 33864.0 | 18969.0
+
+FILE: Produit_intérieur_brut_aux_prix_constants__Annuelle_Base_2007__8e7ea30b-2ee0-4835-88c9-77e3f35f022e.xlsx
+SHEET: Data
+SHAPE: 3 x 14
+MISSING: 30.95%
+Produit intérieur brut aux prix constants (Annuelle Base 2007) (En millions dhs) |  |  |  |  |  |  |  |  |  |  |  |  | 
+2020 | 2019.0 | 2018.0 | 2017.0 | 2016.0 | 2015.0 | 2014.0 | 2013.0 | 2012.0 | 2011.0 | 2010.0 | 2009.0 | 2008.0 | 2007.0
+1080257 | 1137371.0 | 1096515.0 | 1056281.0 | 998420.0 | 967355.0 | 921893.0 | 841224.0 | 804726.0 | 781212.0 | 742274.0 | 714992.0 | 685885.0 | 647530.0
+
+FILE: Produit_intérieur_brut_aux_prix_constants__Annuelle_Base_2007__b15eb2df-2c7e-4d2f-be9c-202c2a0942d4.xlsx
+SHEET: Metadata
+SHAPE: 6 x 2
+MISSING: 0.0%
+L'indicateur | Produit intérieur brut aux prix constants (Annuelle Base 2007)
+Définition | Pour plus d'information consulter la BDS en ligne: https://bds.hcp.ma
+Périodicité | Annuelle
+Unité | En millions dhs
+Source | HCP-Direction de la comptabilité nationale
+Observation | En volume aux prix de l’année précédente chaînés
+
+FILE: Produit_intérieur_brut_aux_prix_courants__Annuelle_Base_2007__6cbaf49f-3643-4a99-bedc-a9ca78c25e78.xlsx
+SHEET: Metadata
+SHAPE: 6 x 2
+MISSING: 0.0%
+L'indicateur | Produit intérieur brut aux prix courants (Annuelle Base 2007)
+Définition | Pour plus d'information consulter la BDS en ligne: https://bds.hcp.ma
+Périodicité | Annuelle
+Unité | En millions dhs
+Source | HAUT COMMISSARIAT AU PLAN (DIRECTION DE LA COMPTABILITE NATIONALE )
+Observation | En volume prix de l'année précédente chainés
+
+FILE: Produit_intérieur_brut_aux_prix_courants__Annuelle_Base_2007__dc123313-39ef-4366-9d74-0f4ac1193e00.xlsx
+SHEET: Data
+SHAPE: 3 x 14
+MISSING: 30.95%
+Produit intérieur brut aux prix courants (Annuelle Base 2007) (En millions dhs) |  |  |  |  |  |  |  |  |  |  |  |  | 
+2020 | 2019.0 | 2018.0 | 2017.0 | 2016.0 | 2015.0 | 2014.0 | 2013.0 | 2012.0 | 2011.0 | 2010.0 | 2009.0 | 2008.0 | 2007.0
+1089521 | 1152806.0 | 1108463.0 | 1063045.0 | 1013229.0 | 987950.0 | 925376.0 | 897923.0 | 847881.0 | 820077.0 | 784624.0 | 748483.0 | 716959.0 | 647532.0
+
+FILE: Produit_intérieur_brut_par_secteur_d_activité_en_volume_aux_prix__085ad06c-326b-4907-be23-316ce8e9c6c2.xlsx
+SHEET: Data
+SHAPE: 21 x 13
+MISSING: 4.4%
+Produit intérieur brut par secteur d’activité en volume aux prix de l’année précédente chaînés (Annuelle Base 2014) (En millions de dhs) |  |  |  |  |  |  |  |  |  |  |  | 
+Opérations | 2025.0 | 2024.0 | 2023.0 | 2022.0 | 2021.0 | 2020.0 | 2019.0 | 2018.0 | 2017.0 | 2016.0 | 2015.0 | 2014.0
+Produit intérieur brut | 1358568.0 | 1295616.0 | 1241454.0 | 1196123.0 | 1174827.0 | 1086246.0 | 1170249.0 | 1137368.0 | 1103538.0 | 1050409.0 | 1044963.0 | 1001454.0
+Activités primaires | 116342.0 | 108604.0 | 114441.0 | 112506.0 | 127596.0 | 107189.0 | 115419.0 | 120132.0 | 114990.0 | 96221.0 | 118219.0 | 103682.0
+Activités primaires: Agriculture et sylviculture | 111610.0 | 103145.0 | 109428.0 | 107857.0 | 121553.0 | 101726.0 | 110723.0 | 116604.0 | 110434.0 | 90871.0 | 113133.0 | 98996.0
+Activités primaires: Pêche et aquaculture | 4703.0 | 5408.0 | 4971.0 | 4650.0 | 5873.0 | 5343.0 | 4761.0 | 4185.0 | 4781.0 | 5269.0 | 5086.0 | 4686.0
+Activités secondaires | 323740.0 | 313398.0 | 301811.0 | 299059.0 | 303820.0 | 281885.0 | 297447.0 | 285821.0 | 277101.0 | 268026.0 | 263041.0 | 258508.0
+Activités secondaires: Industrie d’extraction | 25225.0 | 23474.0 | 21056.0 | 21974.0 | 28525.0 | 26577.0 | 25898.0 | 25312.0 | 25513.0 | 22984.0 | 22244.0 | 22128.0
+Activités secondaires: Industries manufacturières (hors raffinage de pétrole) | 192170.0 | 188544.0 | 184741.0 | 178990.0 | 174700.0 | 160224.0 | 173109.0 | 167424.0 | 162278.0 | 156958.0 | 155157.0 | 152153.0
+Activités secondaires: Cokéfaction et raffinage | 175.0 | 175.0 | 175.0 | 175.0 | 174.0 | 174.0 | 174.0 | 174.0 | 172.0 | 174.0 | 936.0 | 1523.0
+
+FILE: Produit_intérieur_brut_par_secteur_d_activité_en_volume_aux_prix__c4ae0763-1031-4fc7-9c13-bcc08610780b.xlsx
+SHEET: Metadata
+SHAPE: 5 x 2
+MISSING: 0.0%
+L'indicateur | Produit intérieur brut par secteur d’activité en volume aux prix de l’année précédente chaînés (Annuelle Base 2014)
+Définition | Il représente le résultat synthétique de l’activité de production nationale reflétant l’accroissement de la richesse créée au cours de la période de référence (année ou trimestre). C'est  le revenu généré par l’ensemble des unités de production résidentes sur le territoire économique. Il est mesuré par la somme des valeurs ajoutées augmentée des impôts nets des subventions affectant les produits.
+Périodicité | Annuelle
+Unité | En millions de dhs
+Source | HCP-Direction de la comptabilité nationale
+
+FILE: Produit_intérieur_brut_par_secteur_d_activité_à_prix_courants__An_1742b15d-957f-43cb-8fbb-0909038025e9.xlsx
+SHEET: Data
+SHAPE: 21 x 13
+MISSING: 4.4%
+Produit intérieur brut par secteur d’activité à prix courants (Annuelle Base 2014) (En millions de dhs) |  |  |  |  |  |  |  |  |  |  |  | 
+Opérations | 2025.0 | 2024.0 | 2023.0 | 2022.0 | 2021.0 | 2020.0 | 2019.0 | 2018.0 | 2017.0 | 2016.0 | 2015.0 | 2014.0
+Produit intérieur brut | 1720201.0 | 1614569.0 | 1485635.0 | 1333539.0 | 1276563.0 | 1152477.0 | 1239836.0 | 1195237.0 | 1148895.0 | 1094249.0 | 1078119.0 | 1001454.0
+Activités primaires | 181927.0 | 172426.0 | 169274.0 | 130636.0 | 152906.0 | 122896.0 | 134428.0 | 135128.0 | 128220.0 | 112948.0 | 127177.0 | 103682.0
+Activités primaires:Agriculture et sylviculture | 172605.0 | 163642.0 | 161801.0 | 124326.0 | 143963.0 | 117094.0 | 127851.0 | 127084.0 | 120299.0 | 105528.0 | 121328.0 | 98996.0
+Activités primaires: Pêche et aquaculture | 9322.0 | 8784.0 | 7473.0 | 6310.0 | 8943.0 | 5802.0 | 6577.0 | 8044.0 | 7921.0 | 7420.0 | 5849.0 | 4686.0
+Activités secondaires | 430654.0 | 413349.0 | 374065.0 | 347861.0 | 331318.0 | 300147.0 | 313058.0 | 301694.0 | 291882.0 | 281059.0 | 276243.0 | 258508.0
+Activités secondaires: Industrie d’extraction | 41485.0 | 33390.0 | 23830.0 | 34121.0 | 24282.0 | 16659.0 | 20392.0 | 20789.0 | 20809.0 | 20171.0 | 24544.0 | 22128.0
+Activités secondaires: Industries manufacturières (hors raffinage de pétrole) | 247807.0 | 246429.0 | 232800.0 | 214029.0 | 194357.0 | 174696.0 | 182869.0 | 177598.0 | 167536.0 | 161372.0 | 160577.0 | 152153.0
+Activités secondaires: Cokéfaction et raffinage | 109.0 | 128.0 | 92.0 | 2.0 | 136.0 | 220.0 | 172.0 | 138.0 | 136.0 | 134.0 | 970.0 | 1523.0
+
+FILE: Produit_intérieur_brut_par_secteur_d_activité_à_prix_courants__An_99415e7d-217e-4d5a-b716-c91e0cd40579.xlsx
+SHEET: Metadata
+SHAPE: 5 x 2
+MISSING: 0.0%
+L'indicateur | Produit intérieur brut par secteur d’activité à prix courants (Annuelle Base 2014)
+Définition | Le PIB au prix de marché est la totalité du revenu généré au cours d’une période donnée par les unités productrices résidentes.
+Périodicité | Annuelle
+Unité | En millions de dhs
+Source | HCP-Direction de la comptabilité nationale
+
+FILE: Valeur_ajoutée_aux_prix_constants__Annuelle_Base_2007__56bb5842-5922-4c16-862e-5dd473d7128b.xlsx
+SHEET: Metadata
+SHAPE: 6 x 2
+MISSING: 0.0%
+L'indicateur | Valeur ajoutée aux prix constants (Annuelle Base 2007)
+Définition | Pour plus d'information consulter la BDS en ligne: https://bds.hcp.ma
+Périodicité | Annuelle
+Unité | En millions de dhs
+Source | HCP-Direction de la comptabilité nationale
+Observation | En volume aux prix de l’année précédente chaînés
+
+FILE: Valeur_ajoutée_aux_prix_constants__Annuelle_Base_2007__8fe0a0b7-c852-4f29-ae57-ef7dca6841d1.xlsx
+SHEET: Data
+SHAPE: 24 x 15
+MISSING: 3.89%
+Valeur ajoutée aux prix constants (Annuelle Base 2007) (En millions de dhs) |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+Branches d'activités | 2020.0 | 2019.0 | 2018.0 | 2017.0 | 2016.0 | 2015.0 | 2014.0 | 2013.0 | 2012.0 | 2011.0 | 2010.0 | 2009.0 | 2008.0 | 2007.0
+Total | 957263.0 | 1004406.0 | 968757.0 | 933992.0 | 874460.0 | 855508.0 | 834688.0 | 751934.0 | 725238.0 | 706247.0 | 664449.0 | 634877.0 | 614487.0 | 576619.0
+Agriculture, forêt et services annexes | 117533.0 | 116862.0 | 124555.0 | 127355.0 | 99157.0 | 110929.0 | 109746.0 | 111929.0 | 95517.0 | 105105.0 | 99453.0 | 97264.0 | 77211.0 | 64926.0
+Pêche, aquaculture | 12816.0 | 12277.0 | 10083.0 | 10095.0 | 10032.0 | 9373.0 | 7708.0 | 9141.0 | 7207.0 | 6569.0 | 5262.0 | 6254.0 | 6230.0 | 5416.0
+Industrie d’extraction | 27658.0 | 26075.0 | 25555.0 | 24171.0 | 22726.0 | 22210.0 | 30940.0 | 12169.0 | 12317.0 | 12587.0 | 11992.0 | 8438.0 | 11860.0 | 12037.0
+Industries de transformation | 162563.0 | 178611.0 | 172659.0 | 162794.0 | 159633.0 | 156127.0 | 145044.0 | 118639.0 | 119496.0 | 117411.0 | 109942.0 | 101405.0 | 104533.0 | 97898.0
+Industries alimentaires et tabac | 57027.0 | 63703.0 | 64328.0 | 58739.0 | 60317.0 | 58944.0 | 54965.0 | 33652.0 | 32616.0 | 31141.0 | 30445.0 | 27801.0 | 27542.0 | 26596.0
+Industries du textile et du cuir | 17671.0 | 19113.0 | 18287.0 | 17769.0 | 16393.0 | 15895.0 | 14948.0 | 12946.0 | 13762.0 | 13564.0 | 13090.0 | 12917.0 | 15271.0 | 15716.0
+Industrie chimique et parachimique | 27926.0 | 27200.0 | 23388.0 | 23396.0 | 21533.0 | 19234.0 | 15350.0 | 16446.0 | 17650.0 | 18770.0 | 17613.0 | 13672.0 | 14215.0 | 12622.0
+
+FILE: Valeur_Ajoutée_aux_prix_courants__Annuelle_Base_2007__15c816b5-3e27-4507-9896-e014c635b70f.xlsx
+SHEET: Metadata
+SHAPE: 5 x 2
+MISSING: 0.0%
+L'indicateur | Valeur Ajoutée aux prix courants (Annuelle Base 2007)
+Définition | Pour plus d'information consulter la BDS en ligne: https://bds.hcp.ma
+Périodicité | Annuelle
+Unité | En millions de dhs
+Source | HCP-Direction de la comptabilité nationale
+
+FILE: Valeur_Ajoutée_aux_prix_courants__Annuelle_Base_2007__3a6e4c62-0510-4bca-90e7-030c928d607c.xlsx
+SHEET: Data
+SHAPE: 24 x 15
+MISSING: 3.89%
+Valeur Ajoutée aux prix courants (Annuelle Base 2007) (En millions de dhs) |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+Branches d'activités | 2020.0 | 2019.0 | 2018.0 | 2017.0 | 2016.0 | 2015.0 | 2014.0 | 2013.0 | 2012.0 | 2011.0 | 2010.0 | 2009.0 | 2008.0 | 2007.0
+Total | 965711.0 | 1019658.0 | 978016.0 | 940888.0 | 894601.0 | 873979.0 | 830708.0 | 818413.0 | 781813.0 | 755309.0 | 703312.0 | 664452.0 | 644910.0 | 576619.0
+Agriculture, forêt et services annexes | 116317.0 | 128643.0 | 124083.0 | 120092.0 | 110549.0 | 114841.0 | 99167.0 | 112195.0 | 97582.0 | 100251.0 | 96374.0 | 91354.0 | 78955.0 | 64926.0
+Pêche, aquaculture | 10964.0 | 11376.0 | 11335.0 | 11327.0 | 11005.0 | 9918.0 | 8738.0 | 8033.0 | 6958.0 | 7343.0 | 5184.0 | 6163.0 | 6787.0 | 5416.0
+Industrie d’extraction | 24721.0 | 26337.0 | 25455.0 | 24483.0 | 20638.0 | 22692.0 | 22691.0 | 30027.0 | 33420.0 | 31650.0 | 22632.0 | 13063.0 | 33097.0 | 12037.0
+Industries de transformation | 166382.0 | 171735.0 | 173754.0 | 166888.0 | 158855.0 | 159425.0 | 152599.0 | 139296.0 | 129146.0 | 127057.0 | 122330.0 | 116007.0 | 108211.0 | 97898.0
+Industries alimentaires et tabac | 62426.0 | 56385.0 | 62981.0 | 62825.0 | 56834.0 | 59417.0 | 57456.0 | 51616.0 | 41510.0 | 38628.0 | 39161.0 | 39692.0 | 30254.0 | 26596.0
+Industries du textile et du cuir | 18056.0 | 19773.0 | 18541.0 | 17739.0 | 17165.0 | 16105.0 | 16280.0 | 14319.0 | 15058.0 | 15305.0 | 15046.0 | 15077.0 | 14988.0 | 15716.0
+Industrie chimique et parachimique | 26422.0 | 25666.0 | 25769.0 | 22371.0 | 22358.0 | 21609.0 | 19250.0 | 14987.0 | 14415.0 | 17828.0 | 16680.0 | 13171.0 | 16672.0 | 12622.0
+
+============================================================
+DOMAIN: HCP_Inflation
+TABLES: 18
+============================================================
+
+FILE: Indice_de_Perception_de_la_Corruption__IPC___2012-_2024__08eb728f-4eb0-4f78-a91c-400649336c75.xlsx
+SHEET: CPI_DATA
+SHAPE: 14 x 11
+MISSING: 3.25%
+Année | Country | CPI | Rank | BF (BTI) | ICRG (PRS) | WEF | WJP | EIU | GI | V-dem
+2012 | Morocco | 37 | 88 | 28 | 41 | 54 | 25 | 38 | 42 | 
+2013 | Morocco | 37 | 91 | 32 | 31 | 47 | 25 | 38 | 42 | 
+2014 | Morocco | 39 | 80 | 32 | 31 | 55 | 35 | 38 | 42 | 
+2015 | Morocco | 36 | 88 | 28 | 41 | 47 | 22 | 38 | 42 | 
+2016 | Morocco | 37 | 90 | 28 | 41 | 42 | 37 | 37 | 34 | 39
+2017 | Morocco | 40 | 81 | 29 | 48 | 45 | 45 | 37 | 35 | 39
+2018 | Morocco | 43 | 73 | 29 | 50 | 57 | 45 | 37 | 35 | 47
+2019 | Morocco | 41 | 80 | 29 | 50 | 52 | 39 | 37 | 35 | 44
+2020 | Morocco | 40 | 86 | 29 | 50 | 52 | 38 | 37 | 35 | 43
+
+FILE: Indice_de_Perception_de_la_Corruption__IPC___2012-_2024__4328166d-bafd-42e3-b7c4-7a419a69174a.xlsx
+SHEET: CPI_METHO
+SHAPE: 20 x 2
+MISSING: 35.0%
+Indice de Perception de la Corruption (IPC) | 
+Organisme producteur | Transparency International
+Objectif | ·         L’IPC note et classe les pays/territoires en fonction du degré de corruption présent dans le secteur public d’un pays tel qu’il est perçu par les experts et les chefs d’entreprise. Il s’agit d’un indice composite, une combinaison de 13 enquêtes et évaluations de la corruption, rassemblées par une variété d’institutions réputées.
+Utilité et utilisation | ·         Faire prendre conscience
+ | ·         Alimenter la recherche académique
+ | ·         Plaidoyer, politique de réforme    
+ | ·         Diagnostic (Viser l’action) 
+ | ·         Suivi et évaluation des politiques
+Aspects mesurés | ·         TI retient uniquement la corruption dans le secteur public. L'ONG définit la corruption comme « l'abus d'une fonction publique à des fins d'enrichissement personnel ».
+Fréquence de production | ·         Annuelle
+
+FILE: Indice_des_prix_à_la_consommation__Base_100_2017__8641c2d7-3c5e-44c7-96d2-561f67e500aa.xlsx
+SHEET: Metadata
+SHAPE: 5 x 2
+MISSING: 0.0%
+L'indicateur | Indice des prix à la consommation (Base 100 2017)
+Définition | L'indice des prix à la consommation (base 100 : 2017) mesure la variation relative des prix à la consommation d’un panier fixe de produits consommés par les ménages marocains.
+Périodicité | Annuelle
+Unité | Indice
+Source | Division des Indices Statistiques (HCP)
+
+FILE: Indice_des_prix_à_la_consommation__Base_100_2017__9bb854cc-f2c2-4839-8738-63eda65f08f0.xlsx
+SHEET: Data
+SHAPE: 2746 x 11
+MISSING: 0.03%
+Indice des prix à la consommation (Base 100 2017) (Indice) |  |  |  |  |  |  |  |  |  | 
+Villes | Divisions et groupes de produits | 2025.0 | 2024.0 | 2023.0 | 2022.0 | 2021.0 | 2020.0 | 2019.0 | 2018.0 | 2017.0
+National | (GR) GENERAL | 119.6 | 118.7 | 117.6 | 110.8 | 103.9 | 102.5 | 101.8 | 101.6 | 100.0
+National | (01) PRODUITS ALIMENTAIRES ET BOISSONS NON ALCOOLISÉES | 130.3 | 129.2 | 128.4 | 113.7 | 102.2 | 101.6 | 100.6 | 102.0 | 100.0
+National | (011) PRODUITS ALIMENTAIRES | 131.2 | 130.3 | 129.6 | 114.3 | 102.4 | 101.7 | 100.7 | 102.1 | 100.0
+National | (0111) PAIN ET CEREALES | 118.8 | 119.8 | 120.9 | 118.2 | 103.3 | 101.4 | 100.4 | 100.3 | 100.0
+National | (0112) VIANDE | 140.0 | 138.7 | 126.8 | 113.7 | 105.4 | 102.9 | 107.3 | 104.6 | 100.0
+National | (0113) POISSON ET FRUITS DE MER | 126.8 | 121.9 | 111.5 | 107.1 | 102.4 | 100.7 | 103.5 | 104.7 | 100.0
+National | (0114) LAIT, FROMAGE ET OEUFS | 123.5 | 123.2 | 122.7 | 108.3 | 101.3 | 100.1 | 99.4 | 100.8 | 100.0
+National | (0115) HUILES ET GRAISSES | 145.1 | 152.0 | 149.9 | 127.9 | 101.2 | 93.5 | 92.3 | 102.9 | 100.0
+
+FILE: Indice_des_prix_à_la_consommation__Mensuel___Base_100_2017__28d58149-01a1-4aaa-8886-e74ebe91d072.xlsx
+SHEET: Metadata
+SHAPE: 5 x 2
+MISSING: 0.0%
+L'indicateur | Indice des prix à la consommation (Mensuel) (Base 100 2017)
+Définition | L'indice des prix à la consommation (base 100 : 2017) mesure la variation relative des prix à la consommation d’un panier fixe de produits consommés par les ménages marocains.
+Périodicité | Mensuelle
+Unité | Indice
+Source | Division des Indices Statistiques (HCP)
+
+FILE: Indice_des_prix_à_la_consommation__Mensuel___Base_100_2017__bd692621-d8ba-4463-8d43-e66c3313ae59.xlsx
+SHEET: Data
+SHAPE: 2746 x 118
+MISSING: 0.04%
+Indice des prix à la consommation (Mensuel) (Base 100 2017) (Indice) |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+Villes | Divisions et groupes de produits | Août-2026 | Juill-2026 | Juin-2026 | Mai-2026 | Avr-2026 | Mars-2026 | Févr-2026 | Janv-2026 | Déc-2025 | Nov-2025 | Oct-2025 | Sept-2025 | Août-2025
+National | (GR) GENERAL | 119.6 | 118.7 | 119.9 | 120.4 | 121.5 | 121 | 119.6 | 119 | 118.7 | 118.8 | 119.5 | 120.2 | 120
+National | (01) PRODUITS ALIMENTAIRES ET BOISSONS NON ALCOOLISÉES | 125.8 | 124.6 | 127.2 | 128.2 | 131.1 | 132 | 129.5 | 128.4 | 127.5 | 127.9 | 129.7 | 131.5 | 131.3
+National | (011) PRODUITS ALIMENTAIRES | 126.3 | 125.1 | 127.8 | 128.9 | 132 | 132.9 | 130.3 | 129.2 | 128.2 | 128.7 | 130.5 | 132.5 | 132.2
+National | (0111) PAIN ET CEREALES | 117.5 | 117.5 | 117.9 | 118.2 | 118.2 | 118.4 | 118.5 | 118.2 | 118.3 | 118.2 | 118.3 | 118.3 | 118.2
+National | (0112) VIANDE | 141.3 | 138.2 | 139.9 | 140.3 | 143 | 140.7 | 137.4 | 135.2 | 134.6 | 136.2 | 138.8 | 142.8 | 142.3
+National | (0113) POISSON ET FRUITS DE MER | 132.6 | 129 | 134.2 | 129.8 | 134.8 | 151.7 | 149.8 | 143.4 | 129.9 | 125.8 | 126.3 | 128 | 128.8
+National | (0114) LAIT, FROMAGE ET OEUFS | 119.2 | 116 | 116.4 | 118.7 | 120.7 | 124.7 | 124.9 | 124.4 | 124.8 | 124.1 | 123.7 | 123.9 | 123.8
+National | (0115) HUILES ET GRAISSES | 113.4 | 113.3 | 113.3 | 113.4 | 114.3 | 116.1 | 119 | 121.7 | 125.6 | 130.7 | 137.8 | 143.1 | 146.1
+
+FILE: Indice_des_prix_à_la_production___Mensuel__Base_100_2018_2cfe93d5-8fc3-4889-8d16-3d8c2f6e51d2.xlsx
+SHEET: Metadata
+SHAPE: 5 x 2
+MISSING: 0.0%
+L'indicateur | Indice des prix à la production  (Mensuel) Base 100 2018
+Définition | L'indice des Prix à la Production sert à mesurer l'évolution relative des prix au stade de la production.
+Périodicité | Mensuelle
+Unité | Indice
+Source | Division des Indices Statistiques (HCP)
+
+FILE: Indice_des_prix_à_la_production___Mensuel__Base_100_2018_2e2c10c2-f1a7-456b-b18c-08e87767b146.xlsx
+SHEET: Data
+SHAPE: 6 x 92
+MISSING: 16.49%
+Indice des prix à la production  (Mensuel) Base 100 2018 (Indice) |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+Secteurs | Juill-2026 | Juin-2026 | Mai-2026 | Avr-2026 | Mars-2026 | Févr-2026 | Janv-2026 | Déc-2025 | Nov-2025 | Oct-2025 | Sept-2025 | Août-2025 | Juill-2025 | Juin-2025
+Industries Extractives | 100.5 | 100.5 | 100.5 | 100.5 | 100.5 | 100.5 | 100.5 | 100.5 | 100.5 | 100.4 | 100.4 | 100.5 | 100.5 | 100.4
+Industries Manufacturières. 
+hors « Cokéfaction et raffinage » | 118.4 | 118.3 | 118.4 | 118.7 | 118.4 | 118.2 | 118.4 | 118 | 118.1 | 117.7 | 117.2 | 117.3 | 117.4 | 117.5
+Production et Distribution d'Electricité | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100
+Production et Distribution d'Eau | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100
+
+FILE: Indice_des_prix_à_la_production__Base_100_2010__ad7ecde3-affa-4922-ba10-c11309eea1d2.xlsx
+SHEET: Data
+SHAPE: 6 x 121
+MISSING: 16.53%
+Indice des prix à la production (Base 100 2010) (Indice) |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+Secteurs | Déc-2020 | Nov-2020 | Oct-2020 | Sept-2020 | Août-2020 | Juill-2020 | Juin-2020 | Mai-2020 | Avr-2020 | Mars-2020 | Févr-2020 | Janv-2020 | Déc-2019 | Nov-2019
+Industries Extractives | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100
+Industries Manufacturières | 108 | 108 | 108 | 107 | 108 | 108 | 107 | 109 | 109 | 109 | 109 | 109 | 109 | 109
+Production et Distribution d'Electricité | 115 | 115 | 115 | 115 | 115 | 115 | 115 | 115 | 115 | 115 | 115 | 115 | 115 | 115
+Production et Distribution d'Eau | 119 | 119 | 119 | 119 | 119 | 119 | 119 | 119 | 119 | 119 | 119 | 119 | 119 | 119
+
+FILE: Indice_des_prix_à_la_production__Base_100_2010__fade074c-191a-42d9-9495-8e13d0b0896e.xlsx
+SHEET: Metadata
+SHAPE: 5 x 2
+MISSING: 0.0%
+L'indicateur | Indice des prix à la production (Base 100 2010)
+Définition | L'indice des Prix à la Production sert à mesurer l’évolution relative des prix au stade de la production. Le panier de l’indice est constitué de 301 produits et 521 variétés classés par activité, sous branche et branche conformément à la nouvelle nomenclature.
+Périodicité | Mensuelle
+Unité | Indice
+Source | Division des Indices Statistiques (HCP)
+
+FILE: Indice_des_prix_à_la_production_industrielle__énergétique_et_mini_2614b2a9-7ae8-4f11-bf85-13870c64ea1d.xlsx
+SHEET: Data
+SHAPE: 32 x 25
+MISSING: 3.0%
+Indice des prix à la production industrielle, énergétique et minière (IPP) (Base 100 :  2010) (INDICE) |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+Activités économiques | 2021 | 2020.0 | 2019.0 | 2018.0 | 2017.0 | 2016.0 | 2015.0 | 2014.0 | 2013.0 | 2012.0 | 2011.0 | 2010.0 | 2009.0 | 2008.0
+Produits des industries extractives | 100 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 101.0 | 100.0 | 100.0 | 100.0 | 100.0 | 99.0 | 100.2
+Produits des industries manufacturières | 110.2 | 104.0 | 106.0 | 105.0 | 103.0 | 102.0 | 104.0 | 108.0 | 112.0 | 114.0 | 111.0 | 100.0 | 93.9 | 110.8
+Production et distribution d'électricité | 116 | 115.0 | 115.0 | 115.0 | 115.0 | 111.0 | 107.0 | 102.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0
+Production et distribution d'eau | 100 | 119.0 | 119.0 | 119.0 | 119.0 | 119.0 | 112.0 | 102.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0
+Hydrocarbures | 100 | 115.0 | 115.0 | 115.0 | 115.0 | 115.0 | 115.0 | 115.0 | 115.0 | 113.0 | 100.0 | 100.0 | 92.4 | 107.2
+Minerais métalliques | 100 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0
+Autres produits des industries extractives | 100 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 101.0 | 100.0 | 100.0 | 100.0 | 100.0 | 98.8 | 100.1
+Produits des industries alimentaires | 113.9 | 110.0 | 107.0 | 108.0 | 108.0 | 107.0 | 108.0 | 109.0 | 109.0 | 108.0 | 104.0 | 100.0 | 100.9 | 101.5
+
+FILE: Indice_des_prix_à_la_production_industrielle__énergétique_et_mini_afca271f-512b-4d5e-a55b-ad2040b1dafd.xlsx
+SHEET: Metadata
+SHAPE: 5 x 2
+MISSING: 0.0%
+L'indicateur | Indice des prix à la production industrielle, énergétique et minière (IPP) (Base 100 :  2010)
+Définition | Pour plus d'information consulter la BDS en ligne: https://bds.hcp.ma
+Périodicité | Annuelle
+Unité | INDICE
+Source | HAUT COMMISSARIAT AU PLAN (DS)
+
+FILE: Inflation_et_cours_internationaux_-_Environnement_International_2775e105-fb05-4972-890b-2d82b3c7db25.xls
+SHEET: Feuil1
+SHAPE: 45 x 9
+MISSING: 22.47%
+Environnement international - Inflation et cours internationaux |  |  |  |  |  |  |  | 
+ | Moyenne |  |  |  |  |  | Prévisions | 
+ | 2002-08 | 2009.0 | 2010.0 | 2011.0 | 2012.0 | 2013 | 2014 | 2015.0
+Inflation (Prix à la consommation) |  |  |  |  |  |  |  | 
+Principaux pays industrialisés (1) | 2.1636627686826726 | -0.103 | 1.38 | 2.597 | 1.887 | 1.332 | 1.568 | 1.571
+Dont: États-Unis | 2.8314563010231053 | -0.32 | 1.638 | 3.142 | 2.075 | 1.464 | 1.402 | 1.604
+Japon | 0.03336477784414704 | -1.342 | -0.719 | -0.287 | -0.038 | 0.357 | 2.802 | 1.688
+Zone euro | 2.3489436567324606 | 0.303 | 1.614 | 2.72 | 2.495 | 1.348 | 0.922 | 1.168
+Dont: Espagne | 3.3796618164006587 | -0.238 | 2.043 | 3.052 | 2.436 | 1.526 | 0.271 | 0.838
+France | 2.145802159436383 | 0.103 | 1.733 | 2.291 | 2.218 | 0.992 | 1 | 1.228
+
+FILE: Inflation_et_cours_internationaux_-_Environnement_International_2775e105-fb05-4972-890b-2d82b3c7db25.xls
+SHEET: Feuil2
+SHAPE: 0 x 0
+MISSING: 0%
+
+FILE: Inflation_et_cours_internationaux_-_Environnement_International_2775e105-fb05-4972-890b-2d82b3c7db25.xls
+SHEET: Feuil3
+SHAPE: 0 x 0
+MISSING: 0%
+
+FILE: Inflation_et_cours_internationaux_-_Environnement_International_6a901a75-28ce-4d87-bad7-cf79fef78e56.xls
+SHEET: Feuil1
+SHAPE: 50 x 9
+MISSING: 30.0%
+Inflation et cours internationaux |  |  |  |  |  |  |  | 
+ | Moyenne |  |  |  |  |  | Prévisions | 
+ | 2000-06 | 2007.0 | 2008.0 | 2009.0 | 2010.0 | 2011.0 | 2012 | 2013.0
+Inflation (Prix à la consommation) |  |  |  |  |  |  |  | 
+Principaux pays industrialisés (1) | 1.9574276980379723 | 2.162 | 3.173 | -0.103 | 1.362 | 2.572 | 1.809 | 1.457
+Dont: États-Unis | 2.7602367881336853 | 2.871 | 3.815 | -0.321 | 1.64 | 3.142 | 1.967 | 1.769
+Japon | -0.37891375442590247 | 0.061 | 1.377 | -1.344 | -0.719 | -0.287 | 0.042 | -0.172
+Zone euro | 2.224103432444635 | 2.141 | 3.292 | 0.295 | 1.624 | 2.72 | 2.325 | 1.616
+Dont: Espagne | 3.2853573312314754 | 2.844 | 4.13 | -0.238 | 2.043 | 3.052 | 2.44 | 2.426
+ France  | 1.844224204929068 | 1.49 | 2.817 | 0.099 | 1.493 | 2.141 | 1.924 | 0.968
+
+FILE: Inflation_et_cours_internationaux_-_Environnement_International_6a901a75-28ce-4d87-bad7-cf79fef78e56.xls
+SHEET: Feuil2
+SHAPE: 0 x 0
+MISSING: 0%
+
+FILE: Inflation_et_cours_internationaux_-_Environnement_International_6a901a75-28ce-4d87-bad7-cf79fef78e56.xls
+SHEET: Feuil3
+SHAPE: 0 x 0
+MISSING: 0%

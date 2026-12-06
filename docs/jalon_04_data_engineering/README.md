@@ -16,3 +16,4 @@ Le pipeline transforme le classeur CNSS 2022 en observations PostgreSQL traçabl
 | [10](10_OBSERVABILITE.md) | Journaux et rapports |
 | [11](11_TESTS_ET_RESULTATS.md) | Preuves de recette |
 | [12](12_VALIDATION_JALON_4.md) | Passage en revue |
+| [13](13_PREPARATION_HCP.md) | Préparation et gate qualité du classeur chômage HCP |

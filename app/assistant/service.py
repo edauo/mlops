@@ -209,6 +209,10 @@ def _deterministic_answer(intent: str, evidence: dict) -> str:
 
 
 def _numeric_claims_supported(answer: str, evidence: dict, sources: list[dict]) -> bool:
+    # French output uses spaces for digit grouping. Treat a comma between
+    # digit groups as a decimal separator, never as a thousands separator.
+    if re.search(r"\b\d{1,3}(?:,\d{3})+\b", answer):
+        return False
     if re.search(r"\b(?:1er|0?1)\s+(?:janvier|février|fevrier|mars|avril|mai|juin|juillet|ao[uû]t|septembre|octobre|novembre|d[ée]cembre)\b",
                  answer.casefold()):
         annual_only = all(

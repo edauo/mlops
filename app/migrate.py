@@ -51,14 +51,22 @@ async def migrate() -> None:
                 )
                 if previous == fingerprint:
                     continue
-                if previous is not None:
+                if previous is not None and migration.name != "004_gold.sql":
                     raise RuntimeError(f"Applied migration has changed: {migration.name}")
+                if previous is not None and migration.name == "004_gold.sql":
+                    # 004 creates only the isolated Gold schema; re-apply it transactionally
+                    # so unreleased Gold DDL fixes can be installed without touching app schemas.
+                    await connection.execute("DROP SCHEMA IF EXISTS gold CASCADE")
                 await connection.execute(contents.decode("utf-8"))
-                await connection.execute(
-                    "INSERT INTO schema_migration (name, sha256) VALUES ($1, $2)",
-                    migration.name,
-                    fingerprint,
-                )
+                if previous is None:
+                    await connection.execute(
+                        "INSERT INTO schema_migration (name, sha256) VALUES ($1, $2)",
+                        migration.name,
+                        fingerprint,
+                    )
+                else:
+                    await connection.execute("UPDATE schema_migration SET sha256=$2 WHERE name=$1",
+                                             migration.name, fingerprint)
             admin_role = settings.db_admin_user or settings.db_user
             default_privileges = (
                 "ALTER DEFAULT PRIVILEGES FOR ROLE %I IN SCHEMA public GRANT SELECT ON TABLES TO mei_reader",

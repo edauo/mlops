@@ -1,0 +1,684 @@
+file,category,sheet,parser,rows,columns,missing_cells,missing_pct,empty_rows,empty_columns,duplicate_rows
+data\raw\Agriculture\Activités_sectorielles___Agriculture_et_pêche_c48a2803-52e4-4fde-890f-0f30cf5ad7ae.xls,Agriculture,MAJ site(International),xlrd,274,8,675,30.79,42,0,49
+data\raw\Agriculture\Activités_sectorielles___Agriculture_et_pêche_c48a2803-52e4-4fde-890f-0f30cf5ad7ae.xls,Agriculture,MAJ site(Comptes nationaux),xlrd,277,6,404,24.31,39,0,48
+data\raw\Agriculture\Activités_sectorielles___Agriculture_et_pêche_c48a2803-52e4-4fde-890f-0f30cf5ad7ae.xls,Agriculture,MAJ site(sectoriel),xlrd,392,8,1433,45.7,59,0,84
+data\raw\Agriculture\Activités_sectorielles___Agriculture_et_pêche_c48a2803-52e4-4fde-890f-0f30cf5ad7ae.xls,Agriculture,MAJ site(social),xlrd,238,10,1142,47.98,32,0,36
+data\raw\Agriculture\Activités_sectorielles___Agriculture_et_pêche_f95f35fc-b6f4-405d-ad69-05e16ebd5aa3.xls,Agriculture,Feuil1,xlrd,91,12,554,50.73,7,3,7
+data\raw\Agriculture\Activités_sectorielles___Agriculture_et_pêche_f95f35fc-b6f4-405d-ad69-05e16ebd5aa3.xls,Agriculture,Feuil2,xlrd,0,0,0,0.0,0,0,0
+data\raw\Agriculture\Activités_sectorielles___Agriculture_et_pêche_f95f35fc-b6f4-405d-ad69-05e16ebd5aa3.xls,Agriculture,Feuil3,xlrd,0,0,0,0.0,0,0,0
+data\raw\Agriculture\Agriculture_et_pêche_783ce4b0-0f63-46d4-a593-1f517d9c5856.xls,Agriculture,Feuil1,xlrd,98,8,210,26.79,5,0,5
+data\raw\Agriculture\Agriculture_et_pêche_783ce4b0-0f63-46d4-a593-1f517d9c5856.xls,Agriculture,Feuil2,xlrd,0,0,0,0.0,0,0,0
+data\raw\Agriculture\Agriculture_et_pêche_783ce4b0-0f63-46d4-a593-1f517d9c5856.xls,Agriculture,Feuil3,xlrd,0,0,0,0.0,0,0,0
+data\raw\Agriculture\Indicateurs_sectoriels_-_Agriculture_et_pêche_2010-2020_bd602705-8c7e-40f2-9a03-d306eb177c82.xlsx,Agriculture,Agriculture & pêche,openpyxl,89,8,282,39.61,8,1,8
+data\raw\Agriculture\Mer_en_chiffres_2022-_Flotte_de_pêche_b3226f13-f79b-4d56-9d37-93dd78f9a678.xlsx,Agriculture,Flotte de Pêche,openpyxl,253,12,1538,50.66,23,0,31
+data\raw\Assurances\Compte_technique_simplifié_de_l_assurance_vie_0d3d7164-a374-441e-9b88-78ccde196d44.xlsx,Assurances,Compte-technique-vie-simplifié ,openpyxl,8,19,51,33.55,1,0,0
+data\raw\Assurances\Indicateurs_Assurances_2011_1da4fe39-891d-4574-a52a-cbe1aca6247b.xls,Assurances,Feuil1,xlrd,10,6,22,36.67,2,0,1
+data\raw\Assurances\Indicateurs_Assurances_2011_1da4fe39-891d-4574-a52a-cbe1aca6247b.xls,Assurances,Feuil2,xlrd,0,0,0,0.0,0,0,0
+data\raw\Assurances\Indicateurs_Assurances_2011_1da4fe39-891d-4574-a52a-cbe1aca6247b.xls,Assurances,Feuil3,xlrd,0,0,0,0.0,0,0,0
+data\raw\Assurances\Indicateurs_sectoriels_-Assurances_2010-2020_925fc0cf-511a-4b19-9b53-c463e7b39c22.xlsx,Assurances,Assurances,openpyxl,50,8,354,88.5,39,1,38
+data\raw\Assurances\Principaux_indicateurs_de_l_assurance_maladie_obligatoire_de_base_45dc0f80-8b31-42ce-af3a-24ef2f1873ee.xlsx,Assurances,INDICATEURS DE L'AMO 2021,openpyxl,11,4,19,43.18,2,0,1
+data\raw\Assurances\Principaux_indicateurs_de_l_assurance_maladie_obligatoire_de_base_c629ed7c-8b7b-4b85-809d-382be8ffb3f5.xlsx,Assurances,INDICATEURS DE L'AMO 2023,openpyxl,11,4,19,43.18,2,0,1
+data\raw\Assurances\Statistiques_de_l_assurance_maladie_obligatoire_de_base__2012-202_2977ac9f-ea46-4f84-8315-15af0a863775.xlsx,Assurances,AMO de base,openpyxl,75,13,330,33.85,13,0,21
+data\raw\Assurances\Taux_de_couverture_des_travailleurs_salariés_de_15_ans_et_plus_pa_1cc9b046-69e9-4ee6-9efd-3288a8febb40.xlsx,Assurances,Metadata,openpyxl,5,2,0,0.0,0,0,0
+data\raw\Assurances\Taux_de_couverture_des_travailleurs_salariés_de_15_ans_et_plus_pa_d2bd1d1c-d419-4a64-94f0-3ac8342150e2.xlsx,Assurances,Data,openpyxl,5,16,15,18.75,0,0,0
+data\raw\Assurances\Évolution_des_charges_de_prestations_en_assurance_non-vie_debd50ad-c2eb-4d1e-b2b2-7affe92e0437.xlsx,Assurances,Ev-charges-prestations-non-vie,openpyxl,17,4,8,11.76,1,0,0
+data\raw\Assurances\Évolution_des_prestations_et_frais_payés_en_assurance_non-vie_478eb22e-887f-4377-82f4-bb465bafb4be.xlsx,Assurances,Ev-prestations-fraispayés-nv,openpyxl,17,4,8,11.76,1,0,0
+data\raw\Assurances\Évolution_des_primes_émises_en_assurance_non-vie_4c916d8f-5583-43dc-92e4-5357c763332a.xlsx,Assurances,Ev-primes-émises-nonvie,openpyxl,17,4,8,11.76,1,0,0
+data\raw\CNSS\96978c6d701c48efdf058c94d3e06fce59fc03fb422a5645036f187a55bee596\source.xlsx,CNSS,Nbre des entreprises déclarates,openpyxl,38,3,35,30.7,9,0,9
+data\raw\CNSS\Entreprises_déclarantes_auprès_de_la_CNSS_en_2022_d00ae7d1-67d3-4e90-99ab-2db35c58f810.xlsx,CNSS,Nbre des entreprises déclarates,openpyxl,38,3,35,30.7,9,0,9
+data\raw\CNSS\Indicateur_sur_la_répartition_des_affiliés_CNSS_par_région_-_déce_cd22b17d-c03f-41c7-9abe-9fb9e3d06ce9.xlsx,CNSS,Feuil1,openpyxl,16,3,19,39.58,1,0,0
+data\raw\CNSS\Indicateur_sur_la_répartition_des_affiliés_CNSS_par_région_-_déce_cd22b17d-c03f-41c7-9abe-9fb9e3d06ce9.xlsx,CNSS,Feuil2,openpyxl,0,0,0,0.0,0,0,0
+data\raw\CNSS\Indicateur_sur_la_répartition_des_affiliés_CNSS_par_région_-_déce_cd22b17d-c03f-41c7-9abe-9fb9e3d06ce9.xlsx,CNSS,Feuil3,openpyxl,0,0,0,0.0,0,0,0
+data\raw\CNSS\Indicateur_sur_la_répartition_des_affiliés_CNSS_par_secteur_d_act_faaef531-f5ad-4ec6-a78a-72492e2e8247.xlsx,CNSS,Feuil1,openpyxl,26,3,29,37.18,1,0,0
+data\raw\CNSS\Indicateur_sur_la_répartition_des_affiliés_CNSS_par_secteur_d_act_faaef531-f5ad-4ec6-a78a-72492e2e8247.xlsx,CNSS,Feuil2,openpyxl,0,0,0,0.0,0,0,0
+data\raw\CNSS\Indicateur_sur_la_répartition_des_affiliés_CNSS_par_secteur_d_act_faaef531-f5ad-4ec6-a78a-72492e2e8247.xlsx,CNSS,Feuil3,openpyxl,0,0,0,0.0,0,0,0
+data\raw\CNSS\Indicateurs_sur_les_déclarations_de_salaires_CNSS_effectuées_au_t_e9012df4-4965-488d-84b8-be9b1d32f202.xlsx,CNSS,Feuil1,openpyxl,43,3,53,41.09,3,0,3
+data\raw\CNSS\Indicateurs_sur_les_déclarations_de_salaires_CNSS_effectuées_au_t_e9012df4-4965-488d-84b8-be9b1d32f202.xlsx,CNSS,Feuil2,openpyxl,0,0,0,0.0,0,0,0
+data\raw\CNSS\Indicateurs_sur_les_déclarations_de_salaires_CNSS_effectuées_au_t_e9012df4-4965-488d-84b8-be9b1d32f202.xlsx,CNSS,Feuil3,openpyxl,0,0,0,0.0,0,0,0
+data\raw\CNSS\Liste_des_agences_CNSS_ab5017f8-0529-49a3-8518-8a814522e804.xls,CNSS,Feuil1,xlrd,93,5,117,25.16,0,0,0
+data\raw\CNSS\Liste_des_agences_CNSS_ab5017f8-0529-49a3-8518-8a814522e804.xls,CNSS,Feuil2,xlrd,0,0,0,0.0,0,0,0
+data\raw\CNSS\Liste_des_agences_CNSS_ab5017f8-0529-49a3-8518-8a814522e804.xls,CNSS,Feuil3,xlrd,0,0,0,0.0,0,0,0
+data\raw\CNSS\Nombre_des_salariés_déclarés_en_2022_auprès_de_la_CNSS_4e932ce5-8602-4705-9a29-783e99f76d2c.xlsx,CNSS,répartition du nbr des salariés,openpyxl,33,3,20,20.2,4,0,4
+data\raw\CNSS\Prestations_de_services_de_la_CNSS_en_2021_c713fee2-a680-4472-9fae-c2aa6bbd6f02.xlsx,CNSS,Prestations Servies2021,openpyxl,14,5,32,45.71,1,1,0
+data\raw\CNSS\Prestations_de_services_de_la_CNSS_en_2022_658fc2f3-be88-45b9-8a74-098cbd43b60b.xlsx,CNSS,Prestations Servies2022,openpyxl,14,5,32,45.71,1,1,0
+data\raw\CNSS\Récapitulatif_des_principaux_indicateurs_de_l_activité_CNSS_2021_af7bde30-7c35-4a5e-93f7-f9300666392f.xlsx,CNSS,récapitulatif_2021,openpyxl,15,3,27,60.0,6,0,5
+data\raw\CNSS\Répartition_de_la_masse_salariale_déclarée_auprès_de_la_CNSS_en_2_476ef378-faad-497e-b8c6-6b160a5c9ccf.xlsx,CNSS,répartition la masse salariale,openpyxl,33,3,20,20.2,4,0,5
+data\raw\CNSS\Répartition_de_la_masse_salariale_déclarée_auprès_de_la_CNSS_en_2_6378e36a-47cc-4ac1-bb85-3cbe3bfa6cf1.xlsx,CNSS,répartition la masse salariale,openpyxl,33,3,20,20.2,4,0,4
+data\raw\CNSS\Répartition_du_nombre_des_entreprises_déclarantes_auprès_de_la_CN_0b4ef808-a741-4249-a509-39866243fabc.xlsx,CNSS,Nbr des entreprises déclarantes,openpyxl,33,3,20,20.2,4,0,5
+data\raw\CNSS\Répartition_du_nombre_des_salariés_déclarés_en_2021_b6dc4c4c-25d7-4596-a387-ca30d46fef5c.xlsx,CNSS,répartition du nbr des salariés,openpyxl,33,3,20,20.2,4,0,4
+data\raw\Commerce_Exterieur\Exportations_de_biens_et_services_aux_prix_constants__Annuelle_Ba_6807e602-3f40-4f89-8207-05e3c9102d10.xlsx,Commerce_Exterieur,Metadata,openpyxl,6,2,0,0.0,0,0,0
+data\raw\Commerce_Exterieur\Exportations_de_biens_et_services_aux_prix_constants__Annuelle_Ba_fda07911-0b85-4565-89f3-2281d660a8e5.xlsx,Commerce_Exterieur,Data,openpyxl,3,14,13,30.95,0,0,0
+data\raw\Commerce_Exterieur\Exportations_de_biens_et_services_aux_prix_courants__Annuelle_Bas_a5d69e3a-256e-408b-9b5d-5876a07f86a9.xlsx,Commerce_Exterieur,Data,openpyxl,3,14,13,30.95,0,0,0
+data\raw\Commerce_Exterieur\Exportations_de_biens_et_services_aux_prix_courants__Annuelle_Bas_f7aebd64-4799-47b7-a3d9-208170c1dc9e.xlsx,Commerce_Exterieur,Metadata,openpyxl,6,2,0,0.0,0,0,0
+data\raw\Commerce_Exterieur\Exportations_en_volume_aux_prix_de_l_année_précédente_chaînés__An_8e7026a1-f4a7-4ab5-8711-491cee71c039.xlsx,Commerce_Exterieur,Data,openpyxl,32,13,12,2.88,0,0,0
+data\raw\Commerce_Exterieur\Exportations_en_volume_aux_prix_de_l_année_précédente_chaînés__An_a4b32886-b73a-4d9a-b40a-d037c498497b.xlsx,Commerce_Exterieur,Metadata,openpyxl,5,2,0,0.0,0,0,0
+data\raw\Commerce_Exterieur\Exportations_à_prix_courants__Annuelle_Base_2014__3f130f46-c11c-4d4e-9df2-ff4953c3201c.xlsx,Commerce_Exterieur,Metadata,openpyxl,5,2,0,0.0,0,0,0
+data\raw\Commerce_Exterieur\Exportations_à_prix_courants__Annuelle_Base_2014__8608343a-21e0-4aec-9e92-f8c20a82b5eb.xlsx,Commerce_Exterieur,Data,openpyxl,32,13,12,2.88,0,0,0
+data\raw\Commerce_Exterieur\Importations_aux_prix_constants__Annuelle_Base_2007__3a767dd2-d6ef-4c52-9cc8-ae642300be29.xlsx,Commerce_Exterieur,Data,openpyxl,3,14,13,30.95,0,0,0
+data\raw\Commerce_Exterieur\Importations_aux_prix_constants__Annuelle_Base_2007__a1e1f6f0-9292-406b-aa94-a2adc02ede4d.xlsx,Commerce_Exterieur,Metadata,openpyxl,6,2,0,0.0,0,0,0
+data\raw\Commerce_Exterieur\Importations_aux_prix_courants__Annuelle_Base_2007__ade869b3-8afe-4d2f-8583-43122ce89319.xlsx,Commerce_Exterieur,Metadata,openpyxl,6,2,0,0.0,0,0,0
+data\raw\Commerce_Exterieur\Importations_aux_prix_courants__Annuelle_Base_2007__d026d875-ddce-4783-a83c-cb500813470e.xlsx,Commerce_Exterieur,Data,openpyxl,3,14,13,30.95,0,0,0
+data\raw\Commerce_Exterieur\Importations_en_volume_aux_prix_de_l_année_précédente_chaînés__An_5817376f-7638-49aa-addc-04bcca1ad23a.xlsx,Commerce_Exterieur,Data,openpyxl,32,13,12,2.88,0,0,0
+data\raw\Commerce_Exterieur\Importations_en_volume_aux_prix_de_l_année_précédente_chaînés__An_a027a422-ba9e-4263-b80e-418bcd04c472.xlsx,Commerce_Exterieur,Metadata,openpyxl,5,2,0,0.0,0,0,0
+data\raw\Commerce_Exterieur\Importations_à_prix_courants__Annuelle_Base_2014__097ceda6-00a7-4e2c-a11f-27ae860b750e.xlsx,Commerce_Exterieur,Data,openpyxl,32,13,12,2.88,0,0,0
+data\raw\Commerce_Exterieur\Importations_à_prix_courants__Annuelle_Base_2014__75c8a6db-c6af-4a88-870e-b89f1db8f00d.xlsx,Commerce_Exterieur,Metadata,openpyxl,5,2,0,0.0,0,0,0
+data\raw\Commerce_Exterieur\Mer_en_chiffres_2022_-_Exportations_des_produits_de_la_mer_f07797a0-a5aa-4579-be4d-d7e6e7affc93.xlsx,Commerce_Exterieur,Exportations,openpyxl,213,12,1017,39.79,8,0,19
+data\raw\Consommation\Consommation_finale_des_ISBL_aux_prix_constants__Annuelle_Base_20_2c233b2e-8d3b-43a4-9550-c0d15880fd63.xlsx,Consommation,Metadata,openpyxl,6,2,0,0.0,0,0,0
+data\raw\Consommation\Consommation_finale_des_ISBL_aux_prix_constants__Annuelle_Base_20_a2129581-4f6f-4789-a338-18671559b365.xlsx,Consommation,Data,openpyxl,3,14,13,30.95,0,0,0
+data\raw\Consommation\Consommation_finale_des_ISBL_aux_prix_courants__Annuelle_Base_200_31d023fe-3ca2-4193-bd0f-3de411bbb29c.xlsx,Consommation,Data,openpyxl,3,14,13,30.95,0,0,0
+data\raw\Consommation\Consommation_finale_des_ISBL_aux_prix_courants__Annuelle_Base_200_9f6f56b2-e4b5-47f5-a433-d6523ad6bf72.xlsx,Consommation,Metadata,openpyxl,6,2,0,0.0,0,0,0
+data\raw\Consommation\Consommations_intermédiaires_par_secteurs_d_activité_en_volume_au_7df44989-8aa5-42d7-9e0e-4c513fb8c98a.xlsx,Consommation,Metadata,openpyxl,5,2,0,0.0,0,0,0
+data\raw\Consommation\Consommations_intermédiaires_par_secteurs_d_activité_en_volume_au_b4404fa9-44ff-4a28-9ff6-e08cd55c410b.xlsx,Consommation,Data,openpyxl,32,13,12,2.88,0,0,0
+data\raw\Consommation\Consommations_intermédiaires_par_secteurs_d_activité_à_prix_coura_0af4f358-9900-493a-a0d1-c406b74709db.xlsx,Consommation,Data,openpyxl,32,13,12,2.88,0,0,0
+data\raw\Consommation\Consommations_intermédiaires_par_secteurs_d_activité_à_prix_coura_18310f8f-b339-4188-a122-e4d5c7184715.xlsx,Consommation,Metadata,openpyxl,5,2,0,0.0,0,0,0
+data\raw\Consommation\Dépenses_de_consommation_finale_des_Administrations_publiques_aux_56081fd4-5176-402c-a261-fd1c9d73ea99.xlsx,Consommation,Metadata,openpyxl,6,2,0,0.0,0,0,0
+data\raw\Consommation\Dépenses_de_consommation_finale_des_Administrations_publiques_aux_58dfc694-743c-44ab-8439-adf0589b940f.xlsx,Consommation,Data,openpyxl,3,14,13,30.95,0,0,0
+data\raw\Consommation\Dépenses_de_consommation_finale_des_Administrations_publiques_aux_93dc680f-01c9-4d9e-9eab-ad3e0dac09cc.xlsx,Consommation,Metadata,openpyxl,6,2,0,0.0,0,0,0
+data\raw\Consommation\Dépenses_de_consommation_finale_des_Administrations_publiques_aux_c3fb23be-1b96-49d3-9bba-5841494f0037.xlsx,Consommation,Data,openpyxl,3,14,13,30.95,0,0,0
+data\raw\Consommation\Dépenses_de_consommation_finale_des_ménages_aux_prix_constants__A_3fe57840-8933-4167-92d2-9c39d57e69d4.xlsx,Consommation,Data,openpyxl,3,14,13,30.95,0,0,0
+data\raw\Consommation\Dépenses_de_consommation_finale_des_ménages_aux_prix_constants__A_a9cf49f4-e719-439e-9b42-cbea2e2af874.xlsx,Consommation,Metadata,openpyxl,6,2,0,0.0,0,0,0
+data\raw\Consommation\Dépenses_de_consommation_finale_des_ménages_aux_prix_courants__An_0af5da24-0847-4803-92f7-f910dca96e21.xlsx,Consommation,Data,openpyxl,3,14,13,30.95,0,0,0
+data\raw\Consommation\Dépenses_de_consommation_finale_des_ménages_aux_prix_courants__An_fbc7f43d-97ba-47f5-9702-811508fb6666.xlsx,Consommation,Metadata,openpyxl,6,2,0,0.0,0,0,0
+data\raw\Consommation\Dépenses_de_consommation_finale_des_ménages_en_volume_aux_prix_de_7fbc9c18-4ee3-43f6-ab0f-f323ddf2c496.xlsx,Consommation,Metadata,openpyxl,5,2,0,0.0,0,0,0
+data\raw\Consommation\Dépenses_de_consommation_finale_des_ménages_en_volume_aux_prix_de_bc2c47b2-bebf-436d-a4f8-26c4a9924cde.xlsx,Consommation,Data,openpyxl,33,13,12,2.8,0,0,0
+data\raw\Consommation\Dépenses_de_consommation_finale_des_ménages_à_prix_courants__Annu_035ce173-f87c-4429-89f3-5ad2a4a77aad.xlsx,Consommation,Data,openpyxl,33,13,12,2.8,0,0,0
+data\raw\Consommation\Dépenses_de_consommation_finale_des_ménages_à_prix_courants__Annu_311658b8-ca19-4553-955e-55fbc0ce7d51.xlsx,Consommation,Metadata,openpyxl,5,2,0,0.0,0,0,0
+data\raw\Construction\Coût_de_construction_au_niveau__des_agglomérations_de_la_région_S_d80c81b3-f144-4595-b55a-45b19f42ad20.csv,Construction,CSV,utf-8-sig,4993,6,0,0.0,0,0,0
+data\raw\Construction\Coût_de_construction_au_niveau_des_agglomérations_de_la_région_Bé_938b93c8-d9cd-4491-a1f0-0eb0013ad0ff.csv,Construction,CSV,utf-8-sig,3641,6,0,0.0,0,0,0
+data\raw\Construction\Coût_de_construction_au_niveau_des_agglomérations_de_la_région_Ca_8e8bcb52-8b3c-485e-abd7-e77f5926e96e.csv,Construction,CSV,utf-8-sig,6553,6,0,0.0,0,0,0
+data\raw\Construction\Coût_de_construction_au_niveau_des_agglomérations_de_la_région_Da_e79f8ded-6ad0-42a7-b199-525d81a464c5.csv,Construction,CSV,utf-8-sig,1665,6,0,0.0,0,0,0
+data\raw\Construction\Coût_de_construction_au_niveau_des_agglomérations_de_la_région_Dr_5285d16f-2c88-4480-ab0f-0af6d026fa9b.csv,Construction,CSV,utf-8-sig,6657,6,0,0.0,0,0,0
+data\raw\Construction\Coût_de_construction_au_niveau_des_agglomérations_de_la_région_Gu_bc5eb91f-c5ff-4ccf-ac05-a8a8410b6115.csv,Construction,CSV,utf-8-sig,2913,6,0,0.0,0,0,0
+data\raw\Construction\Coût_de_construction_au_niveau_des_agglomérations_de_la_région_La_d9378542-5165-46fd-97e9-7e3680db7649.csv,Construction,CSV,utf-8-sig,3329,6,0,0.0,0,0,0
+data\raw\Construction\Coût_de_construction_au_niveau_des_agglomérations_de_la_région_Ma_75bbd560-cfe4-4314-83e3-931e1012d4b1.csv,Construction,CSV,utf-8-sig,6657,6,0,0.0,0,0,0
+data\raw\Construction\Coût_de_construction_au_niveau_des_agglomérations_de_la_région_Ra_b56c18cc-3c06-432a-9f37-e42247515e77.csv,Construction,CSV,utf-8-sig,5825,6,0,0.0,0,0,0
+data\raw\Construction\Coût_de_construction_au_niveau_des_des_agglomérations_de_la_régio_1e92e5e3-7293-4905-8db7-c34017a190ac.csv,Construction,CSV,utf-8-sig,6145,6,0,0.0,0,0,0
+data\raw\Construction\Coût_de_construction_au_niveau_des_des_agglomérations_de_la_régio_241c5316-cfa8-4a70-9440-5de7d76871dd.csv,Construction,CSV,utf-8-sig,6553,6,0,0.0,0,0,0
+data\raw\Construction\Coût_de_construction_au_niveau_régional_4ef83a69-6c86-4a37-9f87-47c607b7fac8.csv,Construction,CSV,utf-8-sig,9505,6,0,0.0,0,0,0
+data\raw\Construction\Indicateurs_BTP_2011_78bf5324-31fe-4249-8e6d-70dd378e80b4.xls,Construction,Feuil1,xlrd,29,7,74,36.45,2,0,1
+data\raw\Construction\Indicateurs_BTP_2011_78bf5324-31fe-4249-8e6d-70dd378e80b4.xls,Construction,Feuil2,xlrd,0,0,0,0.0,0,0,0
+data\raw\Construction\Indicateurs_BTP_2011_78bf5324-31fe-4249-8e6d-70dd378e80b4.xls,Construction,Feuil3,xlrd,0,0,0,0.0,0,0,0
+data\raw\Construction\Indicateurs_sectoriels_-Bâtiments_et_travaux_publics_2010-2020_667927e2-9938-48d3-ab1d-14a1d05598d9.xlsx,Construction,Bâtiment et travaux publics,openpyxl,42,34,1242,86.97,18,14,17
+data\raw\Construction\Indice_du_coût_de_construction_au_niveau_régional_6e9a016a-8f3b-4882-9011-eae201d865eb.csv,Construction,CSV,utf-8-sig,9505,6,0,0.0,0,0,0
+data\raw\Construction\Indice_du_coût_de_construction_des_agglomérations_de_la_région_Bé_eeaa5130-6109-4462-877f-9c30c0e77a5f.csv,Construction,CSV,utf-8-sig,3641,6,0,0.0,0,0,0
+data\raw\Construction\Indice_du_coût_de_construction_des_agglomérations_de_la_région_Ca_56109f45-7296-43c6-840b-6d37bf2421a9.csv,Construction,CSV,utf-8-sig,6553,6,0,0.0,0,0,0
+data\raw\Construction\Indice_du_coût_de_construction_des_agglomérations_de_la_région_Dr_02561824-1eb7-4cab-aae5-17ce08ec39c6.csv,Construction,CSV,utf-8-sig,4161,6,0,0.0,0,0,0
+data\raw\Construction\Indice_du_coût_de_construction_des_agglomérations_de_la_région_Fè_fecedb04-6692-4a76-93ea-309a431fc77a.csv,Construction,CSV,utf-8-sig,6553,6,0,0.0,0,0,0
+data\raw\Construction\Indice_du_coût_de_construction_des_agglomérations_de_la_région_Gu_736edb83-7b7e-40c8-a959-01bfdbe9e800.csv,Construction,CSV,utf-8-sig,2913,6,0,0.0,0,0,0
+data\raw\Construction\Indice_du_coût_de_construction_des_agglomérations_de_la_région_La_9fcb12ad-196b-45b7-9cde-279950449345.csv,Construction,CSV,utf-8-sig,3329,6,0,0.0,0,0,0
+data\raw\Construction\Indice_du_coût_de_construction_des_agglomérations_de_la_région_Ma_14af3710-ce35-498b-95a3-576c75362f05.csv,Construction,CSV,utf-8-sig,6657,6,0,0.0,0,0,0
+data\raw\Construction\Indice_du_coût_de_construction_des_agglomérations_de_la_région_Or_f3abe854-91f5-4f3e-a53e-77d1aba44087.csv,Construction,CSV,utf-8-sig,6145,6,0,0.0,0,0,0
+data\raw\Construction\Indice_du_coût_de_construction_des_agglomérations_de_la_région_Ra_200c5a10-adc4-41f7-8035-9c527630ce4e.csv,Construction,CSV,utf-8-sig,5825,6,0,0.0,0,0,0
+data\raw\Construction\Indice_du_coût_de_construction_des_agglomérations_de_la_région_So_cd67199b-6b37-4783-a3f3-17a524fc2587.csv,Construction,CSV,utf-8-sig,4993,6,0,0.0,0,0,0
+data\raw\Construction\Indice_du_coût_de_construction_des_agglomérations_de_la_région_Ta_21f53c63-c3ec-4f80-a875-66b2a4df69b2.csv,Construction,CSV,utf-8-sig,6657,6,0,0.0,0,0,0
+data\raw\Construction\Indice_du_coût_de_construction_des_agglomérations_de_la_région_Ta_8d287069-b58c-42c2-9333-5211f9338307.csv,Construction,CSV,utf-8-sig,6657,6,0,0.0,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Béni_Mella_25161720-ac49-4522-bcc0-8d62eb179606.xlsx,Construction,T1 BKH PNM,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Béni_Mella_25161720-ac49-4522-bcc0-8d62eb179606.xlsx,Construction,T2 BKH PNM,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Béni_Mella_25161720-ac49-4522-bcc0-8d62eb179606.xlsx,Construction,T3 BKH PNM,openpyxl,95,18,190,11.11,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Béni_Mella_25161720-ac49-4522-bcc0-8d62eb179606.xlsx,Construction,T1 BENIMELLAL,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Béni_Mella_25161720-ac49-4522-bcc0-8d62eb179606.xlsx,Construction,T2 BENIMELLAL,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Béni_Mella_25161720-ac49-4522-bcc0-8d62eb179606.xlsx,Construction,T3 BENIMELLAL,openpyxl,95,18,190,11.11,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Béni_Mella_25161720-ac49-4522-bcc0-8d62eb179606.xlsx,Construction,T1 KHOURIBGA,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Béni_Mella_25161720-ac49-4522-bcc0-8d62eb179606.xlsx,Construction,T2 KHOURIBGA,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Béni_Mella_25161720-ac49-4522-bcc0-8d62eb179606.xlsx,Construction,T3 KHOURIBGA,openpyxl,95,18,190,11.11,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Béni_Mella_25161720-ac49-4522-bcc0-8d62eb179606.xlsx,Construction,T1 KHENIFRA,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Béni_Mella_25161720-ac49-4522-bcc0-8d62eb179606.xlsx,Construction,T2 KHENIFRA,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Béni_Mella_25161720-ac49-4522-bcc0-8d62eb179606.xlsx,Construction,T3 KHENIFRA,openpyxl,95,18,190,11.11,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Béni_Mella_25161720-ac49-4522-bcc0-8d62eb179606.xlsx,Construction,T1 FQUIHBENSALAH,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Béni_Mella_25161720-ac49-4522-bcc0-8d62eb179606.xlsx,Construction,T2 FQUIHBENSALAH,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Béni_Mella_25161720-ac49-4522-bcc0-8d62eb179606.xlsx,Construction,T3 FQUIHBENSALAH,openpyxl,95,18,190,11.11,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Béni_Mella_25161720-ac49-4522-bcc0-8d62eb179606.xlsx,Construction,T1 AZILAL,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Béni_Mella_25161720-ac49-4522-bcc0-8d62eb179606.xlsx,Construction,T2 AZILAL,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Béni_Mella_25161720-ac49-4522-bcc0-8d62eb179606.xlsx,Construction,T3 AZILAL,openpyxl,95,18,190,11.11,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Casablanca_4ee5a6b4-4319-4c57-bad9-2c5eda64f844.xlsx,Construction,T1 CS PNM,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Casablanca_4ee5a6b4-4319-4c57-bad9-2c5eda64f844.xlsx,Construction,T2 CS PNM,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Casablanca_4ee5a6b4-4319-4c57-bad9-2c5eda64f844.xlsx,Construction,T3 CS PNM,openpyxl,95,21,196,9.82,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Casablanca_4ee5a6b4-4319-4c57-bad9-2c5eda64f844.xlsx,Construction,T1 CASA,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Casablanca_4ee5a6b4-4319-4c57-bad9-2c5eda64f844.xlsx,Construction,T2 CASA,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Casablanca_4ee5a6b4-4319-4c57-bad9-2c5eda64f844.xlsx,Construction,T3 CASA,openpyxl,95,21,196,9.82,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Casablanca_4ee5a6b4-4319-4c57-bad9-2c5eda64f844.xlsx,Construction,T1 MOHAMMADIA,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Casablanca_4ee5a6b4-4319-4c57-bad9-2c5eda64f844.xlsx,Construction,T2 MOHAMMADIA,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Casablanca_4ee5a6b4-4319-4c57-bad9-2c5eda64f844.xlsx,Construction,T3 MOHAMMADIA,openpyxl,95,21,196,9.82,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Casablanca_4ee5a6b4-4319-4c57-bad9-2c5eda64f844.xlsx,Construction,T1 NOUACEUR,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Casablanca_4ee5a6b4-4319-4c57-bad9-2c5eda64f844.xlsx,Construction,T2 NOUACEUR,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Casablanca_4ee5a6b4-4319-4c57-bad9-2c5eda64f844.xlsx,Construction,T3 NOUACEUR,openpyxl,95,21,196,9.82,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Casablanca_4ee5a6b4-4319-4c57-bad9-2c5eda64f844.xlsx,Construction,T1 MEDIOUNA,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Casablanca_4ee5a6b4-4319-4c57-bad9-2c5eda64f844.xlsx,Construction,T2 MEDIOUNA,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Casablanca_4ee5a6b4-4319-4c57-bad9-2c5eda64f844.xlsx,Construction,T3 MEDIOUNA,openpyxl,95,21,196,9.82,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Casablanca_4ee5a6b4-4319-4c57-bad9-2c5eda64f844.xlsx,Construction,T1 BENSLIMANE,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Casablanca_4ee5a6b4-4319-4c57-bad9-2c5eda64f844.xlsx,Construction,T2 BENSLIMANE,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Casablanca_4ee5a6b4-4319-4c57-bad9-2c5eda64f844.xlsx,Construction,T3 BENSLIMANE,openpyxl,95,21,196,9.82,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Casablanca_4ee5a6b4-4319-4c57-bad9-2c5eda64f844.xlsx,Construction,T1 BERRECHID,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Casablanca_4ee5a6b4-4319-4c57-bad9-2c5eda64f844.xlsx,Construction,T2 BERRECHID,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Casablanca_4ee5a6b4-4319-4c57-bad9-2c5eda64f844.xlsx,Construction,T3 BERRECHID,openpyxl,95,21,196,9.82,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Casablanca_4ee5a6b4-4319-4c57-bad9-2c5eda64f844.xlsx,Construction,T1 SETTAT,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Casablanca_4ee5a6b4-4319-4c57-bad9-2c5eda64f844.xlsx,Construction,T2 SETTAT,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Casablanca_4ee5a6b4-4319-4c57-bad9-2c5eda64f844.xlsx,Construction,T3 SETTAT,openpyxl,95,21,196,9.82,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Casablanca_4ee5a6b4-4319-4c57-bad9-2c5eda64f844.xlsx,Construction,T1 ELJADIDA,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Casablanca_4ee5a6b4-4319-4c57-bad9-2c5eda64f844.xlsx,Construction,T2 ELJADIDA,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Casablanca_4ee5a6b4-4319-4c57-bad9-2c5eda64f844.xlsx,Construction,T3 ELJADIDA,openpyxl,95,21,196,9.82,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Casablanca_4ee5a6b4-4319-4c57-bad9-2c5eda64f844.xlsx,Construction,T1 SIDIBENNOUR,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Casablanca_4ee5a6b4-4319-4c57-bad9-2c5eda64f844.xlsx,Construction,T2 SIDIBENNOUR,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Casablanca_4ee5a6b4-4319-4c57-bad9-2c5eda64f844.xlsx,Construction,T3 SIDIBENNOUR,openpyxl,95,21,196,9.82,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Dakhla-Oue_7ab3ec45-6627-4e72-8ca0-d1ac978ff112.xlsx,Construction,T1 DOD,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Dakhla-Oue_7ab3ec45-6627-4e72-8ca0-d1ac978ff112.xlsx,Construction,T2 DOD,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Dakhla-Oue_7ab3ec45-6627-4e72-8ca0-d1ac978ff112.xlsx,Construction,T3 DOD,openpyxl,95,21,196,9.82,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Dakhla-Oue_7ab3ec45-6627-4e72-8ca0-d1ac978ff112.xlsx,Construction,T1 dakhla,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Dakhla-Oue_7ab3ec45-6627-4e72-8ca0-d1ac978ff112.xlsx,Construction,T2 dakhla,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Dakhla-Oue_7ab3ec45-6627-4e72-8ca0-d1ac978ff112.xlsx,Construction,T3 dakhla,openpyxl,95,21,196,9.82,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Dakhla-Oue_7ab3ec45-6627-4e72-8ca0-d1ac978ff112.xlsx,Construction,T1 aousserd,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Dakhla-Oue_7ab3ec45-6627-4e72-8ca0-d1ac978ff112.xlsx,Construction,T2  aousserd,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Dakhla-Oue_7ab3ec45-6627-4e72-8ca0-d1ac978ff112.xlsx,Construction,T3  aousserd,openpyxl,95,21,196,9.82,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Darâa-Tafi_8f65cf99-a979-4133-b7a7-982579fc8355.xlsx,Construction,T1 DT,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Darâa-Tafi_8f65cf99-a979-4133-b7a7-982579fc8355.xlsx,Construction,T2 DT,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Darâa-Tafi_8f65cf99-a979-4133-b7a7-982579fc8355.xlsx,Construction,T3 DT ,openpyxl,95,21,196,9.82,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Darâa-Tafi_8f65cf99-a979-4133-b7a7-982579fc8355.xlsx,Construction,T1 ERRACHIDIA ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Darâa-Tafi_8f65cf99-a979-4133-b7a7-982579fc8355.xlsx,Construction,T2 ERRACHIDIA ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Darâa-Tafi_8f65cf99-a979-4133-b7a7-982579fc8355.xlsx,Construction,T3 ERRACHIDIA ,openpyxl,95,21,196,9.82,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Darâa-Tafi_8f65cf99-a979-4133-b7a7-982579fc8355.xlsx,Construction,T1 OUARZAZATE ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Darâa-Tafi_8f65cf99-a979-4133-b7a7-982579fc8355.xlsx,Construction,T2 OUARZAZATE ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Darâa-Tafi_8f65cf99-a979-4133-b7a7-982579fc8355.xlsx,Construction,T3 OUARZAZATE ,openpyxl,95,21,196,9.82,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Darâa-Tafi_8f65cf99-a979-4133-b7a7-982579fc8355.xlsx,Construction,T1 ZAGORA ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Darâa-Tafi_8f65cf99-a979-4133-b7a7-982579fc8355.xlsx,Construction,T2 ZAGORA ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Darâa-Tafi_8f65cf99-a979-4133-b7a7-982579fc8355.xlsx,Construction,T3 ZAGORA ,openpyxl,95,21,196,9.82,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Darâa-Tafi_8f65cf99-a979-4133-b7a7-982579fc8355.xlsx,Construction,T1 TINGHIR ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Darâa-Tafi_8f65cf99-a979-4133-b7a7-982579fc8355.xlsx,Construction,T2 TINGHIR ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Darâa-Tafi_8f65cf99-a979-4133-b7a7-982579fc8355.xlsx,Construction,T3 TINGHIR ,openpyxl,95,21,196,9.82,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Darâa-Tafi_8f65cf99-a979-4133-b7a7-982579fc8355.xlsx,Construction,T1 MIDELT ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Darâa-Tafi_8f65cf99-a979-4133-b7a7-982579fc8355.xlsx,Construction,T2 MIDELT ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Darâa-Tafi_8f65cf99-a979-4133-b7a7-982579fc8355.xlsx,Construction,T3 MIDELT ,openpyxl,95,21,196,9.82,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_de_l_Orien_c48ae812-544b-4cf4-aeb4-45e476ed9738.xlsx,Construction,T1 ORI ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_de_l_Orien_c48ae812-544b-4cf4-aeb4-45e476ed9738.xlsx,Construction,T2 ORI ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_de_l_Orien_c48ae812-544b-4cf4-aeb4-45e476ed9738.xlsx,Construction,T3 ORI ,openpyxl,95,21,196,9.82,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_de_l_Orien_c48ae812-544b-4cf4-aeb4-45e476ed9738.xlsx,Construction,T1 OUJDA ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_de_l_Orien_c48ae812-544b-4cf4-aeb4-45e476ed9738.xlsx,Construction, T2 OUJDA ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_de_l_Orien_c48ae812-544b-4cf4-aeb4-45e476ed9738.xlsx,Construction, T3 OUJDA ,openpyxl,95,21,196,9.82,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_de_l_Orien_c48ae812-544b-4cf4-aeb4-45e476ed9738.xlsx,Construction,T1 BERKANE ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_de_l_Orien_c48ae812-544b-4cf4-aeb4-45e476ed9738.xlsx,Construction,T2 BERKANE ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_de_l_Orien_c48ae812-544b-4cf4-aeb4-45e476ed9738.xlsx,Construction,T3 BERKANE ,openpyxl,95,21,196,9.82,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_de_l_Orien_c48ae812-544b-4cf4-aeb4-45e476ed9738.xlsx,Construction,T1 NADOR ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_de_l_Orien_c48ae812-544b-4cf4-aeb4-45e476ed9738.xlsx,Construction,T2 NADOR ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_de_l_Orien_c48ae812-544b-4cf4-aeb4-45e476ed9738.xlsx,Construction,T3 NADOR ,openpyxl,95,21,196,9.82,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_de_l_Orien_c48ae812-544b-4cf4-aeb4-45e476ed9738.xlsx,Construction,T1 DRIOUCH ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_de_l_Orien_c48ae812-544b-4cf4-aeb4-45e476ed9738.xlsx,Construction,T2 DRIOUCH ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_de_l_Orien_c48ae812-544b-4cf4-aeb4-45e476ed9738.xlsx,Construction,T3 DRIOUCH ,openpyxl,95,21,196,9.82,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_de_l_Orien_c48ae812-544b-4cf4-aeb4-45e476ed9738.xlsx,Construction,T1 GUERCIF,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_de_l_Orien_c48ae812-544b-4cf4-aeb4-45e476ed9738.xlsx,Construction,T2 GUERCIF ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_de_l_Orien_c48ae812-544b-4cf4-aeb4-45e476ed9738.xlsx,Construction,T3 GUERCIF ,openpyxl,95,21,196,9.82,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_de_l_Orien_c48ae812-544b-4cf4-aeb4-45e476ed9738.xlsx,Construction,T1 TAOURIRT ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_de_l_Orien_c48ae812-544b-4cf4-aeb4-45e476ed9738.xlsx,Construction,T2 TAOURIRT ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_de_l_Orien_c48ae812-544b-4cf4-aeb4-45e476ed9738.xlsx,Construction,T3 TAOURIRT ,openpyxl,95,21,196,9.82,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_de_l_Orien_c48ae812-544b-4cf4-aeb4-45e476ed9738.xlsx,Construction,T1 JERADA ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_de_l_Orien_c48ae812-544b-4cf4-aeb4-45e476ed9738.xlsx,Construction,T2 JERADA ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_de_l_Orien_c48ae812-544b-4cf4-aeb4-45e476ed9738.xlsx,Construction,T3 JERADA ,openpyxl,95,21,196,9.82,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_de_l_Orien_c48ae812-544b-4cf4-aeb4-45e476ed9738.xlsx,Construction,T1 BOUARFA ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_de_l_Orien_c48ae812-544b-4cf4-aeb4-45e476ed9738.xlsx,Construction,T2 BOUARFA ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_de_l_Orien_c48ae812-544b-4cf4-aeb4-45e476ed9738.xlsx,Construction,T3 BOUARFA ,openpyxl,95,21,196,9.82,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Fès-Meknès_27ca322c-e71d-486f-aec0-e22851c959bb.xlsx,Construction,T1 FM PNM,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Fès-Meknès_27ca322c-e71d-486f-aec0-e22851c959bb.xlsx,Construction,T2 FM PNM,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Fès-Meknès_27ca322c-e71d-486f-aec0-e22851c959bb.xlsx,Construction,T3 FM PNM,openpyxl,95,18,190,11.11,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Fès-Meknès_27ca322c-e71d-486f-aec0-e22851c959bb.xlsx,Construction,T1 FES,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Fès-Meknès_27ca322c-e71d-486f-aec0-e22851c959bb.xlsx,Construction,T2 FES,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Fès-Meknès_27ca322c-e71d-486f-aec0-e22851c959bb.xlsx,Construction,T3 FES,openpyxl,95,18,190,11.11,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Fès-Meknès_27ca322c-e71d-486f-aec0-e22851c959bb.xlsx,Construction,T1 MEKNES,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Fès-Meknès_27ca322c-e71d-486f-aec0-e22851c959bb.xlsx,Construction,T2 MEKNES,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Fès-Meknès_27ca322c-e71d-486f-aec0-e22851c959bb.xlsx,Construction,T3 MEKNES,openpyxl,95,18,190,11.11,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Fès-Meknès_27ca322c-e71d-486f-aec0-e22851c959bb.xlsx,Construction,T1 TAZA,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Fès-Meknès_27ca322c-e71d-486f-aec0-e22851c959bb.xlsx,Construction,T2 TAZA,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Fès-Meknès_27ca322c-e71d-486f-aec0-e22851c959bb.xlsx,Construction,T3 TAZA,openpyxl,95,18,190,11.11,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Fès-Meknès_27ca322c-e71d-486f-aec0-e22851c959bb.xlsx,Construction,T1 SEFROU,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Fès-Meknès_27ca322c-e71d-486f-aec0-e22851c959bb.xlsx,Construction,T2 SEFROU,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Fès-Meknès_27ca322c-e71d-486f-aec0-e22851c959bb.xlsx,Construction,T3 SEFROU,openpyxl,95,18,190,11.11,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Fès-Meknès_27ca322c-e71d-486f-aec0-e22851c959bb.xlsx,Construction,T1 AZROU,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Fès-Meknès_27ca322c-e71d-486f-aec0-e22851c959bb.xlsx,Construction,T2 AZROU,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Fès-Meknès_27ca322c-e71d-486f-aec0-e22851c959bb.xlsx,Construction,T3 AZROU,openpyxl,95,18,190,11.11,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Fès-Meknès_27ca322c-e71d-486f-aec0-e22851c959bb.xlsx,Construction,T1 ELHAJEB,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Fès-Meknès_27ca322c-e71d-486f-aec0-e22851c959bb.xlsx,Construction,T2 ELHAJEB,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Fès-Meknès_27ca322c-e71d-486f-aec0-e22851c959bb.xlsx,Construction,T3 ELHAJEB,openpyxl,95,18,190,11.11,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Fès-Meknès_27ca322c-e71d-486f-aec0-e22851c959bb.xlsx,Construction,T1 TAOUNATE,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Fès-Meknès_27ca322c-e71d-486f-aec0-e22851c959bb.xlsx,Construction,T2 TAOUNATE,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Fès-Meknès_27ca322c-e71d-486f-aec0-e22851c959bb.xlsx,Construction,T3 TAOUNATE,openpyxl,95,18,190,11.11,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Fès-Meknès_27ca322c-e71d-486f-aec0-e22851c959bb.xlsx,Construction,T1 MISSOUR,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Fès-Meknès_27ca322c-e71d-486f-aec0-e22851c959bb.xlsx,Construction,T2 MISSOUR,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Fès-Meknès_27ca322c-e71d-486f-aec0-e22851c959bb.xlsx,Construction,T3 MISSOUR,openpyxl,95,18,190,11.11,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Fès-Meknès_27ca322c-e71d-486f-aec0-e22851c959bb.xlsx,Construction,T1 AINCHKEF,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Fès-Meknès_27ca322c-e71d-486f-aec0-e22851c959bb.xlsx,Construction,T2 AINCHKEF,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Fès-Meknès_27ca322c-e71d-486f-aec0-e22851c959bb.xlsx,Construction,T3 AINCHKEF,openpyxl,95,18,190,11.11,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Guelmim-Ou_33ba1736-de3a-433a-bd83-a2bad0b57d5f.xlsx,Construction,T1 GON ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Guelmim-Ou_33ba1736-de3a-433a-bd83-a2bad0b57d5f.xlsx,Construction,T2 GON ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Guelmim-Ou_33ba1736-de3a-433a-bd83-a2bad0b57d5f.xlsx,Construction,T3 GON,openpyxl,95,21,196,9.82,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Guelmim-Ou_33ba1736-de3a-433a-bd83-a2bad0b57d5f.xlsx,Construction,T1 GUELMIM ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Guelmim-Ou_33ba1736-de3a-433a-bd83-a2bad0b57d5f.xlsx,Construction,T2 GUELMIM ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Guelmim-Ou_33ba1736-de3a-433a-bd83-a2bad0b57d5f.xlsx,Construction,T3 GUELMIM ,openpyxl,95,21,196,9.82,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Guelmim-Ou_33ba1736-de3a-433a-bd83-a2bad0b57d5f.xlsx,Construction,T1 TANTAN ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Guelmim-Ou_33ba1736-de3a-433a-bd83-a2bad0b57d5f.xlsx,Construction,T2 TANTAN ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Guelmim-Ou_33ba1736-de3a-433a-bd83-a2bad0b57d5f.xlsx,Construction,T3 TANTAN ,openpyxl,95,21,196,9.82,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Guelmim-Ou_33ba1736-de3a-433a-bd83-a2bad0b57d5f.xlsx,Construction,T1 ASSA ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Guelmim-Ou_33ba1736-de3a-433a-bd83-a2bad0b57d5f.xlsx,Construction,T2 ASSA ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Guelmim-Ou_33ba1736-de3a-433a-bd83-a2bad0b57d5f.xlsx,Construction,T3 ASSA ,openpyxl,95,21,196,9.82,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Guelmim-Ou_33ba1736-de3a-433a-bd83-a2bad0b57d5f.xlsx,Construction,T1 SIDIIFNI ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Guelmim-Ou_33ba1736-de3a-433a-bd83-a2bad0b57d5f.xlsx,Construction,T2 SIDIIFNI ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Guelmim-Ou_33ba1736-de3a-433a-bd83-a2bad0b57d5f.xlsx,Construction,T3 SIDIIFNI ,openpyxl,95,21,196,9.82,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Laâyoune-S_a4e9f090-7d14-4940-9ee6-3b6aac94e499.xlsx,Construction,T1 LSH  ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Laâyoune-S_a4e9f090-7d14-4940-9ee6-3b6aac94e499.xlsx,Construction,T2 LSH  ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Laâyoune-S_a4e9f090-7d14-4940-9ee6-3b6aac94e499.xlsx,Construction,T3 LSH  ,openpyxl,95,21,196,9.82,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Laâyoune-S_a4e9f090-7d14-4940-9ee6-3b6aac94e499.xlsx,Construction,T1 LAAYOUNE ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Laâyoune-S_a4e9f090-7d14-4940-9ee6-3b6aac94e499.xlsx,Construction,T2 LAAYOUNE ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Laâyoune-S_a4e9f090-7d14-4940-9ee6-3b6aac94e499.xlsx,Construction,T3 LAAYOUNE ,openpyxl,95,21,196,9.82,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Laâyoune-S_a4e9f090-7d14-4940-9ee6-3b6aac94e499.xlsx,Construction,T1 BOUJDOUR ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Laâyoune-S_a4e9f090-7d14-4940-9ee6-3b6aac94e499.xlsx,Construction,T2 BOUJDOUR ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Laâyoune-S_a4e9f090-7d14-4940-9ee6-3b6aac94e499.xlsx,Construction,T3 BOUJDOUR ,openpyxl,95,21,196,9.82,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Laâyoune-S_a4e9f090-7d14-4940-9ee6-3b6aac94e499.xlsx,Construction,T1 TARFAYA ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Laâyoune-S_a4e9f090-7d14-4940-9ee6-3b6aac94e499.xlsx,Construction,T2 TARFAYA ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Laâyoune-S_a4e9f090-7d14-4940-9ee6-3b6aac94e499.xlsx,Construction,T3 TARFAYA ,openpyxl,95,21,196,9.82,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Laâyoune-S_a4e9f090-7d14-4940-9ee6-3b6aac94e499.xlsx,Construction,T1 SEMARA ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Laâyoune-S_a4e9f090-7d14-4940-9ee6-3b6aac94e499.xlsx,Construction,T2 SEMARA ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Laâyoune-S_a4e9f090-7d14-4940-9ee6-3b6aac94e499.xlsx,Construction,T3 SEMARA ,openpyxl,95,21,196,9.82,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Marrakech-_195fffda-33f7-4ee1-8a76-375522cfd8ec.xlsx,Construction,T1 MS,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Marrakech-_195fffda-33f7-4ee1-8a76-375522cfd8ec.xlsx,Construction,T2 MS ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Marrakech-_195fffda-33f7-4ee1-8a76-375522cfd8ec.xlsx,Construction,T3 MS,openpyxl,95,21,196,9.82,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Marrakech-_195fffda-33f7-4ee1-8a76-375522cfd8ec.xlsx,Construction,T1 MARRAKECH,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Marrakech-_195fffda-33f7-4ee1-8a76-375522cfd8ec.xlsx,Construction,T2 MARRAKECH,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Marrakech-_195fffda-33f7-4ee1-8a76-375522cfd8ec.xlsx,Construction,T3 MARRAKECH ,openpyxl,95,21,196,9.82,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Marrakech-_195fffda-33f7-4ee1-8a76-375522cfd8ec.xlsx,Construction,T1 SAFI,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Marrakech-_195fffda-33f7-4ee1-8a76-375522cfd8ec.xlsx,Construction,T2 SAFI,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Marrakech-_195fffda-33f7-4ee1-8a76-375522cfd8ec.xlsx,Construction,T3 SAFI ,openpyxl,95,21,196,9.82,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Marrakech-_195fffda-33f7-4ee1-8a76-375522cfd8ec.xlsx,Construction,T1 ESSAOUIRA ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Marrakech-_195fffda-33f7-4ee1-8a76-375522cfd8ec.xlsx,Construction,T2 ESSAOUIRA ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Marrakech-_195fffda-33f7-4ee1-8a76-375522cfd8ec.xlsx,Construction,T3 ESSAOUIRA ,openpyxl,95,21,196,9.82,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Marrakech-_195fffda-33f7-4ee1-8a76-375522cfd8ec.xlsx,Construction,T1 KELAA,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Marrakech-_195fffda-33f7-4ee1-8a76-375522cfd8ec.xlsx,Construction,T2 KELAA ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Marrakech-_195fffda-33f7-4ee1-8a76-375522cfd8ec.xlsx,Construction,T3 KELAA ,openpyxl,95,21,196,9.82,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Marrakech-_195fffda-33f7-4ee1-8a76-375522cfd8ec.xlsx,Construction,T1 BENGUERIR ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Marrakech-_195fffda-33f7-4ee1-8a76-375522cfd8ec.xlsx,Construction,T2 BENGUERIR,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Marrakech-_195fffda-33f7-4ee1-8a76-375522cfd8ec.xlsx,Construction,T3 BENGUERIR ,openpyxl,95,21,196,9.82,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Marrakech-_195fffda-33f7-4ee1-8a76-375522cfd8ec.xlsx,Construction,T1 YOUSSOUFIA ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Marrakech-_195fffda-33f7-4ee1-8a76-375522cfd8ec.xlsx,Construction,T2 YOUSSOUFIA ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Marrakech-_195fffda-33f7-4ee1-8a76-375522cfd8ec.xlsx,Construction,T3 YOUSSOUFIA ,openpyxl,95,21,196,9.82,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Marrakech-_195fffda-33f7-4ee1-8a76-375522cfd8ec.xlsx,Construction,T1 ALHAOUZ ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Marrakech-_195fffda-33f7-4ee1-8a76-375522cfd8ec.xlsx,Construction,T2 ALHAOUZ ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Marrakech-_195fffda-33f7-4ee1-8a76-375522cfd8ec.xlsx,Construction,T3 ALHAOUZ ,openpyxl,95,21,196,9.82,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Marrakech-_195fffda-33f7-4ee1-8a76-375522cfd8ec.xlsx,Construction,T1 CHICHAOUA ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Marrakech-_195fffda-33f7-4ee1-8a76-375522cfd8ec.xlsx,Construction,T2 CHICHAOUA ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Marrakech-_195fffda-33f7-4ee1-8a76-375522cfd8ec.xlsx,Construction,T3 CHICHAOUA ,openpyxl,95,21,196,9.82,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Rabat-Salé_960a5d9a-0df7-4c47-b39a-8e74ff03a141.xlsx,Construction,T1 RSK ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Rabat-Salé_960a5d9a-0df7-4c47-b39a-8e74ff03a141.xlsx,Construction,T2 RSK ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Rabat-Salé_960a5d9a-0df7-4c47-b39a-8e74ff03a141.xlsx,Construction,T3 RSK,openpyxl,95,21,196,9.82,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Rabat-Salé_960a5d9a-0df7-4c47-b39a-8e74ff03a141.xlsx,Construction,T1 RABAT  ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Rabat-Salé_960a5d9a-0df7-4c47-b39a-8e74ff03a141.xlsx,Construction,T2 RABAT ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Rabat-Salé_960a5d9a-0df7-4c47-b39a-8e74ff03a141.xlsx,Construction,T3 RABAT ,openpyxl,95,21,196,9.82,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Rabat-Salé_960a5d9a-0df7-4c47-b39a-8e74ff03a141.xlsx,Construction,T1 SALE ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Rabat-Salé_960a5d9a-0df7-4c47-b39a-8e74ff03a141.xlsx,Construction,T2 SALE ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Rabat-Salé_960a5d9a-0df7-4c47-b39a-8e74ff03a141.xlsx,Construction,T3 SALE ,openpyxl,95,21,196,9.82,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Rabat-Salé_960a5d9a-0df7-4c47-b39a-8e74ff03a141.xlsx,Construction,T1 TEMARA ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Rabat-Salé_960a5d9a-0df7-4c47-b39a-8e74ff03a141.xlsx,Construction,T2 TEMARA ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Rabat-Salé_960a5d9a-0df7-4c47-b39a-8e74ff03a141.xlsx,Construction,T3 TEMARA ,openpyxl,95,21,196,9.82,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Rabat-Salé_960a5d9a-0df7-4c47-b39a-8e74ff03a141.xlsx,Construction,T1 KHEMISSET ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Rabat-Salé_960a5d9a-0df7-4c47-b39a-8e74ff03a141.xlsx,Construction,T2 KHEMISSET ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Rabat-Salé_960a5d9a-0df7-4c47-b39a-8e74ff03a141.xlsx,Construction,T3 KHEMISSET ,openpyxl,95,21,196,9.82,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Rabat-Salé_960a5d9a-0df7-4c47-b39a-8e74ff03a141.xlsx,Construction,T1 KENITRA ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Rabat-Salé_960a5d9a-0df7-4c47-b39a-8e74ff03a141.xlsx,Construction,T2 KENITRA ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Rabat-Salé_960a5d9a-0df7-4c47-b39a-8e74ff03a141.xlsx,Construction,T3 KENITRA ,openpyxl,95,21,196,9.82,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Rabat-Salé_960a5d9a-0df7-4c47-b39a-8e74ff03a141.xlsx,Construction,T1 SIDIKACEM ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Rabat-Salé_960a5d9a-0df7-4c47-b39a-8e74ff03a141.xlsx,Construction,T2 SIDIKACEM ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Rabat-Salé_960a5d9a-0df7-4c47-b39a-8e74ff03a141.xlsx,Construction,T3 SIDIKACEM ,openpyxl,95,21,196,9.82,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Rabat-Salé_960a5d9a-0df7-4c47-b39a-8e74ff03a141.xlsx,Construction,T1 SIDISLIMANE ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Rabat-Salé_960a5d9a-0df7-4c47-b39a-8e74ff03a141.xlsx,Construction,T2 SIDISLIMANE ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Rabat-Salé_960a5d9a-0df7-4c47-b39a-8e74ff03a141.xlsx,Construction,T3 SIDISLIMANE ,openpyxl,95,21,196,9.82,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Souss-Mass_b508a2ef-604f-46e8-bd4f-cf2ea8a41b1b.xlsx,Construction,T1 SM PNM,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Souss-Mass_b508a2ef-604f-46e8-bd4f-cf2ea8a41b1b.xlsx,Construction,T2 SM PNM,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Souss-Mass_b508a2ef-604f-46e8-bd4f-cf2ea8a41b1b.xlsx,Construction,T3 SM PNM,openpyxl,95,18,190,11.11,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Souss-Mass_b508a2ef-604f-46e8-bd4f-cf2ea8a41b1b.xlsx,Construction,T1 AGADIR,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Souss-Mass_b508a2ef-604f-46e8-bd4f-cf2ea8a41b1b.xlsx,Construction,T2 AGADIR,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Souss-Mass_b508a2ef-604f-46e8-bd4f-cf2ea8a41b1b.xlsx,Construction,T3 AGADIR,openpyxl,95,18,190,11.11,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Souss-Mass_b508a2ef-604f-46e8-bd4f-cf2ea8a41b1b.xlsx,Construction,T1 INZEGANEAITMELLOUL,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Souss-Mass_b508a2ef-604f-46e8-bd4f-cf2ea8a41b1b.xlsx,Construction,T2 INZEGANEAITMELLOUL,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Souss-Mass_b508a2ef-604f-46e8-bd4f-cf2ea8a41b1b.xlsx,Construction,T3 INZEGANEAITMELLOUL,openpyxl,95,18,190,11.11,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Souss-Mass_b508a2ef-604f-46e8-bd4f-cf2ea8a41b1b.xlsx,Construction,T1 BIOUGRA,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Souss-Mass_b508a2ef-604f-46e8-bd4f-cf2ea8a41b1b.xlsx,Construction,T2 BIOUGRA,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Souss-Mass_b508a2ef-604f-46e8-bd4f-cf2ea8a41b1b.xlsx,Construction,T3 BIOUGRA,openpyxl,95,18,190,11.11,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Souss-Mass_b508a2ef-604f-46e8-bd4f-cf2ea8a41b1b.xlsx,Construction,T1 TAROUDANT,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Souss-Mass_b508a2ef-604f-46e8-bd4f-cf2ea8a41b1b.xlsx,Construction,T2 TAROUDANT,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Souss-Mass_b508a2ef-604f-46e8-bd4f-cf2ea8a41b1b.xlsx,Construction,T3 TAROUDANT,openpyxl,95,18,190,11.11,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Souss-Mass_b508a2ef-604f-46e8-bd4f-cf2ea8a41b1b.xlsx,Construction,T1 TATA,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Souss-Mass_b508a2ef-604f-46e8-bd4f-cf2ea8a41b1b.xlsx,Construction,T2 TATA,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Souss-Mass_b508a2ef-604f-46e8-bd4f-cf2ea8a41b1b.xlsx,Construction,T3 TATA,openpyxl,95,18,190,11.11,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Souss-Mass_b508a2ef-604f-46e8-bd4f-cf2ea8a41b1b.xlsx,Construction,T1 TIZNIT,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Souss-Mass_b508a2ef-604f-46e8-bd4f-cf2ea8a41b1b.xlsx,Construction,T2 TIZNIT,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Souss-Mass_b508a2ef-604f-46e8-bd4f-cf2ea8a41b1b.xlsx,Construction,T3 TIZNIT,openpyxl,95,18,190,11.11,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Tanger-Tét_e1bb80d0-e3a9-4b57-833c-164f9986efd0.xlsx,Construction,T1 TTAH,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Tanger-Tét_e1bb80d0-e3a9-4b57-833c-164f9986efd0.xlsx,Construction,T2 TTAH ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Tanger-Tét_e1bb80d0-e3a9-4b57-833c-164f9986efd0.xlsx,Construction,T3 TTAH ,openpyxl,95,21,196,9.82,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Tanger-Tét_e1bb80d0-e3a9-4b57-833c-164f9986efd0.xlsx,Construction,T1 TANGER ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Tanger-Tét_e1bb80d0-e3a9-4b57-833c-164f9986efd0.xlsx,Construction,T2 TANGER ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Tanger-Tét_e1bb80d0-e3a9-4b57-833c-164f9986efd0.xlsx,Construction,T3 TANGER ,openpyxl,95,21,196,9.82,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Tanger-Tét_e1bb80d0-e3a9-4b57-833c-164f9986efd0.xlsx,Construction,T1 TETOUAN ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Tanger-Tét_e1bb80d0-e3a9-4b57-833c-164f9986efd0.xlsx,Construction,T2 TETOUAN ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Tanger-Tét_e1bb80d0-e3a9-4b57-833c-164f9986efd0.xlsx,Construction,T3 TETOUAN ,openpyxl,95,21,196,9.82,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Tanger-Tét_e1bb80d0-e3a9-4b57-833c-164f9986efd0.xlsx,Construction,T1 AL HOCEIMA ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Tanger-Tét_e1bb80d0-e3a9-4b57-833c-164f9986efd0.xlsx,Construction,T2 AL HOCEIMA ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Tanger-Tét_e1bb80d0-e3a9-4b57-833c-164f9986efd0.xlsx,Construction,T3 AL HOCEIMA ,openpyxl,95,21,196,9.82,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Tanger-Tét_e1bb80d0-e3a9-4b57-833c-164f9986efd0.xlsx,Construction,T1 LARACHE ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Tanger-Tét_e1bb80d0-e3a9-4b57-833c-164f9986efd0.xlsx,Construction,T2 LARACHE ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Tanger-Tét_e1bb80d0-e3a9-4b57-833c-164f9986efd0.xlsx,Construction,T3 LARACHE ,openpyxl,95,21,196,9.82,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Tanger-Tét_e1bb80d0-e3a9-4b57-833c-164f9986efd0.xlsx,Construction,T1 CHEFCHAOUEN ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Tanger-Tét_e1bb80d0-e3a9-4b57-833c-164f9986efd0.xlsx,Construction,T2 CHEFCHAOUEN ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Tanger-Tét_e1bb80d0-e3a9-4b57-833c-164f9986efd0.xlsx,Construction,T3 CHEFCHAOUEN ,openpyxl,95,21,196,9.82,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Tanger-Tét_e1bb80d0-e3a9-4b57-833c-164f9986efd0.xlsx,Construction,T1 FAHS ANJRA ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Tanger-Tét_e1bb80d0-e3a9-4b57-833c-164f9986efd0.xlsx,Construction,T2 FAHS ANJRA ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Tanger-Tét_e1bb80d0-e3a9-4b57-833c-164f9986efd0.xlsx,Construction,T3 FAHS ANJRA ,openpyxl,95,21,196,9.82,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Tanger-Tét_e1bb80d0-e3a9-4b57-833c-164f9986efd0.xlsx,Construction,T1 MDIQ FNIDEQ ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Tanger-Tét_e1bb80d0-e3a9-4b57-833c-164f9986efd0.xlsx,Construction,T2 MDIQ FNIDEQ ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Tanger-Tét_e1bb80d0-e3a9-4b57-833c-164f9986efd0.xlsx,Construction,T3 MDIQ FNIDEQ ,openpyxl,95,21,196,9.82,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Tanger-Tét_e1bb80d0-e3a9-4b57-833c-164f9986efd0.xlsx,Construction,T1 OUEZZANE ,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Tanger-Tét_e1bb80d0-e3a9-4b57-833c-164f9986efd0.xlsx,Construction,T2 OUEZZANE,openpyxl,87,22,204,10.66,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_-_région_Tanger-Tét_e1bb80d0-e3a9-4b57-833c-164f9986efd0.xlsx,Construction,T3 OUEZZANE ,openpyxl,95,21,196,9.82,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_national_2005-2019_943f6680-950a-47a3-abef-5c64e6e18fec.xlsx,Construction,T1 TTAH PNM,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_national_2005-2019_943f6680-950a-47a3-abef-5c64e6e18fec.xlsx,Construction,T2 TTAH PNM,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_national_2005-2019_943f6680-950a-47a3-abef-5c64e6e18fec.xlsx,Construction,T3 TTAH PNM,openpyxl,95,18,190,11.11,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_national_2005-2019_943f6680-950a-47a3-abef-5c64e6e18fec.xlsx,Construction,T1 ORI PNM,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_national_2005-2019_943f6680-950a-47a3-abef-5c64e6e18fec.xlsx,Construction,T2 ORI PNM,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_national_2005-2019_943f6680-950a-47a3-abef-5c64e6e18fec.xlsx,Construction,T3 ORI PNM,openpyxl,95,18,190,11.11,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_national_2005-2019_943f6680-950a-47a3-abef-5c64e6e18fec.xlsx,Construction,T1 FM PNM,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_national_2005-2019_943f6680-950a-47a3-abef-5c64e6e18fec.xlsx,Construction,T2 FM PNM,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_national_2005-2019_943f6680-950a-47a3-abef-5c64e6e18fec.xlsx,Construction,T3 FM PNM,openpyxl,95,18,190,11.11,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_national_2005-2019_943f6680-950a-47a3-abef-5c64e6e18fec.xlsx,Construction,T1 RSK PNM,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_national_2005-2019_943f6680-950a-47a3-abef-5c64e6e18fec.xlsx,Construction,T2 RSK PNM,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_national_2005-2019_943f6680-950a-47a3-abef-5c64e6e18fec.xlsx,Construction,T3 RSK PNM,openpyxl,95,18,190,11.11,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_national_2005-2019_943f6680-950a-47a3-abef-5c64e6e18fec.xlsx,Construction,T1 BKH PNM,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_national_2005-2019_943f6680-950a-47a3-abef-5c64e6e18fec.xlsx,Construction,T2 BKH PNM,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_national_2005-2019_943f6680-950a-47a3-abef-5c64e6e18fec.xlsx,Construction,T3 BKH PNM,openpyxl,95,18,190,11.11,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_national_2005-2019_943f6680-950a-47a3-abef-5c64e6e18fec.xlsx,Construction,T1 CS PNM,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_national_2005-2019_943f6680-950a-47a3-abef-5c64e6e18fec.xlsx,Construction,T2 CS PNM,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_national_2005-2019_943f6680-950a-47a3-abef-5c64e6e18fec.xlsx,Construction,T3 CS PNM,openpyxl,95,18,190,11.11,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_national_2005-2019_943f6680-950a-47a3-abef-5c64e6e18fec.xlsx,Construction,T1 MS PNM,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_national_2005-2019_943f6680-950a-47a3-abef-5c64e6e18fec.xlsx,Construction,T2 MS PNM,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_national_2005-2019_943f6680-950a-47a3-abef-5c64e6e18fec.xlsx,Construction,T3 MS PNM,openpyxl,95,18,190,11.11,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_national_2005-2019_943f6680-950a-47a3-abef-5c64e6e18fec.xlsx,Construction,T1 DT PNM,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_national_2005-2019_943f6680-950a-47a3-abef-5c64e6e18fec.xlsx,Construction,T2 DT PNM,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_national_2005-2019_943f6680-950a-47a3-abef-5c64e6e18fec.xlsx,Construction,T3 DT PNM,openpyxl,95,18,190,11.11,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_national_2005-2019_943f6680-950a-47a3-abef-5c64e6e18fec.xlsx,Construction,T1 SM PNM,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_national_2005-2019_943f6680-950a-47a3-abef-5c64e6e18fec.xlsx,Construction,T2 SM PNM,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_national_2005-2019_943f6680-950a-47a3-abef-5c64e6e18fec.xlsx,Construction,T3 SM PNM,openpyxl,95,18,190,11.11,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_national_2005-2019_943f6680-950a-47a3-abef-5c64e6e18fec.xlsx,Construction,T1 GON PNM,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_national_2005-2019_943f6680-950a-47a3-abef-5c64e6e18fec.xlsx,Construction,T2 GON PNM,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_national_2005-2019_943f6680-950a-47a3-abef-5c64e6e18fec.xlsx,Construction,T3 GON PNM,openpyxl,95,18,190,11.11,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_national_2005-2019_943f6680-950a-47a3-abef-5c64e6e18fec.xlsx,Construction,T1 LSH PNM,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_national_2005-2019_943f6680-950a-47a3-abef-5c64e6e18fec.xlsx,Construction,T2 LSH PNM,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_national_2005-2019_943f6680-950a-47a3-abef-5c64e6e18fec.xlsx,Construction,T3 LSH PNM,openpyxl,95,18,190,11.11,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_national_2005-2019_943f6680-950a-47a3-abef-5c64e6e18fec.xlsx,Construction,T1 EOD PNM,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_national_2005-2019_943f6680-950a-47a3-abef-5c64e6e18fec.xlsx,Construction,T2 EOD PNM,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_national_2005-2019_943f6680-950a-47a3-abef-5c64e6e18fec.xlsx,Construction,T3 EOD PNM,openpyxl,95,18,190,11.11,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_national_2005-2019_943f6680-950a-47a3-abef-5c64e6e18fec.xlsx,Construction,T1 NATIONAL PNM,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_national_2005-2019_943f6680-950a-47a3-abef-5c64e6e18fec.xlsx,Construction,T2 NATIONAL PNM,openpyxl,87,19,198,11.98,0,0,0
+data\raw\Construction\Prix_et_indices_des_matériaux_de_construction_national_2005-2019_943f6680-950a-47a3-abef-5c64e6e18fec.xlsx,Construction,T3 NATIONAL PNM,openpyxl,95,18,190,11.11,0,0,0
+data\raw\Demographie\Taux_de_couverture_de_la_population_marocaine_par_l_AMO_6e0fc371-4f7f-4a51-93a5-ea4232158d59.xlsx,Demographie,Taux-couv-population-AMO,openpyxl,4,14,28,50.0,1,0,0
+data\raw\Education\Etablissements_de_formation_des_cadres-Formation_pédagogique_2014_a29e2041-1ce6-46e6-89cc-0b343fca6f12.xls,Education,FORMATION_PÉDAGOGIQUE,xlrd,23,6,22,15.94,0,0,0
+data\raw\Education\Etablissements_de_formation_des_cadres-Formation_scientifique_et__3e5d7eed-180d-49b1-a67c-b3ffb04306e0.xls,Education,Scientifique_Technique ,xlrd,25,6,3,2.0,0,0,0
+data\raw\Education\Etablissements_de_formation_des_cadres-Formation_économique_jurid_71725f87-8d6a-42ae-8d75-cbe2f9bd773b.xls,Education,Econom_Juridique_Admin_Sociale,xlrd,15,6,4,4.44,0,0,0
+data\raw\Education\Etablissements_de_l_enseignement_supérieur_universitaire_public_o_fb9c2300-77f7-461c-86a5-9184b00e57d9.xlsx,Education,Universités Publiques,openpyxl,168,10,51,3.04,1,0,0
+data\raw\Education\Formation_brut_du_capital_fixe_aux_prix_constants__Annuelle_Base__2ecdbbad-4825-439d-b873-fcd1a9c33aa9.xlsx,Education,Metadata,openpyxl,6,2,0,0.0,0,0,0
+data\raw\Education\Formation_brut_du_capital_fixe_aux_prix_constants__Annuelle_Base__fe7870d3-97a6-445a-ba95-9efaf85e76d5.xlsx,Education,Data,openpyxl,7,15,14,13.33,0,0,0
+data\raw\Education\Formation_brut_du_capital_fixe_aux_prix_courants__Annuelle_Base_2_d6a2de2e-b3bd-41dc-807e-a22faff1e57a.xlsx,Education,Metadata,openpyxl,6,2,0,0.0,0,0,0
+data\raw\Education\Formation_brut_du_capital_fixe_aux_prix_courants__Annuelle_Base_2_fb7b22b0-f39a-48fb-90d6-94795f240d04.xlsx,Education,Data,openpyxl,7,15,14,13.33,0,0,0
+data\raw\Education\Formation_brute_de_capital_fixe_par_produit_en_volume_aux_prix_de_c10ecd26-8e0b-4731-bce0-245e308fe261.xlsx,Education,Metadata,openpyxl,5,2,0,0.0,0,0,0
+data\raw\Education\Formation_brute_de_capital_fixe_par_produit_en_volume_aux_prix_de_fa58f054-3381-4568-b029-9e6863cd0b8d.xlsx,Education,Data,openpyxl,7,13,12,13.19,0,0,0
+data\raw\Education\Formation_brute_de_capital_fixe_par_produit_à_prix_courants__Annu_2c98508b-d650-4d9b-919a-4710780cdf8c.xlsx,Education,Data,openpyxl,7,13,12,13.19,0,0,0
+data\raw\Education\Formation_brute_de_capital_fixe_par_produit_à_prix_courants__Annu_bdf552d8-0a71-44df-915e-0ad0b1673cfd.xlsx,Education,Metadata,openpyxl,5,2,0,0.0,0,0,0
+data\raw\Education\Formation_brute_du_capital_fixe_aux_prix_courants__en_millions_de_ee46d857-ad0e-42ee-9659-762394d745b0.xlsx,Education,Formation-brutecapitalfixe prix,openpyxl,21,8,59,35.12,2,0,1
+data\raw\Education\Formation_brute_du_capital_fixe_en_volume__en____2010-2020_fffc9164-14f8-4984-ab76-07c04d9db24d.xlsx,Education,formation brute du capital fixe,openpyxl,17,8,58,42.65,3,0,2
+data\raw\Education\Indice_de_Transformation_de_Bertelsmann__BTI___2006-_2024__9413eac0-cbce-4db2-b2f3-51ab18ae2363.xlsx,Education,BTI_DATA,openpyxl,11,28,2,0.65,0,0,0
+data\raw\Education\Indice_de_Transformation_de_Bertelsmann__BTI___2006-_2024__ffb248f5-d059-45b3-93ca-90da47b86d12.xlsx,Education,BTI_METHO,openpyxl,17,2,13,38.24,2,0,1
+data\raw\Education\Liste_des_chroniques_des_programmes___émissions_d_informations_2M_2c98c6ee-af7d-4b36-9015-c56dab502b36.xlsx,Education,Data-01-09,openpyxl,12090,17,5220,2.54,0,0,0
+data\raw\Education\Liste_des_chroniques_des_programmes___émissions_d_informations_2M_52bdcdfb-3d94-4fd0-9eb3-03acca2e8aca.xlsx,Education,Data-01-12 2021,openpyxl,16483,17,7092,2.53,0,0,0
+data\raw\Education\Liste_des_chroniques_des_programmes___émissions_d_informations_2M_7f4ed5f0-690e-49e5-b251-e2c0f0ec2669.xlsx,Education,Data0102_2022,openpyxl,2732,17,1185,2.55,0,0,0
+data\raw\Education\Liste_des_établissements_de_l_enseignement_privés_1efc3be5-046e-438a-a6d0-9d9bac2dd492.xlsx,Education,Etablissements_Privés,openpyxl,6388,7,992,2.22,0,0,1
+data\raw\Education\Liste_des_établissements_de_l_enseignement_privés_4f6dd560-bad6-4418-b5e8-73ca57811b13.xlsx,Education,Etab_Priv,openpyxl,5685,7,1241,3.12,0,0,1
+data\raw\Education\Liste_des_établissements_publics_de_l_enseignement_collégial_445627e2-b1ba-48f5-95ec-7e3aa9a1570f.xlsx,Education,Etab_Pub_Collegial,openpyxl,2160,7,1,0.01,0,0,0
+data\raw\Education\Liste_des_établissements_publics_de_l_enseignement_collégial__201_c9598629-cf29-42eb-882e-90f4cbc4579e.xls,Education,ETAB_PUBLICS_COL2013-2014,xlrd,1793,7,16,0.13,0,0,0
+data\raw\Education\Liste_des_établissements_publics_de_l_enseignement_collégial_e13f4f7f-054e-4186-8197-bccf1bb251d2.xlsx,Education,Etab_Publics_Collegial,openpyxl,2402,7,1,0.01,0,0,0
+data\raw\Education\Liste_des_établissements_publics_de_l_enseignement_primaire__2013_df6bb4cc-b694-4520-9637-69700e52817f.xls,Education,ETAB_PUBLICS_PRIMAIRE2013-2014,xlrd,7644,7,117,0.22,0,0,2
+data\raw\Education\Liste_des_établissements_publics_de_l_enseignement_primaires_f1ac441c-01e5-4a63-ab3a-e45a930b9a07.xlsx,Education,Etab_Pub_Primaire,openpyxl,7826,7,12,0.02,0,0,0
+data\raw\Education\Liste_des_établissements_publics_de_l_enseignement_primaires_f98bdb47-19a8-4f4d-8407-ae08b56305d5.xlsx,Education,Etablissements_Publics_Primaire,openpyxl,7964,7,3,0.01,0,0,0
+data\raw\Education\Liste_des_établissements_publics_de_l_enseignement_qualifiant__20_e9016d20-be2e-4fbf-9166-d316ab162deb.xls,Education,ETAB_PUBLICS_QUAL2013-2014,xlrd,1041,7,1,0.01,0,0,1
+data\raw\Education\Mer_en_chiffres_2022_-_Formation_79be3591-0613-4277-a3c4-57c88ddd5954.xlsx,Education,Formation,openpyxl,254,10,1299,51.14,20,0,30
+data\raw\Education\Universités_Marocaines_2014_35f13300-a1db-4d64-8af0-bbe619e0a2f1.xls,Education,Universités marocaines,xlrd,16,6,1,1.04,0,0,0
+data\raw\Energie\Activités_sectorielles_-Energie_et_eau_687c1eaa-effd-43da-9abd-18c6c7562ada.xls,Energie,Feuil1,xlrd,58,8,183,39.44,9,0,10
+data\raw\Energie\Activités_sectorielles_-Energie_et_eau_687c1eaa-effd-43da-9abd-18c6c7562ada.xls,Energie,Feuil2,xlrd,0,0,0,0.0,0,0,0
+data\raw\Energie\Activités_sectorielles_-Energie_et_eau_687c1eaa-effd-43da-9abd-18c6c7562ada.xls,Energie,Feuil3,xlrd,0,0,0,0.0,0,0,0
+data\raw\Energie\Activités_sectorielles_-Energie_et_eau_ecd09913-94b6-49b0-9de1-895d767b70da.xls,Energie,Feuil1,xlrd,48,8,137,35.68,5,0,5
+data\raw\Energie\Activités_sectorielles_-Energie_et_eau_ecd09913-94b6-49b0-9de1-895d767b70da.xls,Energie,Feuil2,xlrd,0,0,0,0.0,0,0,0
+data\raw\Energie\Activités_sectorielles_-Energie_et_eau_ecd09913-94b6-49b0-9de1-895d767b70da.xls,Energie,Feuil3,xlrd,0,0,0,0.0,0,0,0
+data\raw\Energie\Indicateurs_sectoriels_-_Energie_et_eau_2010-2020_354ca9a3-04ad-45e8-97d4-9ff2ddab543b.xlsx,Energie,Energie & eau,openpyxl,63,8,269,53.37,12,1,12
+data\raw\Energie\Indicateurs_énergie_2011_9c189455-cdeb-485b-8b1e-acceda0baaec.xls,Energie,Feuil1,xlrd,56,7,128,32.65,6,0,7
+data\raw\Energie\Indicateurs_énergie_2011_9c189455-cdeb-485b-8b1e-acceda0baaec.xls,Energie,Feuil2,xlrd,0,0,0,0.0,0,0,0
+data\raw\Energie\Indicateurs_énergie_2011_9c189455-cdeb-485b-8b1e-acceda0baaec.xls,Energie,Feuil3,xlrd,0,0,0,0.0,0,0,0
+data\raw\Entrepreneuriat\Chiffres_relatifs_à_l_investissement__en_MAD__et_à_l_emploi_dans__ea17ccc7-df00-4db2-b333-69ee7b748c65.xlsx,Entrepreneuriat,Sheet1,openpyxl,33,5,97,58.79,10,1,9
+data\raw\Entrepreneuriat\Compte_de_patrimoine_des_entreprises_d_assurances_et_de_réassuran_293640cc-cb9c-48bf-b4e1-5238b367ad5e.xlsx,Entrepreneuriat,ComptePatrimoineEntrepAssurance,openpyxl,54,67,529,14.62,0,0,0
+data\raw\Entrepreneuriat\Compte_de_patrimoine_des_entreprises_d_assurances_et_de_réassuran_b085b747-ff1b-4b71-a89c-37924b515ee1.xlsx,Entrepreneuriat,Feuil1,openpyxl,57,55,598,19.07,3,0,2
+data\raw\Entrepreneuriat\Compte_de_patrimoine_des_entreprises_d_assurances_et_de_réassuran_b085b747-ff1b-4b71-a89c-37924b515ee1.xlsx,Entrepreneuriat,Feuil2,openpyxl,0,0,0,0.0,0,0,0
+data\raw\Entrepreneuriat\Compte_de_patrimoine_des_entreprises_d_assurances_et_de_réassuran_b085b747-ff1b-4b71-a89c-37924b515ee1.xlsx,Entrepreneuriat,Feuil3,openpyxl,0,0,0,0.0,0,0,0
+data\raw\Entrepreneuriat\Liaisons_Data_Entreprises_68639ebc-65a4-46d3-97be-c5afb4e9616a.xlsx,Entrepreneuriat,Data Entreprises,openpyxl,49,15,267,36.33,1,2,0
+data\raw\Entrepreneuriat\Répartition_de_l_investissement_et_des_emplois_directs_provisoire_4f988ae0-64e2-492d-a13e-5818cc115096.xlsx,Entrepreneuriat,Feuil1,openpyxl,92,3,37,13.41,10,0,16
+data\raw\Entrepreneuriat\Répartition_de_l_investissement_et_des_emplois_directs_provisoire_75817e03-a285-4762-b225-c2b0204012c7.xlsx,Entrepreneuriat,Feuil1,openpyxl,35,5,46,26.29,1,1,0
+data\raw\Entrepreneuriat\Évolution_des_placements_des_entreprises_d_assurance_80f85d85-bc71-4b5b-85ab-090138cbbca8.xlsx,Entrepreneuriat,Évolution-placements,openpyxl,6,5,10,33.33,1,0,0
+data\raw\Financement\Compte_de_patrimoine_des_Associations_de_microcrédit_1b9e90d0-1e67-41e9-8c0a-35c69c7b5ec6.xlsx,Financement,Feuil1,openpyxl,27,59,648,40.68,9,0,8
+data\raw\Financement\Compte_de_patrimoine_des_Associations_de_microcrédit_1b9e90d0-1e67-41e9-8c0a-35c69c7b5ec6.xlsx,Financement,Feuil2,openpyxl,0,0,0,0.0,0,0,0
+data\raw\Financement\Compte_de_patrimoine_des_Associations_de_microcrédit_1b9e90d0-1e67-41e9-8c0a-35c69c7b5ec6.xlsx,Financement,Feuil3,openpyxl,0,0,0,0.0,0,0,0
+data\raw\Financement\Compte_de_patrimoine_des_Associations_de_microcrédit_6f659373-b742-46a2-b1ed-b41b79b12bbc.xlsx,Financement,ComptePatrimoineAMC,openpyxl,21,71,354,23.74,3,0,2
+data\raw\Financement\Compte_de_patrimoine_des_banques_244f0cb2-69eb-456d-b190-b271fef9500b.xlsx,Financement,ComptePatrimoineBanques,openpyxl,36,298,892,8.31,0,0,0
+data\raw\Financement\Compte_de_patrimoine_des_banques_7189e1ad-b60c-45b9-8687-6b6de7e2ccdf.xlsx,Financement,Feuil1,openpyxl,36,263,787,8.31,0,0,0
+data\raw\Financement\Compte_de_patrimoine_des_banques_7189e1ad-b60c-45b9-8687-6b6de7e2ccdf.xlsx,Financement,Feuil2,openpyxl,0,0,0,0.0,0,0,0
+data\raw\Financement\Compte_de_patrimoine_des_banques_7189e1ad-b60c-45b9-8687-6b6de7e2ccdf.xlsx,Financement,Feuil3,openpyxl,0,0,0,0.0,0,0,0
+data\raw\Financement\Compte_de_patrimoine_des_banques_et_fenêtres_participatives_1f63c54b-b2ed-469c-8477-796b0d0ed07f.xlsx,Financement,CP_BANUQ_PAR,openpyxl,37,61,541,23.97,0,0,2
+data\raw\Financement\Compte_de_patrimoine_des_banques_et_fenêtres_participatives_c034159d-1311-48e7-93c7-262bc85faf4a.xlsx,Financement,CP_BANUQ_PAR,openpyxl,38,96,951,26.07,0,0,2
+data\raw\Financement\Compte_de_patrimoine_des_banques_offshores_1f12fbad-7387-4130-968b-1816aeac5edf.xlsx,Financement,Feuil1,openpyxl,27,65,130,7.41,0,0,0
+data\raw\Financement\Compte_de_patrimoine_des_banques_offshores_1f12fbad-7387-4130-968b-1816aeac5edf.xlsx,Financement,Feuil2,openpyxl,0,0,0,0.0,0,0,0
+data\raw\Financement\Compte_de_patrimoine_des_banques_offshores_1f12fbad-7387-4130-968b-1816aeac5edf.xlsx,Financement,Feuil3,openpyxl,0,0,0,0.0,0,0,0
+data\raw\Financement\Compte_de_patrimoine_des_banques_offshores_ac06cf9b-61d9-4475-8611-f7b987b0bfc9.xlsx,Financement,ComptePatrimoineBanquesOffshore,openpyxl,27,76,152,7.41,0,0,0
+data\raw\Financement\Compte_de_patrimoine_des_sociétés_de_financement_90a48123-74fb-460a-8bc3-5e0ac4f27f12.xlsx,Financement,Feuil1,openpyxl,31,73,218,9.63,1,0,0
+data\raw\Financement\Compte_de_patrimoine_des_sociétés_de_financement_90a48123-74fb-460a-8bc3-5e0ac4f27f12.xlsx,Financement,Feuil2,openpyxl,0,0,0,0.0,0,0,0
+data\raw\Financement\Compte_de_patrimoine_des_sociétés_de_financement_90a48123-74fb-460a-8bc3-5e0ac4f27f12.xlsx,Financement,Feuil3,openpyxl,0,0,0,0.0,0,0,0
+data\raw\Financement\Compte_de_patrimoine_des_sociétés_de_financement_fdf2e9e4-9a74-4f18-86c3-df4da8a4f8a7.xlsx,Financement,ComptePatrimoineSociétésFinance,openpyxl,30,84,167,6.63,0,0,0
+data\raw\Financement\Corps_diplomatique_et_consulaire_accrédité_au_Maroc_60eac0ec-6b84-41b2-96fc-0889d8432236.xls,Financement,Requête2,xlrd,177,8,595,42.02,0,0,0
+data\raw\Financement\Monnaie_et_crédit_98d63795-db21-4958-8f1d-a3493fad2a8e.xls,Financement,Feuil1,xlrd,42,23,608,62.94,1,1,0
+data\raw\Financement\Monnaie_et_crédit_98d63795-db21-4958-8f1d-a3493fad2a8e.xls,Financement,Feuil2,xlrd,0,0,0,0.0,0,0,0
+data\raw\Financement\Monnaie_et_crédit_98d63795-db21-4958-8f1d-a3493fad2a8e.xls,Financement,Feuil3,xlrd,0,0,0,0.0,0,0,0
+data\raw\Financement\Ventilation_croisée_des_crédits_bancaires_par_objet_et_par_terme_4253e55c-2ea3-4cfd-9161-ced6a6c4454e.xlsx,Financement,Feuil1,openpyxl,20,69,206,14.93,1,0,0
+data\raw\Financement\Ventilation_croisée_des_crédits_bancaires_par_objet_et_par_terme_4253e55c-2ea3-4cfd-9161-ced6a6c4454e.xlsx,Financement,Feuil2,openpyxl,0,0,0,0.0,0,0,0
+data\raw\Financement\Ventilation_croisée_des_crédits_bancaires_par_objet_et_par_terme_4253e55c-2ea3-4cfd-9161-ced6a6c4454e.xlsx,Financement,Feuil3,openpyxl,0,0,0,0.0,0,0,0
+data\raw\Financement\Ventilation_croisée_des_crédits_bancaires_par_objet_et_par_terme_db8f5f6d-8589-47de-88b7-141edf45b033.xlsx,Financement,VentilationCroiséeCréditsBanc,openpyxl,20,80,239,14.94,1,0,0
+data\raw\Financement\Ventilation_croisée_du_crédit_bancaire_par_objet_économique_et_pa_7975d642-f77c-423d-a5d7-4d8e29541e9e.xlsx,Financement,Feuil1,openpyxl,30,263,1049,13.3,0,0,0
+data\raw\Financement\Ventilation_croisée_du_crédit_bancaire_par_objet_économique_et_pa_7975d642-f77c-423d-a5d7-4d8e29541e9e.xlsx,Financement,Feuil2,openpyxl,0,0,0,0.0,0,0,0
+data\raw\Financement\Ventilation_croisée_du_crédit_bancaire_par_objet_économique_et_pa_7975d642-f77c-423d-a5d7-4d8e29541e9e.xlsx,Financement,Feuil3,openpyxl,0,0,0,0.0,0,0,0
+data\raw\Financement\Ventilation_croisée_du_crédit_bancaire_par_objet_économique_et_pa_cdb6f52d-721c-45c3-9366-f98b2f71214e.xlsx,Financement,Ventilationcroiséecrédéco,openpyxl,30,298,1189,13.3,0,0,0
+data\raw\Financement\Ventilation_des_comptes_débiteurs_et_crédits_de_trésorerie_par_br_99af1e6b-a926-4326-8bf3-07f11897bfaf.xlsx,Financement,Feuil1,openpyxl,23,69,137,8.63,0,0,0
+data\raw\Financement\Ventilation_des_comptes_débiteurs_et_crédits_de_trésorerie_par_br_99af1e6b-a926-4326-8bf3-07f11897bfaf.xlsx,Financement,Feuil2,openpyxl,0,0,0,0.0,0,0,0
+data\raw\Financement\Ventilation_des_comptes_débiteurs_et_crédits_de_trésorerie_par_br_99af1e6b-a926-4326-8bf3-07f11897bfaf.xlsx,Financement,Feuil3,openpyxl,0,0,0,0.0,0,0,0
+data\raw\Financement\Ventilation_des_comptes_débiteurs_et_crédits_de_trésorerie_par_br_fe24338c-bd3d-4e2d-a1fc-7a4b3468b66a.xlsx,Financement,VentilationComptesDébiteurs,openpyxl,23,80,159,8.64,0,0,0
+data\raw\Financement\Ventilation_des_crédits_à_l_équipement_par_branche_d_activité_0d519c78-8e1d-41f7-949f-559581923f49.xlsx,Financement,Feuil1,openpyxl,23,69,137,8.63,0,0,0
+data\raw\Financement\Ventilation_des_crédits_à_l_équipement_par_branche_d_activité_0d519c78-8e1d-41f7-949f-559581923f49.xlsx,Financement,Feuil2,openpyxl,0,0,0,0.0,0,0,0
+data\raw\Financement\Ventilation_des_crédits_à_l_équipement_par_branche_d_activité_0d519c78-8e1d-41f7-949f-559581923f49.xlsx,Financement,Feuil3,openpyxl,0,0,0,0.0,0,0,0
+data\raw\Financement\Ventilation_des_crédits_à_l_équipement_par_branche_d_activité_cfaebb17-0f02-4595-9369-0bddd25abd82.xlsx,Financement,VentilationCréditsEquipements,openpyxl,23,80,159,8.64,0,0,0
+data\raw\Financement\Ventilation_du_crédit_bancaire_par_objet_économique_7016ed11-bada-485e-9171-a540a3596c71.xlsx,Financement,crédit bancaire,openpyxl,19,263,1764,35.3,1,0,0
+data\raw\Financement\Ventilation_du_crédit_bancaire_par_objet_économique_7b367f84-cc1d-46b9-88cc-1d8fb626e75a.xlsx,Financement,crédit bancaire,openpyxl,18,298,1676,31.25,0,0,0
+data\raw\Financement\Ventilation_du_crédit_bancaire_par_secteur_institutionnel_1b1e37e8-b791-4234-aaa7-002b099f54d4.xlsx,Financement,Feuil1,openpyxl,22,263,1575,27.22,2,0,1
+data\raw\Financement\Ventilation_du_crédit_bancaire_par_secteur_institutionnel_1b1e37e8-b791-4234-aaa7-002b099f54d4.xlsx,Financement,Feuil2,openpyxl,0,0,0,0.0,0,0,0
+data\raw\Financement\Ventilation_du_crédit_bancaire_par_secteur_institutionnel_1b1e37e8-b791-4234-aaa7-002b099f54d4.xlsx,Financement,Feuil3,openpyxl,0,0,0,0.0,0,0,0
+data\raw\Financement\Ventilation_du_crédit_bancaire_par_secteur_institutionnel_a9c89d6c-5e66-4afd-b458-64f274a3ea89.xlsx,Financement,Ventilationcréditbancairesect,openpyxl,22,298,1785,27.23,2,0,1
+data\raw\Financement\Ventilation_trimestrielle_des_crédits_par_terme_et_par_branche_d__2588b1fb-4f21-485f-bf05-584c00524c2c.xlsx,Financement,Feuil1,openpyxl,34,69,479,20.42,2,0,1
+data\raw\Financement\Ventilation_trimestrielle_des_crédits_par_terme_et_par_branche_d__2588b1fb-4f21-485f-bf05-584c00524c2c.xlsx,Financement,Feuil2,openpyxl,0,0,0,0.0,0,0,0
+data\raw\Financement\Ventilation_trimestrielle_des_crédits_par_terme_et_par_branche_d__2588b1fb-4f21-485f-bf05-584c00524c2c.xlsx,Financement,Feuil3,openpyxl,0,0,0,0.0,0,0,0
+data\raw\Financement\Ventilation_trimestrielle_des_crédits_par_terme_et_par_branche_d__2d14ee67-3f1d-48d4-a1e6-453141639969.xlsx,Financement,VentilationtrimesCrédits,openpyxl,33,80,476,18.03,1,0,0
+data\raw\Finances_Publiques\Budget_de_fonctionnement_et_d_équipement_de_la_commune_AIT_MELLOU_3054be66-e8cb-47ad-b14c-6030731bf2c9.xls,Finances_Publiques,programmationBudgetaire,xlrd,3109,138,415484,96.84,131,32,981
+data\raw\Finances_Publiques\Budget_de_fonctionnement_et_d_équipement_de_la_commune_AIT_MELLOU_6e131a95-75e8-4f5f-b66f-9bb99308e48f.xls,Finances_Publiques,programmationBudgetaire,xlrd,3099,138,414167,96.84,131,32,980
+data\raw\Finances_Publiques\Budget_de_l_Etat_des_années_2012_et_2013_d72061a1-cee5-4b7b-9a17-fd056e57b935.xls,Finances_Publiques,ADM,xlrd,57,8,90,19.74,2,1,1
+data\raw\Finances_Publiques\Budget_de_l_Etat_des_années_2012_et_2013_d72061a1-cee5-4b7b-9a17-fd056e57b935.xls,Finances_Publiques,REG,xlrd,26,9,97,41.45,4,2,3
+data\raw\Finances_Publiques\Budget_de_l_Etat_des_années_2012_et_2013_d72061a1-cee5-4b7b-9a17-fd056e57b935.xls,Finances_Publiques,CE,xlrd,19,9,83,48.54,4,2,3
+data\raw\Finances_Publiques\Budget_de_l_Etat_des_années_2012_et_2013_d72061a1-cee5-4b7b-9a17-fd056e57b935.xls,Finances_Publiques,CF,xlrd,19,9,85,49.71,4,2,3
+data\raw\Finances_Publiques\Comptes_spéciaux_du_budget_2026_345564d6-1d36-4d09-ba8e-c11609a30195.xlsx,Finances_Publiques,الحسابات الخصوصية,openpyxl,16,6,82,85.42,10,3,9
+data\raw\Finances_Publiques\Dette_573e33b7-dcd6-462e-90d5-97c570b15823.xls,Finances_Publiques,Feuil1,xlrd,27,16,138,31.94,0,1,0
+data\raw\Finances_Publiques\Dette_573e33b7-dcd6-462e-90d5-97c570b15823.xls,Finances_Publiques,Feuil2,xlrd,0,0,0,0.0,0,0,0
+data\raw\Finances_Publiques\Dette_573e33b7-dcd6-462e-90d5-97c570b15823.xls,Finances_Publiques,Feuil3,xlrd,0,0,0,0.0,0,0,0
+data\raw\Finances_Publiques\Dette_57e2d576-b3de-4df6-aae6-9ddc00eae14c.xls,Finances_Publiques,Feuil1,xlrd,26,10,46,17.69,0,0,0
+data\raw\Finances_Publiques\Dette_57e2d576-b3de-4df6-aae6-9ddc00eae14c.xls,Finances_Publiques,Feuil2,xlrd,0,0,0,0.0,0,0,0
+data\raw\Finances_Publiques\Dette_57e2d576-b3de-4df6-aae6-9ddc00eae14c.xls,Finances_Publiques,Feuil3,xlrd,0,0,0,0.0,0,0,0
+data\raw\Finances_Publiques\Dette_publique_2011_4c999a49-667a-4ce7-acab-828a670ba154.xls,Finances_Publiques,PUBLIC-DEBT--Annual Series-FR,xlrd,31,14,91,20.97,1,0,0
+data\raw\Finances_Publiques\Estimations_des_dépenses___Budget_de_fonctionnement_2026_1c86450a-b7c0-4de0-ae83-f4fdda369ebe.xlsx,Finances_Publiques,مصاريف التسيير,openpyxl,189,11,1073,51.61,2,1,6
+data\raw\Finances_Publiques\Estimations_des_recettes___Budget_de_fonctionnement_2026_b4da671f-eeb5-461c-b648-79703179742e.xlsx,Finances_Publiques,مداخيل التسيير,openpyxl,74,15,450,40.54,6,2,7
+data\raw\Finances_Publiques\Finances_publiques_bd7ee6ca-a1de-47f6-8d86-8f7723c585d3.xls,Finances_Publiques,Feuil1,xlrd,35,10,43,12.29,1,0,0
+data\raw\Finances_Publiques\Finances_publiques_bd7ee6ca-a1de-47f6-8d86-8f7723c585d3.xls,Finances_Publiques,Feuil2,xlrd,0,0,0,0.0,0,0,0
+data\raw\Finances_Publiques\Finances_publiques_bd7ee6ca-a1de-47f6-8d86-8f7723c585d3.xls,Finances_Publiques,Feuil3,xlrd,0,0,0,0.0,0,0,0
+data\raw\Finances_Publiques\Finances_publiques_f8dbf80e-872d-489f-9a4a-6d073e1c90fc.xls,Finances_Publiques,Feuil1,xlrd,38,16,179,29.44,2,0,1
+data\raw\Finances_Publiques\Finances_publiques_f8dbf80e-872d-489f-9a4a-6d073e1c90fc.xls,Finances_Publiques,Feuil2,xlrd,0,0,0,0.0,0,0,0
+data\raw\Finances_Publiques\Finances_publiques_f8dbf80e-872d-489f-9a4a-6d073e1c90fc.xls,Finances_Publiques,Feuil3,xlrd,0,0,0,0.0,0,0,0
+data\raw\Finances_Publiques\Indice_sur_la_Transparence_Budgétaire__OBI____2006_-_2023__2ed3627a-4bf7-43cd-87ee-bdb73d03d293.xlsx,Finances_Publiques,OBI_METHO,openpyxl,23,2,17,36.96,0,0,0
+data\raw\Finances_Publiques\Indice_sur_la_Transparence_Budgétaire__OBI____2006_-_2023__f9554205-dfe0-4999-b326-1807c7a44fcf.xlsx,Finances_Publiques,OBI_DATA,openpyxl,10,8,10,12.5,0,0,0
+data\raw\Finances_Publiques\La_répartition_des_dépenses_du_Budget_Général_par_Région_2011_193ed636-c196-4fc8-8fff-20a019d7847b.xls,Finances_Publiques,Page1-1,xlrd,581,10,4717,81.19,1,0,295
+data\raw\Finances_Publiques\Les_données_financières____État_d_exécution_des_dépenses_du_budge_2456c7c5-9682-4eba-8a1c-f0b4f35a68ab.xlsx,Finances_Publiques, بيان تنفيد مصاريف التجهيز ,openpyxl,110,13,224,15.66,9,0,12
+data\raw\Finances_Publiques\Les_données_financières____État_d_exécution_des_dépenses_du_budge_e8d7164e-4e19-4602-856d-bad1dfccb532.xlsx,Finances_Publiques, بيان تنفيد مصاريف التجهيز ,openpyxl,116,13,224,14.85,9,0,12
+data\raw\Finances_Publiques\Les_données_financières____État_des_budgets_annexes_3d7ba6a1-bf1d-4915-b01c-71e07ed9534c.xlsx,Finances_Publiques,بيان الميزانيات الملحقة,openpyxl,16,9,127,88.19,9,0,8
+data\raw\Finances_Publiques\Les_données_financières____État_des_budgets_annexes_6fd48c49-bdef-4c28-add2-2900d4d13c98.xlsx,Finances_Publiques,بيان الميزانيات الملحقة,openpyxl,16,9,127,88.19,9,0,8
+data\raw\Finances_Publiques\Les_données_financières____État_des_recettes_du_budget_d_équipeme_456a5074-0464-43a5-b77d-f3baf2145289.xlsx,Finances_Publiques,بيان ت م تجهيز مداخيل,openpyxl,27,9,187,76.95,12,3,11
+data\raw\Finances_Publiques\Les_données_financières____État_des_recettes_du_budget_d_équipeme_932ea238-3b35-4ac8-8538-2936fb59142b.xlsx,Finances_Publiques,بيان ت م تجهيز مداخيل,openpyxl,29,14,331,81.53,11,6,10
+data\raw\Finances_Publiques\Les_données_financières____État_des_recettes_du_budget_de_fonctio_3e93c5ed-450b-4ed0-9d5c-1d249825d82c.xlsx,Finances_Publiques,بيان ت مداخيل التسيير ,openpyxl,92,9,444,53.62,8,3,9
+data\raw\Finances_Publiques\Les_données_financières____État_des_recettes_du_budget_de_fonctio_c890b2f7-6896-44df-a4cf-ab5df10d593c.xlsx,Finances_Publiques,بيان ت مداخيل التسيير ,openpyxl,92,11,572,56.52,8,4,9
+data\raw\Finances_Publiques\Les_données_financières___Synthèse_du_résultat_global_du_budget_2_9cce267a-80a5-4e44-9a98-3714f74dbfa8.xlsx,Finances_Publiques,حصرالنتيجة العامة(جدول تركيبي),openpyxl,24,11,199,75.38,11,1,10
+data\raw\Finances_Publiques\Les_données_financières___Synthèse_du_résultat_global_du_budget_2_a0988332-7d54-47de-a6b0-f51c4bb56467.xlsx,Finances_Publiques,حصرالنتيجة العامة(جدول تركيبي),openpyxl,24,11,199,75.38,11,1,10
+data\raw\Finances_Publiques\Les_données_financières___État_d_exécution_des_dépenses_du_budget_02ae1c67-eee9-4177-ad2e-8bbb847384aa.xlsx,Finances_Publiques, بيان تنفيد مصاريف التسيير,openpyxl,190,14,983,36.95,11,3,20
+data\raw\Finances_Publiques\Les_données_financières___État_d_exécution_des_dépenses_du_budget_7728565e-d09d-4e06-9556-5cc92784b213.xlsx,Finances_Publiques, بيان تنفيد مصاريف التسيير,openpyxl,195,14,1007,36.89,10,2,21
+data\raw\Finances_Publiques\Propositions_des_dépenses___Deuxième_partie_du_projet_de_budget_2_f98a4da6-2174-4dbd-9760-45f6c9107c16.xlsx,Finances_Publiques,مصاريف التجهيز,openpyxl,40,10,267,66.75,2,5,2
+data\raw\Finances_Publiques\Propositions_des_recettes___Deuxième_partie_du_projet_de_budget_2_57267125-d4b7-4d90-9eab-c84537aad20a.xlsx,Finances_Publiques,مداخيل التجهيز,openpyxl,14,8,101,90.18,9,3,8
+data\raw\Finances_Publiques\Répartition_des_dépenses_du_budget_général_de_l_Etat_par_Administ_03d8e497-e794-4957-9567-8999034e3e05.xls,Finances_Publiques,Page1-1,xlrd,597,10,4831,80.92,1,0,309
+data\raw\Finances_Publiques\Répartition_des_dépenses_du_budget_général_de_l_Etat_par_Code_Fon_686b807d-9252-4153-8dc2-7ad5e3d4d793.xls,Finances_Publiques,Page1-1,xlrd,1108,11,9020,74.01,1,0,27
+data\raw\Finances_Publiques\Répartition_des_dépenses_du_budget_général_de_l_Etat_par_code_fon_ed13ac4a-4e81-4ee8-b951-395fc0b3dad2.xls,Finances_Publiques,Page1-1,xlrd,1129,11,9175,73.88,1,0,46
+data\raw\Finances_Publiques\Répartition_des_dépenses_du_budget_général_de_l_Etat_par_code_éco_4ab5a108-1b01-4cd3-b02c-652deeb6eb41.xls,Finances_Publiques,Page1-1,xlrd,3175,11,27008,77.33,3,0,263
+data\raw\Finances_Publiques\Répartition_des_dépenses_du_budget_général_de_l_Etat_par_code_éco_d3168f76-27a4-4600-9d2f-a0c5a62a380b.xls,Finances_Publiques,Page1-1,xlrd,3155,12,29855,78.86,1,0,360
+data\raw\Finances_Publiques\Répartition_des_dépenses_du_budget_général_de_l_Etat_par_région_2_e51dba97-0f53-4329-9e96-1abc85fac879.xls,Finances_Publiques,Page1-1,xlrd,581,10,4717,81.19,1,0,298
+data\raw\Finances_Publiques\Répartition_des_dépenses_du_budget_général_par_administration_201_23b367a0-4dd6-4844-b69e-4c197ceb781a.xls,Finances_Publiques,Page1-1,xlrd,597,10,4784,80.13,1,0,309
+data\raw\Finances_Publiques\Séries_annuelles_et_trimestrielles_relatives_à_la_dette_extérieur_0f000be8-5238-49c5-92bc-9cd88ed705df.xls,Finances_Publiques,2006-2013QuarterlyEn,xlrd,69,30,1030,49.76,0,0,24
+data\raw\Finances_Publiques\Séries_annuelles_et_trimestrielles_relatives_à_la_dette_extérieur_0f000be8-5238-49c5-92bc-9cd88ed705df.xls,Finances_Publiques,2006-2013QuarterlyFr,xlrd,69,30,1027,49.61,0,0,24
+data\raw\HCP_Chomage\Activité__emploi_et_chômage_6dab86cc-8cb3-4e22-8629-a024e8ed1b76.xls,HCP_Chomage,Feuil1,xlrd,86,9,191,24.68,3,0,6
+data\raw\HCP_Chomage\Activité__emploi_et_chômage_6dab86cc-8cb3-4e22-8629-a024e8ed1b76.xls,HCP_Chomage,Feuil2,xlrd,0,0,0,0.0,0,0,0
+data\raw\HCP_Chomage\Activité__emploi_et_chômage_6dab86cc-8cb3-4e22-8629-a024e8ed1b76.xls,HCP_Chomage,Feuil3,xlrd,0,0,0,0.0,0,0,0
+data\raw\HCP_Chomage\Durée_de_chômage_par_milieu__Trimestriel__e5cbf02b-5e0e-426c-a440-590e39afde29.xlsx,HCP_Chomage,Data,openpyxl,8,82,81,12.35,0,0,0
+data\raw\HCP_Chomage\Durée_de_chômage_par_milieu__Trimestriel__fba8a819-8d16-4e5f-a8c3-f56e3bf5ebd0.xlsx,HCP_Chomage,Metadata,openpyxl,5,2,0,0.0,0,0,0
+data\raw\HCP_Chomage\La_population_active_occupée_selon_le_sexe_et_la_profession_1a093ea1-41ef-4c0b-b24a-9fea1cfc3d13.xlsx,HCP_Chomage,Metadata,openpyxl,5,2,0,0.0,0,0,0
+data\raw\HCP_Chomage\La_population_active_occupée_selon_le_sexe_et_la_profession_369fb01e-9c50-4b68-bbcd-be43687412ea.xlsx,HCP_Chomage,Data,openpyxl,32,10,9,2.81,0,0,0
+data\raw\HCP_Chomage\Part_de_la_population_active_en_chômage_00baff6b-3db4-4415-be3b-6997d0f40db1.xlsx,HCP_Chomage,Data,openpyxl,38,33,32,2.55,0,0,0
+data\raw\HCP_Chomage\Part_de_la_population_active_en_chômage_7bc27f7c-f213-411b-aa30-054b2f49ae96.xlsx,HCP_Chomage,Metadata,openpyxl,5,2,0,0.0,0,0,0
+data\raw\HCP_Chomage\Solde_budgétaire__taux_d_intérêts_et_taux_de_chômage_-_Environnem_66957e42-52a8-4aa3-9a6a-4c719fb47ffd.xls,HCP_Chomage,Feuil1,xlrd,34,9,92,30.07,4,0,3
+data\raw\HCP_Chomage\Solde_budgétaire__taux_d_intérêts_et_taux_de_chômage_-_Environnem_66957e42-52a8-4aa3-9a6a-4c719fb47ffd.xls,HCP_Chomage,Feuil2,xlrd,0,0,0,0.0,0,0,0
+data\raw\HCP_Chomage\Solde_budgétaire__taux_d_intérêts_et_taux_de_chômage_-_Environnem_66957e42-52a8-4aa3-9a6a-4c719fb47ffd.xls,HCP_Chomage,Feuil3,xlrd,0,0,0,0.0,0,0,0
+data\raw\HCP_Chomage\Solde_budgétaire__taux_d_intérêts_et_taux_de_chômage_-_Environnem_81b60abe-d3a4-46c1-8d90-a53248e9d57a.xls,HCP_Chomage,Feuil1,xlrd,36,9,105,32.41,2,0,1
+data\raw\HCP_Chomage\Solde_budgétaire__taux_d_intérêts_et_taux_de_chômage_-_Environnem_81b60abe-d3a4-46c1-8d90-a53248e9d57a.xls,HCP_Chomage,Feuil2,xlrd,0,0,0,0.0,0,0,0
+data\raw\HCP_Chomage\Solde_budgétaire__taux_d_intérêts_et_taux_de_chômage_-_Environnem_81b60abe-d3a4-46c1-8d90-a53248e9d57a.xls,HCP_Chomage,Feuil3,xlrd,0,0,0,0.0,0,0,0
+data\raw\HCP_Chomage\Taux_d_emploi_par_branche_d_activité_de_la_population_active_occu_19f37e5e-f051-4d37-98ad-1abf41c0e927.xlsx,HCP_Chomage,Data,openpyxl,11,82,81,8.98,0,0,0
+data\raw\HCP_Chomage\Taux_d_emploi_par_branche_d_activité_de_la_population_active_occu_a49d2b92-6552-4495-98bf-0a38f327fb00.xlsx,HCP_Chomage,Metadata,openpyxl,5,2,0,0.0,0,0,0
+data\raw\HCP_Chomage\Taux_de_chômage_par_sexe_et_région_24fcc252-a294-484a-87ca-a08b2ab10405.xlsx,HCP_Chomage,Data,openpyxl,101,14,13,0.92,0,0,0
+data\raw\HCP_Chomage\Taux_de_chômage_par_sexe_et_région_b16af23d-7c83-44a5-9da6-05d238ec16d1.xlsx,HCP_Chomage,Metadata,openpyxl,5,2,0,0.0,0,0,0
+data\raw\HCP_Chomage\Taux_de_chômage_selon_le_diplôme_et_le_milieu__Trimestriel__096335c9-e066-4d31-8116-6a44e372be66.xlsx,HCP_Chomage,Metadata,openpyxl,5,2,0,0.0,0,0,0
+data\raw\HCP_Chomage\Taux_de_chômage_selon_le_diplôme_et_le_milieu__Trimestriel__bb0ddda6-1c76-4666-97f0-9034944be628.xlsx,HCP_Chomage,Data,openpyxl,14,82,81,7.06,0,0,0
+data\raw\HCP_Chomage\Taux_de_chômage_selon_le_diplôme_et_le_sexe__Trimestriel__71f7529c-8553-4bf3-b3e1-5641adf2466f.xlsx,HCP_Chomage,Metadata,openpyxl,5,2,0,0.0,0,0,0
+data\raw\HCP_Chomage\Taux_de_chômage_selon_le_diplôme_et_le_sexe__Trimestriel__cd68da2a-0114-4e24-9438-4101dc232479.xlsx,HCP_Chomage,Data,openpyxl,14,82,81,7.06,0,0,0
+data\raw\HCP_Chomage\Taux_de_chômage_selon_le_Milieu__le_sexe_et_le_groupe_d_âges_226fefb1-c687-4f32-bf62-13d302d5ce8f.xlsx,HCP_Chomage,Metadata,openpyxl,5,2,0,0.0,0,0,0
+data\raw\HCP_Chomage\Taux_de_chômage_selon_le_Milieu__le_sexe_et_le_groupe_d_âges_76a534f0-357f-427c-b511-7e8818cfc08f.xlsx,HCP_Chomage,Data,openpyxl,47,15,14,1.99,0,0,0
+data\raw\HCP_Chomage\Taux_de_chômage_selon_le_Milieu__le_sexe_et_les_régions_90e82b3b-4902-44f7-92ba-581aa082ad58.xlsx,HCP_Chomage,Data,openpyxl,137,40,39,0.71,0,0,0
+data\raw\HCP_Chomage\Taux_de_chômage_selon_le_Milieu__le_sexe_et_les_régions_e8f17290-d153-43c3-b0be-448dfa06d5a3.xlsx,HCP_Chomage,Metadata,openpyxl,5,2,0,0.0,0,0,0
+data\raw\HCP_Chomage\Taux_de_chômage_selon_le_Milieu__les_diplômes_b1047b76-b975-481a-b9b5-cd4163c61b6b.xlsx,HCP_Chomage,Metadata,openpyxl,5,2,0,0.0,0,0,0
+data\raw\HCP_Chomage\Taux_de_chômage_selon_le_Milieu__les_diplômes_e717bf2a-7e78-4184-8a8c-34f99264b723.xlsx,HCP_Chomage,Data,openpyxl,23,8,7,3.8,0,0,0
+data\raw\HCP_Chomage\Taux_de_chômage_selon_les_Provinces_Préfectures_et_le_Milieu_8146c6d7-46ce-44f4-aade-91e0f044ab49.xlsx,HCP_Chomage,Metadata,openpyxl,5,2,0,0.0,0,0,0
+data\raw\HCP_Chomage\Taux_de_chômage_selon_les_Provinces_Préfectures_et_le_Milieu_8ee85745-bf8c-4f50-a094-04c6af0afe4a.xlsx,HCP_Chomage,Data,openpyxl,181,11,10,0.5,0,0,0
+data\raw\HCP_Chomage\Taux_de_chômage_selon_les_tranches_d_âge_et_le_milieu__Trimestrie_07162000-1293-447c-8a64-5849f2119595.xlsx,HCP_Chomage,Data,openpyxl,17,82,81,5.81,0,0,0
+data\raw\HCP_Chomage\Taux_de_chômage_selon_les_tranches_d_âge_et_le_milieu__Trimestrie_9605c5f1-7ae9-4539-9647-ba2d68a4e0f5.xlsx,HCP_Chomage,Metadata,openpyxl,5,2,0,0.0,0,0,0
+data\raw\HCP_Chomage\Taux_de_chômage_selon_les_tranches_d_âge_et_le_sexe__Trimestriel__2753a859-db48-48c4-8e90-c645d4c98175.xlsx,HCP_Chomage,Data,openpyxl,17,82,81,5.81,0,0,0
+data\raw\HCP_Chomage\Taux_de_chômage_selon_les_tranches_d_âge_et_le_sexe__Trimestriel__99cec666-0a21-40d2-96c8-f9a91bad9f05.xlsx,HCP_Chomage,Metadata,openpyxl,5,2,0,0.0,0,0,0
+data\raw\HCP_Chomage\Type_de_chômage__Trimestriel__16b03c19-5ad9-4343-8186-a49f3beb4b50.xlsx,HCP_Chomage,Metadata,openpyxl,5,2,0,0.0,0,0,0
+data\raw\HCP_Chomage\Type_de_chômage__Trimestriel__8b6943af-c2e8-459d-9a78-6c7f46d67d8d.xlsx,HCP_Chomage,Data,openpyxl,6,82,81,16.46,0,0,0
+data\raw\HCP_Inflation\Indice_de_Perception_de_la_Corruption__IPC___2012-_2024__08eb728f-4eb0-4f78-a91c-400649336c75.xlsx,HCP_Inflation,CPI_DATA,openpyxl,14,11,5,3.25,0,0,0
+data\raw\HCP_Inflation\Indice_de_Perception_de_la_Corruption__IPC___2012-_2024__4328166d-bafd-42e3-b7c4-7a419a69174a.xlsx,HCP_Inflation,CPI_METHO,openpyxl,20,2,14,35.0,0,0,0
+data\raw\HCP_Inflation\Indice_des_prix_à_la_consommation__Base_100_2017__8641c2d7-3c5e-44c7-96d2-561f67e500aa.xlsx,HCP_Inflation,Metadata,openpyxl,5,2,0,0.0,0,0,0
+data\raw\HCP_Inflation\Indice_des_prix_à_la_consommation__Base_100_2017__9bb854cc-f2c2-4839-8738-63eda65f08f0.xlsx,HCP_Inflation,Data,openpyxl,2746,11,10,0.03,0,0,0
+data\raw\HCP_Inflation\Indice_des_prix_à_la_consommation__Mensuel___Base_100_2017__28d58149-01a1-4aaa-8886-e74ebe91d072.xlsx,HCP_Inflation,Metadata,openpyxl,5,2,0,0.0,0,0,0
+data\raw\HCP_Inflation\Indice_des_prix_à_la_consommation__Mensuel___Base_100_2017__bd692621-d8ba-4463-8d43-e66c3313ae59.xlsx,HCP_Inflation,Data,openpyxl,2746,118,117,0.04,0,0,0
+data\raw\HCP_Inflation\Indice_des_prix_à_la_production___Mensuel__Base_100_2018_2cfe93d5-8fc3-4889-8d16-3d8c2f6e51d2.xlsx,HCP_Inflation,Metadata,openpyxl,5,2,0,0.0,0,0,0
+data\raw\HCP_Inflation\Indice_des_prix_à_la_production___Mensuel__Base_100_2018_2e2c10c2-f1a7-456b-b18c-08e87767b146.xlsx,HCP_Inflation,Data,openpyxl,6,92,91,16.49,0,0,0
+data\raw\HCP_Inflation\Indice_des_prix_à_la_production__Base_100_2010__ad7ecde3-affa-4922-ba10-c11309eea1d2.xlsx,HCP_Inflation,Data,openpyxl,6,121,120,16.53,0,0,0
+data\raw\HCP_Inflation\Indice_des_prix_à_la_production__Base_100_2010__fade074c-191a-42d9-9495-8e13d0b0896e.xlsx,HCP_Inflation,Metadata,openpyxl,5,2,0,0.0,0,0,0
+data\raw\HCP_Inflation\Indice_des_prix_à_la_production_industrielle__énergétique_et_mini_2614b2a9-7ae8-4f11-bf85-13870c64ea1d.xlsx,HCP_Inflation,Data,openpyxl,32,25,24,3.0,0,0,0
+data\raw\HCP_Inflation\Indice_des_prix_à_la_production_industrielle__énergétique_et_mini_afca271f-512b-4d5e-a55b-ad2040b1dafd.xlsx,HCP_Inflation,Metadata,openpyxl,5,2,0,0.0,0,0,0
+data\raw\HCP_Inflation\Inflation_et_cours_internationaux_-_Environnement_International_2775e105-fb05-4972-890b-2d82b3c7db25.xls,HCP_Inflation,Feuil1,xlrd,45,9,91,22.47,3,0,2
+data\raw\HCP_Inflation\Inflation_et_cours_internationaux_-_Environnement_International_2775e105-fb05-4972-890b-2d82b3c7db25.xls,HCP_Inflation,Feuil2,xlrd,0,0,0,0.0,0,0,0
+data\raw\HCP_Inflation\Inflation_et_cours_internationaux_-_Environnement_International_2775e105-fb05-4972-890b-2d82b3c7db25.xls,HCP_Inflation,Feuil3,xlrd,0,0,0,0.0,0,0,0
+data\raw\HCP_Inflation\Inflation_et_cours_internationaux_-_Environnement_International_6a901a75-28ce-4d87-bad7-cf79fef78e56.xls,HCP_Inflation,Feuil1,xlrd,50,9,135,30.0,5,0,4
+data\raw\HCP_Inflation\Inflation_et_cours_internationaux_-_Environnement_International_6a901a75-28ce-4d87-bad7-cf79fef78e56.xls,HCP_Inflation,Feuil2,xlrd,0,0,0,0.0,0,0,0
+data\raw\HCP_Inflation\Inflation_et_cours_internationaux_-_Environnement_International_6a901a75-28ce-4d87-bad7-cf79fef78e56.xls,HCP_Inflation,Feuil3,xlrd,0,0,0,0.0,0,0,0
+data\raw\HCP_PIB\Comptes_Nationaux__PIB_en_volume_et_contribution_à_la_croissance_824ab1dc-8bb6-4206-bbb4-39ef07399de7.xls,HCP_PIB,MAJ site(Comptes nationaux),xlrd,338,8,1158,42.83,89,0,99
+data\raw\HCP_PIB\Décomposition_du_PIB__CVS__aux_prix_de_l_année_precedente_chainés_41b9b510-7224-44d7-8759-631fb8e3f4e5.xlsx,HCP_PIB,Data,openpyxl,9,51,50,10.89,0,0,0
+data\raw\HCP_PIB\Décomposition_du_PIB__CVS__aux_prix_de_l_année_precedente_chainés_d039afca-e308-455d-82ab-6e0f3072a6d7.xlsx,HCP_PIB,Metadata,openpyxl,5,2,0,0.0,0,0,0
+data\raw\HCP_PIB\Décomposition_du_PIB_aux_prix_courants__Trimestrielle_Base_2014__8c2d216f-2034-41b8-aa78-9298a3cf3936.xlsx,HCP_PIB,Metadata,openpyxl,5,2,0,0.0,0,0,0
+data\raw\HCP_PIB\Décomposition_du_PIB_aux_prix_courants__Trimestrielle_Base_2014__a860a446-e6cb-4b8a-a402-4d421b74f34f.xlsx,HCP_PIB,Data,openpyxl,11,51,50,8.91,0,0,0
+data\raw\HCP_PIB\PIB_au_prix_courant_2011_ab8960c5-61e4-4b53-ab4c-95c4589598c2.xls,HCP_PIB,MAJ site(Comptes nationaux),xlrd,277,14,2619,67.53,38,7,47
+data\raw\HCP_PIB\PIB_en_volume_et_aux_prix_courants_2010-2020_591551dd-9be8-45ee-b303-f6443f006827.xlsx,HCP_PIB,PIB en volume_au prix courant,openpyxl,130,8,226,21.73,4,0,7
+data\raw\HCP_PIB\Produit_intérieur_brut__approche_par_le_revenu___Annuelle_Base_20_23ef8d32-e741-4163-ae17-3eb0afaab6c3.xlsx,HCP_PIB,Metadata,openpyxl,5,2,0,0.0,0,0,0
+data\raw\HCP_PIB\Produit_intérieur_brut__approche_par_le_revenu___Annuelle_Base_20_9fb2dea0-0ee6-4799-88e2-03bdb0b04abf.xlsx,HCP_PIB,Data,openpyxl,7,14,13,13.27,0,0,0
+data\raw\HCP_PIB\Produit_intérieur_brut_aux_prix_constants__Annuelle_Base_2007__8e7ea30b-2ee0-4835-88c9-77e3f35f022e.xlsx,HCP_PIB,Data,openpyxl,3,14,13,30.95,0,0,0
+data\raw\HCP_PIB\Produit_intérieur_brut_aux_prix_constants__Annuelle_Base_2007__b15eb2df-2c7e-4d2f-be9c-202c2a0942d4.xlsx,HCP_PIB,Metadata,openpyxl,6,2,0,0.0,0,0,0
+data\raw\HCP_PIB\Produit_intérieur_brut_aux_prix_courants__Annuelle_Base_2007__6cbaf49f-3643-4a99-bedc-a9ca78c25e78.xlsx,HCP_PIB,Metadata,openpyxl,6,2,0,0.0,0,0,0
+data\raw\HCP_PIB\Produit_intérieur_brut_aux_prix_courants__Annuelle_Base_2007__dc123313-39ef-4366-9d74-0f4ac1193e00.xlsx,HCP_PIB,Data,openpyxl,3,14,13,30.95,0,0,0
+data\raw\HCP_PIB\Produit_intérieur_brut_par_secteur_d_activité_en_volume_aux_prix__085ad06c-326b-4907-be23-316ce8e9c6c2.xlsx,HCP_PIB,Data,openpyxl,21,13,12,4.4,0,0,0
+data\raw\HCP_PIB\Produit_intérieur_brut_par_secteur_d_activité_en_volume_aux_prix__c4ae0763-1031-4fc7-9c13-bcc08610780b.xlsx,HCP_PIB,Metadata,openpyxl,5,2,0,0.0,0,0,0
+data\raw\HCP_PIB\Produit_intérieur_brut_par_secteur_d_activité_à_prix_courants__An_1742b15d-957f-43cb-8fbb-0909038025e9.xlsx,HCP_PIB,Data,openpyxl,21,13,12,4.4,0,0,0
+data\raw\HCP_PIB\Produit_intérieur_brut_par_secteur_d_activité_à_prix_courants__An_99415e7d-217e-4d5a-b716-c91e0cd40579.xlsx,HCP_PIB,Metadata,openpyxl,5,2,0,0.0,0,0,0
+data\raw\HCP_PIB\Valeur_ajoutée_aux_prix_constants__Annuelle_Base_2007__56bb5842-5922-4c16-862e-5dd473d7128b.xlsx,HCP_PIB,Metadata,openpyxl,6,2,0,0.0,0,0,0
+data\raw\HCP_PIB\Valeur_ajoutée_aux_prix_constants__Annuelle_Base_2007__8fe0a0b7-c852-4f29-ae57-ef7dca6841d1.xlsx,HCP_PIB,Data,openpyxl,24,15,14,3.89,0,0,0
+data\raw\HCP_PIB\Valeur_Ajoutée_aux_prix_courants__Annuelle_Base_2007__15c816b5-3e27-4507-9896-e014c635b70f.xlsx,HCP_PIB,Metadata,openpyxl,5,2,0,0.0,0,0,0
+data\raw\HCP_PIB\Valeur_Ajoutée_aux_prix_courants__Annuelle_Base_2007__3a6e4c62-0510-4bca-90e7-030c928d607c.xlsx,HCP_PIB,Data,openpyxl,24,15,14,3.89,0,0,0
+data\raw\Immobilier\Compte_de_patrimoine_des_Organismes_de_Placement_Collectif_Immobi_44fa43be-827d-4492-9348-676ee19406da.xlsx,Immobilier,ComptePatrimoineOPCVM,openpyxl,30,8,15,6.25,0,0,0
+data\raw\Immobilier\Montants_moyens_honoraires_des_agents_immobiliers-_Région_Casabla_c4972ccd-a9a4-4146-bfd3-863f0becd9db.xlsx,Immobilier,honoraires par ville region CS,openpyxl,173,48,554,6.67,0,1,0
+data\raw\Immobilier\Montants_moyens_honoraires_des_agents_immobiliers_-_Région_Béni_M_2849849e-d939-4760-9fa3-b9fbd34755ae.xlsx,Immobilier,honoraires par ville region BKH,openpyxl,106,42,314,7.05,0,0,0
+data\raw\Immobilier\Montants_moyens_honoraires_des_agents_immobiliers_-_Région_de_l_O_a08d0bac-2edc-40e0-82d3-118ef830dc7a.xlsx,Immobilier,honoraires_ville region orient ,openpyxl,156,48,508,6.78,0,1,24
+data\raw\Immobilier\Montants_moyens_honoraires_des_agents_immobiliers_-_Région_Fès-Me_09c7243e-2047-49ab-94b2-e46dd9d81753.xlsx,Immobilier,honoraires par ville region  FM,openpyxl,174,42,413,5.65,0,0,23
+data\raw\Immobilier\Montants_moyens_honoraires_des_agents_immobiliers_-_Région_Marrak_c594ba84-ad1c-41ab-80f8-6d402a99c3d1.xlsx,Immobilier,honoraire par ville region MS,openpyxl,156,48,508,6.78,0,1,17
+data\raw\Immobilier\Montants_moyens_honoraires_des_agents_immobiliers_-_Région_Rabat-_05343a31-9b85-49ba-a80e-798c8eb7cc8e.xlsx,Immobilier,honoraire par ville region RSK,openpyxl,139,48,462,6.92,0,1,2
+data\raw\Immobilier\Montants_moyens_honoraires_des_agents_immobiliers_-_Région_Tanger_2762d901-7452-496a-b087-096706016c87.xlsx,Immobilier,honoraires par ville regionTTH,openpyxl,156,47,352,4.8,0,0,17
+data\raw\Immobilier\Montants_moyens_honoraires_des_agents_immobiliers___Région_Dakhla_e2f08bcd-d127-44af-bf21-95b4d7277536.xlsx,Immobilier,honoraire par ville region  EOD,openpyxl,55,48,244,9.24,0,0,0
+data\raw\Immobilier\Montants_moyens_honoraires_des_agents_immobiliers___Région_Drâa-T_de84487e-153a-44e0-99ee-ab67403e0758.xlsx,Immobilier,honoraire par ville region DT,openpyxl,105,48,370,7.34,0,1,2
+data\raw\Immobilier\Montants_moyens_honoraires_des_agents_immobiliers___Région_Guelmi_e8825c8f-0346-4b82-9892-21fd41c82247.xlsx,Immobilier,honoraires par ville region GON,openpyxl,88,48,324,7.67,0,1,17
+data\raw\Immobilier\Montants_moyens_honoraires_des_agents_immobiliers___Région_Laâyou_49cd6ad4-cb20-4bb9-9749-b690deabee23.xlsx,Immobilier,honoraire par ville region LSH,openpyxl,88,48,324,7.67,0,1,15
+data\raw\Immobilier\Montants_moyens_honoraires_des_agents_immobiliers___Région_Souss-_91534467-e5d5-477d-855d-796772482da3.xlsx,Immobilier,honoraire par ville region SM,openpyxl,123,42,343,6.64,0,0,0
+data\raw\Immobilier\Montants_moyens_honoraires_des_agents_immobiliers_par_région_et_a_54cf02c7-404e-4b09-94eb-f99b805bcee7.xlsx,Immobilier,honoraire par region national ,openpyxl,224,42,493,5.24,0,0,0
+data\raw\Immobilier\Parc_fixe_global_des_Délégations_Provinciales_du_Département_de_l_f7c4d4df-643e-41b2-a584-82e88b27e8ca.xlsx,Immobilier,corrDPH,openpyxl,65,5,133,40.92,2,0,1
+data\raw\Immobilier\Parc_fixe_global_des_Délégations_Régionales_du_Département_de_l_H_d945b1e1-ed3c-4b4b-bd51-78698d01e176.xlsx,Immobilier,corrDRH,openpyxl,29,4,37,31.9,2,0,1
+data\raw\Industrie\Activités_sectorielles_-_Mines_69e692de-6ddf-4bc4-ab88-0190cc1d8e9b.xls,Industrie,Feuil1,xlrd,27,8,99,45.83,4,0,3
+data\raw\Industrie\Activités_sectorielles_-_Mines_69e692de-6ddf-4bc4-ab88-0190cc1d8e9b.xls,Industrie,Feuil2,xlrd,0,0,0,0.0,0,0,0
+data\raw\Industrie\Activités_sectorielles_-_Mines_69e692de-6ddf-4bc4-ab88-0190cc1d8e9b.xls,Industrie,Feuil3,xlrd,0,0,0,0.0,0,0,0
+data\raw\Industrie\Activités_sectorielles_-_Mines_8725bab4-0685-405d-8e49-923bc0b9db62.xls,Industrie,Feuil1,xlrd,28,8,106,47.32,4,0,3
+data\raw\Industrie\Activités_sectorielles_-_Mines_8725bab4-0685-405d-8e49-923bc0b9db62.xls,Industrie,Feuil2,xlrd,0,0,0,0.0,0,0,0
+data\raw\Industrie\Activités_sectorielles_-_Mines_8725bab4-0685-405d-8e49-923bc0b9db62.xls,Industrie,Feuil3,xlrd,0,0,0,0.0,0,0,0
+data\raw\Industrie\Indicateurs_sectoriels-Industries_de_transformation_2010-2020_ffa87fc1-6b17-47fc-b90a-dd7a448bb7aa.xlsx,Industrie,Industrie de transformation,openpyxl,60,8,208,43.33,9,1,11
+data\raw\Industrie\Indicateurs_sectoriels_-_Mines_2010-2020_4b5033c1-75ca-4c9a-a712-6de02bf522ca.xlsx,Industrie,Indicateurs sectoriels-Mines,openpyxl,35,8,169,60.36,6,1,6
+data\raw\Industrie\Mer_en_chiffres_2022_-_Industries_de_la_pêche_maritime_ebf22549-3373-4cdf-8b3e-07cf15e72b09.xlsx,Industrie,Industrie de la pêche maritime,openpyxl,59,12,164,23.16,2,0,1
+data\raw\Numerique\Bande_passante_Internet_internationale_aa400e3e-1274-451c-8d84-9279092b16b0.xlsx,Numerique,Bande passante Internet,openpyxl,21,3,0,0.0,0,0,0
+data\raw\Numerique\Coordonnées_alphanumériques_des_administrations_disponibles_sur_l_6898670a-b11f-416a-8aa3-30692b2841a7.xlsx,Numerique,Feuil1,openpyxl,17501,24,156416,37.24,1,0,4
+data\raw\Numerique\Indicateurs_sectoriels_-_Télécommunications_2010-2020_0b79a914-f31c-4d33-8cb2-6d95b4f35b66.xlsx,Numerique,Télécommunications,openpyxl,50,8,340,85.0,37,1,36
+data\raw\Numerique\Liste_des_coordonnées_alphanumériques_des_administrations_publiqu_e84bedc1-7271-40bb-bf49-e9496a336bef.xlsx,Numerique,Administration,openpyxl,13972,15,14877,7.1,0,0,174
+data\raw\Numerique\Parc_de_l_Internet_cd2b6d02-2696-44a5-bf19-e3425623c989.xlsx,Numerique,Parc_Internet,openpyxl,103,19,508,25.96,1,0,0
+data\raw\Numerique\Qualité_de_service_des_réseaux_mobiles_des_télécommunications_62407d87-178d-4e7d-b0ef-899046212ab8.xlsx,Numerique,Indicateurs QoS,openpyxl,26,9,125,53.42,6,0,5
+data\raw\Numerique\Revenu_moyen_par_minute_de_communication__ARPM___Facture_Internet_514a4e52-2d07-4a8f-871f-4029d8709927.xlsx,Numerique,ARPM_Facture Internet,openpyxl,70,3,5,2.38,1,0,0
+data\raw\Tourisme\Annuaire_des_guides_touristiques_e587b319-7436-4190-b685-e61ebe5d3de1.csv,Tourisme,CSV,cp1252,5530,5,11060,40.0,0,0,2774
+data\raw\Tourisme\Evolution_nuitées_réalisées-_établissements_d_hébergement_tourist_82b24c1a-df0c-49b2-9ce9-34e03833e3f9.xlsx,Tourisme,Sheet1,openpyxl,13,10,0,0.0,0,0,0
+data\raw\Tourisme\Evolution_par_marché_des_nuitées_réalisées-établissements_d_héber_a249f19c-d068-479c-911c-ac4829db06b3.xlsx,Tourisme,Sheet1,openpyxl,14,10,0,0.0,0,0,0
+data\raw\Tourisme\Indicateurs_sectoriels_-_Tourisme_2010-2020_efee8ad8-1817-4c57-a7c6-21b2b3b394ab.xlsx,Tourisme,Tourisme,openpyxl,33,32,821,77.75,3,14,2
+data\raw\Tourisme\Indicateurs_tourisme_2011_337535fc-ddfb-47ee-b788-1735f1d92c4e.xls,Tourisme,Feuil1,xlrd,27,7,60,31.75,1,0,0
+data\raw\Tourisme\Indicateurs_tourisme_2011_337535fc-ddfb-47ee-b788-1735f1d92c4e.xls,Tourisme,Feuil2,xlrd,0,0,0,0.0,0,0,0
+data\raw\Tourisme\Indicateurs_tourisme_2011_337535fc-ddfb-47ee-b788-1735f1d92c4e.xls,Tourisme,Feuil3,xlrd,0,0,0,0.0,0,0,0
+data\raw\Tourisme\Liste_des_établissements_d_hébergement_touristique_93d15f0b-671a-4007-9054-0bab4cde32c9.xls,Tourisme,Liste_établissement 2010,xlrd,2007,7,2358,16.78,1,0,0
+data\raw\Tourisme\Recettes_en_devises_du_secteur_du_tourisme_2010-2020_3a928f92-4eaf-4707-866e-213ef46378bb.xlsx,Tourisme,recette,openpyxl,2,12,0,0.0,0,0,0
+data\raw\Tourisme\Évolution_par_catégorie_de_la_capacité_hôtelière_classée_en_lits__aa1ea7ba-e17a-4028-9a3c-afe168ff3074.xlsx,Tourisme,Sheet1,openpyxl,11,10,0,0.0,0,0,0
+data\raw\Tourisme\Évolution_par_destination_de_la_capacité_hôtelière_classée_en_lit_3bdf7ec3-61de-41e1-877b-d23f658054c5.xlsx,Tourisme,Sheet1,openpyxl,14,10,0,0.0,0,0,0
+data\raw\Transport_Logistique\Indicateurs_du_transport_2011_c225be74-70c2-4abc-8bae-e65033508f11.xls,Transport_Logistique,Feuil1,xlrd,36,7,98,38.89,2,0,1
+data\raw\Transport_Logistique\Indicateurs_du_transport_2011_c225be74-70c2-4abc-8bae-e65033508f11.xls,Transport_Logistique,Feuil2,xlrd,0,0,0,0.0,0,0,0
+data\raw\Transport_Logistique\Indicateurs_du_transport_2011_c225be74-70c2-4abc-8bae-e65033508f11.xls,Transport_Logistique,Feuil3,xlrd,0,0,0,0.0,0,0,0
+data\raw\Transport_Logistique\Indicateurs_sectoriels_-_Transport_2010-2020_685bf1e2-adbc-483b-b252-b53eea9f06f3.xlsx,Transport_Logistique,Transports,openpyxl,32,8,83,32.42,2,1,1
+data\raw\Transport_Logistique\Trafic_sortant_de_la_Voix_et_des_SMS_2b5ab40f-9d4e-4463-b095-e63c970bdc7c.xlsx,Transport_Logistique,Trafic Voix_SMS,openpyxl,88,4,10,2.84,1,0,0

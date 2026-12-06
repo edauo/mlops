@@ -14,3 +14,5 @@ __pycache__/
 /mlruns/
 /mlartifacts/
 *.sqlite3
+/docs/**/lineage_cellules.csv
+/docs/**/registre_anomalies.csv

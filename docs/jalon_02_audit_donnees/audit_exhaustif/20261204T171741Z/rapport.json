@@ -1,0 +1,287 @@
+{
+  "run_id": "20261204T171741Z",
+  "created_utc": "2026-12-04T17:19:18.687006+00:00",
+  "raw_root": "data/raw",
+  "external_sources_used": [],
+  "raw_files": 317,
+  "raw_categories": 20,
+  "files_by_status": {
+    "readable": 317
+  },
+  "tables_and_sheets": 683,
+  "table_statuses": {
+    "SILVER": 123,
+    "QUARANTINE": 431,
+    "EMPTY": 72,
+    "METADATA": 51,
+    "QUARANTINE_DOMAIN_REVIEW": 6
+  },
+  "silver_tables": 123,
+  "silver_rows": 209731,
+  "exact_duplicate_groups": 2,
+  "exact_duplicate_files": 4,
+  "raw_hashes_unchanged": true,
+  "raw_changed_files": [],
+  "previous_runs_reused": {
+    "cnss_consolidated": true,
+    "hcp_candidate": true,
+    "hcp_review_tables": 6
+  },
+  "prior_domain_results": {
+    "cnss_observations": 316,
+    "cnss_candidate": 290,
+    "cnss_review": 26,
+    "cnss_cross_checks_pass": 6,
+    "cnss_cross_checks_review": 1,
+    "hcp_series": 28,
+    "hcp_candidate_series": 22,
+    "hcp_review_series": 6,
+    "hcp_observations": 362050,
+    "hcp_missing_values": 3147,
+    "hcp_review_cell_rows": 9509,
+    "hcp_missing_raw_tokens": {
+      "-": 3147
+    },
+    "hcp_zero_cells_to_review": 14
+  },
+  "manifest_sha_matches": 317,
+  "manifest_sha_unmatched_or_mismatch": [],
+  "notes": [
+    "Only data.gov.ma provenance already present in local manifests was used; no network/download.",
+    "Legacy XLS is opened with xlrd when available; otherwise it remains in logical quarantine.",
+    "SILVER contains only conservative rectangular tables; all values retain raw and normalized forms plus cell status.",
+    "No imputation, geographic crosswalk, period aggregation, or cross-domain joining was performed."
+  ],
+  "category_summary": [
+    {
+      "category": "Agriculture",
+      "files": 5,
+      "sheets_or_tables": 12,
+      "silver": 3,
+      "quarantine": 5,
+      "empty": 4,
+      "metadata": 0,
+      "legacy_xls_files": 3,
+      "legacy_xls_readable": 3
+    },
+    {
+      "category": "Assurances",
+      "files": 11,
+      "sheets_or_tables": 13,
+      "silver": 6,
+      "quarantine": 4,
+      "empty": 2,
+      "metadata": 1,
+      "legacy_xls_files": 1,
+      "legacy_xls_readable": 1
+    },
+    {
+      "category": "CNSS",
+      "files": 14,
+      "sheets_or_tables": 22,
+      "silver": 0,
+      "quarantine": 14,
+      "empty": 8,
+      "metadata": 0,
+      "legacy_xls_files": 1,
+      "legacy_xls_readable": 1
+    },
+    {
+      "category": "Commerce_Exterieur",
+      "files": 17,
+      "sheets_or_tables": 17,
+      "silver": 9,
+      "quarantine": 0,
+      "empty": 0,
+      "metadata": 8,
+      "legacy_xls_files": 0,
+      "legacy_xls_readable": 0
+    },
+    {
+      "category": "Consommation",
+      "files": 20,
+      "sheets_or_tables": 20,
+      "silver": 10,
+      "quarantine": 0,
+      "empty": 0,
+      "metadata": 10,
+      "legacy_xls_files": 0,
+      "legacy_xls_readable": 0
+    },
+    {
+      "category": "Construction",
+      "files": 40,
+      "sheets_or_tables": 329,
+      "silver": 26,
+      "quarantine": 301,
+      "empty": 2,
+      "metadata": 0,
+      "legacy_xls_files": 1,
+      "legacy_xls_readable": 1
+    },
+    {
+      "category": "Demographie",
+      "files": 1,
+      "sheets_or_tables": 1,
+      "silver": 1,
+      "quarantine": 0,
+      "empty": 0,
+      "metadata": 0,
+      "legacy_xls_files": 0,
+      "legacy_xls_readable": 0
+    },
+    {
+      "category": "Education",
+      "files": 30,
+      "sheets_or_tables": 30,
+      "silver": 13,
+      "quarantine": 13,
+      "empty": 0,
+      "metadata": 4,
+      "legacy_xls_files": 7,
+      "legacy_xls_readable": 7
+    },
+    {
+      "category": "Energie",
+      "files": 4,
+      "sheets_or_tables": 10,
+      "silver": 3,
+      "quarantine": 1,
+      "empty": 6,
+      "metadata": 0,
+      "legacy_xls_files": 3,
+      "legacy_xls_readable": 3
+    },
+    {
+      "category": "Entrepreneuriat",
+      "files": 7,
+      "sheets_or_tables": 9,
+      "silver": 2,
+      "quarantine": 5,
+      "empty": 2,
+      "metadata": 0,
+      "legacy_xls_files": 0,
+      "legacy_xls_readable": 0
+    },
+    {
+      "category": "Financement",
+      "files": 26,
+      "sheets_or_tables": 48,
+      "silver": 1,
+      "quarantine": 25,
+      "empty": 22,
+      "metadata": 0,
+      "legacy_xls_files": 2,
+      "legacy_xls_readable": 2
+    },
+    {
+      "category": "Finances_Publiques",
+      "files": 36,
+      "sheets_or_tables": 48,
+      "silver": 14,
+      "quarantine": 26,
+      "empty": 8,
+      "metadata": 0,
+      "legacy_xls_files": 17,
+      "legacy_xls_readable": 17
+    },
+    {
+      "category": "HCP_Chomage",
+      "files": 31,
+      "sheets_or_tables": 37,
+      "silver": 10,
+      "quarantine": 7,
+      "empty": 6,
+      "metadata": 14,
+      "legacy_xls_files": 3,
+      "legacy_xls_readable": 3
+    },
+    {
+      "category": "HCP_Inflation",
+      "files": 14,
+      "sheets_or_tables": 18,
+      "silver": 2,
+      "quarantine": 7,
+      "empty": 4,
+      "metadata": 5,
+      "legacy_xls_files": 2,
+      "legacy_xls_readable": 2
+    },
+    {
+      "category": "HCP_PIB",
+      "files": 21,
+      "sheets_or_tables": 21,
+      "silver": 11,
+      "quarantine": 1,
+      "empty": 0,
+      "metadata": 9,
+      "legacy_xls_files": 2,
+      "legacy_xls_readable": 2
+    },
+    {
+      "category": "Immobilier",
+      "files": 16,
+      "sheets_or_tables": 16,
+      "silver": 0,
+      "quarantine": 16,
+      "empty": 0,
+      "metadata": 0,
+      "legacy_xls_files": 0,
+      "legacy_xls_readable": 0
+    },
+    {
+      "category": "Industrie",
+      "files": 5,
+      "sheets_or_tables": 9,
+      "silver": 2,
+      "quarantine": 3,
+      "empty": 4,
+      "metadata": 0,
+      "legacy_xls_files": 2,
+      "legacy_xls_readable": 2
+    },
+    {
+      "category": "Numerique",
+      "files": 7,
+      "sheets_or_tables": 7,
+      "silver": 3,
+      "quarantine": 4,
+      "empty": 0,
+      "metadata": 0,
+      "legacy_xls_files": 0,
+      "legacy_xls_readable": 0
+    },
+    {
+      "category": "Tourisme",
+      "files": 9,
+      "sheets_or_tables": 11,
+      "silver": 6,
+      "quarantine": 3,
+      "empty": 2,
+      "metadata": 0,
+      "legacy_xls_files": 2,
+      "legacy_xls_readable": 2
+    },
+    {
+      "category": "Transport_Logistique",
+      "files": 3,
+      "sheets_or_tables": 5,
+      "silver": 1,
+      "quarantine": 2,
+      "empty": 2,
+      "metadata": 0,
+      "legacy_xls_files": 1,
+      "legacy_xls_readable": 1
+    }
+  ],
+  "artifacts": {
+    "inventaire_fichiers.csv": "docs/jalon_02_audit_donnees/audit_exhaustif/20261204T171741Z/inventaire_fichiers.csv",
+    "inventaire_feuilles.csv": "docs/jalon_02_audit_donnees/audit_exhaustif/20261204T171741Z/inventaire_feuilles.csv",
+    "dictionnaire_colonnes.csv": "docs/jalon_02_audit_donnees/audit_exhaustif/20261204T171741Z/dictionnaire_colonnes.csv",
+    "lineage_cellules.csv": "docs/jalon_02_audit_donnees/audit_exhaustif/20261204T171741Z/lineage_cellules.csv",
+    "registre_anomalies.csv": "docs/jalon_02_audit_donnees/audit_exhaustif/20261204T171741Z/registre_anomalies.csv",
+    "doublons_sha256.csv": "docs/jalon_02_audit_donnees/audit_exhaustif/20261204T171741Z/doublons_sha256.csv",
+    "synthese_categories.csv": "docs/jalon_02_audit_donnees/audit_exhaustif/20261204T171741Z/synthese_categories.csv",
+    "hcp_cell_status.csv": "docs/jalon_02_audit_donnees/audit_exhaustif/20261204T171741Z/hcp_cell_status.csv"
+  }
+}

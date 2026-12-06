@@ -1,0 +1,75 @@
+{
+  "counts": {
+    "thematic_categories": 20,
+    "business_files": 317,
+    "csv": 26,
+    "xls": 47,
+    "xlsx": 244,
+    "total_bytes": 75430458,
+    "manifest_rows": 335,
+    "readable_files": 270,
+    "unsupported_xls": 47,
+    "failed_files": 0,
+    "tables_and_sheets": 585,
+    "tables_quarantined": 573,
+    "tables_cleaned": 11,
+    "exact_duplicate_groups": 2,
+    "version_groups": 91
+  },
+  "before": {
+    "files": 317,
+    "sheets_and_tables": 585,
+    "exact_duplicate_data_files": 2,
+    "missing_cells": 291684
+  },
+  "after": {
+    "processed_tables": 11,
+    "processed_generic_tables": 11,
+    "processed_validated_domain_tables": 0,
+    "processed_rows": 46192,
+    "exact_duplicate_outputs": {},
+    "quarantined_tables": 573,
+    "missing_values_preserved_as_empty": true
+  },
+  "cnss_2022": {
+    "resource_id": "d00ae7d1-67d3-4e90-99ab-2db35c58f810",
+    "raw_files_found": [
+      {
+        "category": "CNSS",
+        "path": "CNSS/Entreprises_déclarantes_auprès_de_la_CNSS_en_2022_d00ae7d1-67d3-4e90-99ab-2db35c58f810.xlsx",
+        "format": ".xlsx",
+        "size_bytes": 12448,
+        "sha256": "96978c6d701c48efdf058c94d3e06fce59fc03fb422a5645036f187a55bee596",
+        "read_status": "readable",
+        "table_count": 1,
+        "manifest": {
+          "status": "OK",
+          "resource_id": "d00ae7d1-67d3-4e90-99ab-2db35c58f810",
+          "sha256_matches": true,
+          "manifest_sha256": "96978C6D701C48EFDF058C94D3E06FCE59FC03FB422A5645036F187A55BEE596",
+          "source_url": "https://data.gov.ma/data/fr/dataset/0e2b248f-72c5-4f37-9d1f-807bb6c035cc/resource/d00ae7d1-67d3-4e90-99ab-2db35c58f810/download/repartition-du-nombre-des-entreprises-declarantes-_2022.xlsx"
+        },
+        "error": null,
+        "encoding": null,
+        "delimiter": null,
+        "format_signature": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "parser": "openpyxl",
+        "sheet_count": 1,
+        "sheet_names": [
+          "Nbre des entreprises déclarates"
+        ]
+      }
+    ],
+    "processed_files_found": [
+      "data/processed/d00ae7d1-67d3-4e90-99ab-2db35c58f810/96978c6d701c48efdf058c94d3e06fce59fc03fb422a5645036f187a55bee596/cnss-2022-margins-v1/validated.csv",
+      "data/processed/cnss/d00ae7d1-67d3-4e90-99ab-2db35c58f810/96978c6d701c48efdf058c94d3e06fce59fc03fb422a5645036f187a55bee596/cnss-2022-margins-v1/validated.csv"
+    ],
+    "processed_identical_output_groups": {},
+    "legacy_pipeline_canonical_raw_path_exists": false
+  },
+  "limitations": [
+    "Données de raw préservées.",
+    "Les .xls sont inventoriés et signalés, non parsés faute de xlrd.",
+    "Les clés spatiales, sectorielles, unités et grains nécessitent confirmation métier."
+  ]
+}

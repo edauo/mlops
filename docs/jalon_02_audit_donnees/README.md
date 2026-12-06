@@ -20,3 +20,10 @@
 4. Pour terminer le contrôle d'intégration, relire tous les onglets du binaire, comparer les valeurs au relevé, puis contrôler la zone sectorielle 2022 et les noms de catégories 2021. Le script d'audit recalcule les contrôles sur les relevés visuels. Une lecture automatique des binaires reste à effectuer.
 
 Les champs de taille réelle et de SHA-256 restent vides pour les binaires indisponibles. Les termes de réutilisation devront être vérifiés pour les livrables redistribués. Les relevés indiquent le producteur CNSS, la ressource et les lignes exactes au moyen du registre.
+
+
+## 06 — Audit catalogue CKAN (collecte partielle)
+
+Le rapport [06 — Audit CKAN partiel](06_AUDIT_CKAN_PARTIEL.md) distingue le constat local du blocage réseau. L’inventaire dédupliqué disponible est [CSV](06_INVENTAIRE_CKAN_PARTIEL.csv) / [JSON](06_INVENTAIRE_CKAN_PARTIEL.json). Le collecteur reproductible `collecte_catalogue_ckan.py` interroge exclusivement l’API officielle, pagine jusqu’au total annoncé, contrôle `success`, les identifiants et changements de total, et crée des sorties horodatées sans écraser les fichiers. Une erreur réseau précise est affichée sans produire de faux résultat.
+
+La collecte complète a été exécutée le 4 décembre 2026 : 741/741 jeux, HTTP 200, `success=true`. Le CSV/JSON présentent la sélection par ressource; le rapport note que le téléchargement des binaires a échoué par DNS dans cet environnement. La commande PowerShell proposée dans le rapport permet la reprise locale sans écraser les données présentes.

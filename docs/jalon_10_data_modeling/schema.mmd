@@ -1,0 +1,18 @@
+erDiagram
+  dim_source ||--o{ fact_observation : traces
+  dim_period ||--o{ fact_observation : time
+  dim_indicator ||--o{ fact_observation : measure
+  dim_geography o|--o{ fact_observation : geography
+  dim_sector o|--o{ fact_observation : sector
+  dim_category o|--o{ fact_observation : population_product
+  fact_observation }o--|| v_observation : published_candidate_only
+  stg_silver_inventory
+  exclusion
+
+  dim_period { text period_key PK text frequency date starts_on date ends_on }
+  dim_source { text source_key PK uuid dataset_id uuid resource_id text source_url text sha256 text sheet_name }
+  dim_indicator { text indicator_key PK text domain text unit text measure_type text aggregation text review_status }
+  dim_geography { text geography_key PK text label text level text scheme text parent_key }
+  dim_sector { text sector_key PK text label text scheme }
+  dim_category { text category_key PK text label text dimension_name text scheme }
+  fact_observation { text fact_key PK text grain_key text domain numeric value text unit text source_locator }
