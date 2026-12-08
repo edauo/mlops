@@ -8,6 +8,7 @@ import json
 import math
 import re
 import shutil
+import sys
 import gzip
 import io
 from calendar import monthrange
@@ -419,7 +420,7 @@ def build_records() -> tuple[list[dict], dict]:
                     "scheme": f"BAM:{row['indicator_code']}"}
         add(row, row["indicator_label"], "Financement", "source-specific", row["value"],
             row["unit"], "stock", "non_additive", row["source_row"], category=category,
-            frequency="monthly", definition=(f"{row['source_title']}; {row['unit_note']}; "
+            frequency=row["frequency"], definition=(f"{row['source_title']}; {row['unit_note']}; "
                 f"source column {row['source_column']} at {row['period_cell']}; "
                 f"native category, no aggregation; resource {row['resource_id']}"))
         facts[-1]["source_locator"] = f"{row['source_sheet']}!{row['source_cell']}"
@@ -735,6 +736,14 @@ def write_local_catalog(facts: list[dict], dims: dict, inventory: list[dict]) ->
         for path in sorted(input_fingerprint_files) if path.exists()
     ).encode("utf-8")).hexdigest()
     (BUILD / "input_fingerprint.sha256").write_text(input_fingerprint + "\n", encoding="ascii")
+    build_provenance = {
+        "gold_builder_sha256": sha(ROOT / "app/data_pipeline/gold.py"),
+        "gold_schema_sha256": sha(ROOT / "infrastructure/migrations/004_gold.sql"),
+        "dependency_lock_sha256": sha(ROOT / "requirements-win-py314.lock"),
+        "python_version": sys.version.split()[0],
+    }
+    (BUILD / "build_provenance.json").write_text(
+        json.dumps(build_provenance, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     validation = {"duplicate_grains": duplicate_grains, "orphan_sources": orphan_sources,
                   "review_published": review_published, "units_missing": sum(not row["unit"] for row in facts),
                   "orphan_indicators": sum(row["indicator_key"] not in indicator_keys for row in facts),
@@ -759,6 +768,7 @@ def write_local_catalog(facts: list[dict], dims: dict, inventory: list[dict]) ->
             if check["dataset_match"] and check["title_match"] and check["data_hash_match"] and check["metadata_hash_match"]),
         "hcp_review_series_quarantined": sum(check["status"] == "REVIEW" for check in hcp_checks),
         "raw_and_silver_input_fingerprint_sha256": input_fingerprint,
+        "build_provenance": build_provenance,
         "fact_keys_sha256": grain_digest,
     }
     for report_path in (OUT / "build_report.json", BUILD / "build_report.json"):

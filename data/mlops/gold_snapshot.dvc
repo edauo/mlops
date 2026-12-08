@@ -1,0 +1,6 @@
+outs:
+- md5: fbb16f1862fd5007af9296065ccc7369.dir
+  size: 909259109
+  nfiles: 17
+  hash: md5
+  path: gold_snapshot

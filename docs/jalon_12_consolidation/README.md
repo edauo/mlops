@@ -27,4 +27,20 @@ La consolidation des nouveaux candidats dans le Gold certifié reste en attente.
 | 12.11 DVC et Git | Git versionné; DVC indisponible |
 | 12.12 Rapports | Présents dans ce dossier |
 
-Consulter les rapports individuels pour les preuves, les limites et les commandes de reprise. La branche d’intégration n’est pas fusionnée dans `master`.
+Consulter les rapports individuels pour les preuves, les limites et les commandes de reprise. La branche d'intégration n'est pas fusionnée dans `master`.
+
+## Réorientation du Jalon 12C — 8 décembre 2026
+
+La priorité du projet devient la validation de la donnée Gold, le versionnement DVC et l'implémentation des concepts MLOps. L'Assistant V2 déjà développé est préservé ; son benchmark Qwen/Gemini, le RAG, le fine-tuning, le multi-agent et l'interface conversationnelle sont reportés.
+
+| Travail | Priorité / état |
+|---|---|
+| Validation du Gold (833 471 faits) et non-régression | Prioritaire |
+| Chargement PostgreSQL isolé et validation FastAPI Gold | Prioritaire; le worktree Work ne peut pas accéder au moteur Docker local |
+| Versionnement DVC et reproductibilité | Prioritaire; utiliser le cache DVC local au worktree |
+| Audit de faisabilité ML et audit des composants MLOps | Jalon 13; aucun entraînement avant validation de la stratégie |
+| Assistant V2, Gemini/Qwen, RAG, fine-tuning, multi-agent, chat UI | Reporté; aucun travail d'optimisation pendant cette phase |
+
+Le script `scripts/jalon_12c_isolated_validation.ps1` crée un conteneur PostgreSQL jetable sur un port libre, sans arrêter ni modifier les conteneurs existants. Il applique les migrations, charge le Gold, appelle les sept endpoints Gold et supprime uniquement le conteneur créé par ce script. L'exécution locale se fait depuis la racine du worktree avec `.\scripts\jalon_12c_isolated_validation.ps1`.
+
+La branche reste `integration/j12-consolidation`. Ne pas fusionner ni appliquer ces changements à `master` sans autorisation.

@@ -41,6 +41,10 @@ def test_candidate_facts_have_unique_grain_and_source_lineage():
     assert sum(row["domain"] == "HCP_PIB" for row in facts) == 1951
     assert sum(row["domain"] == "HCP_Inflation" for row in facts) == 343844
     assert all(indicator["review_status"] == "CANDIDATE" for indicator in dims["indicators"])
+    finance_periods = {row["period_key"]: row["frequency"] for row in dims["periods"]}
+    finance = [row for row in facts if row["domain"] == "Financement"]
+    assert any(finance_periods[row["period_key"]] == "quarterly" for row in finance)
+    assert any(finance_periods[row["period_key"]] == "monthly" for row in finance)
     checks = dims["hcp_identity_checks"]
     assert len(checks) == 28
     assert sum(check["status"] == "REVIEW" for check in checks) == 6
@@ -80,5 +84,6 @@ def test_financement_parser_preserves_native_stocks_and_cell_lineage():
                   and row["source_cell"] == "B5")
     assert sample["unit"] == "MDH" and sample["period"] == "2006-12-31"
     assert sample["source_date_raw"] == "2006-12-13"
+    assert sample["frequency"] == "quarterly"
     assert abs(sample["value"] - 101340.81044466216) < 1e-9
 
