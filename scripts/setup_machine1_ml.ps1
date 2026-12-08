@@ -13,7 +13,11 @@ $expectedCommit = '1cb8e16ca34e4a89db7fec39a15174d177760c8a'
 $tasks = @(
     @{ Path = (Join-Path $projectRoot 'work-ml-gdp'); Branch = 'feature/ml-gdp'; Name = 'ml-gdp' },
     @{ Path = (Join-Path $projectRoot 'work-ml-regions'); Branch = 'feature/ml-regions'; Name = 'ml-regions' },
-    @{ Path = (Join-Path $projectRoot 'work-mlops'); Branch = 'feature/mlops-infrastructure'; Name = 'mlops' }
+    @{ Path = (Join-Path $projectRoot 'work-mlops'); Branch = 'feature/mlops-infrastructure'; Name = 'mlops' },
+    @{ Path = (Join-Path $projectRoot 'work-ml-inflation'); Branch = 'feature/ml-inflation'; Name = 'ml-inflation' },
+    @{ Path = (Join-Path $projectRoot 'work-ml-unemployment'); Branch = 'feature/ml-unemployment'; Name = 'ml-unemployment' },
+    @{ Path = (Join-Path $projectRoot 'work-ml-credit'); Branch = 'feature/ml-credit'; Name = 'ml-credit' },
+    @{ Path = (Join-Path $projectRoot 'work-ml-anomalies'); Branch = 'feature/ml-anomalies'; Name = 'ml-anomalies' }
 )
 if (-not (Test-Path (Join-Path $remotePath 'files\md5'))) { throw "DVC transfer remote not found: $remotePath" }
 $pythonVersion = & $PythonCommand --version 2>&1
@@ -72,4 +76,4 @@ foreach ($task in $tasks) {
         Write-Host "$($task.Name): Git and Gold checks passed ($hash)"
     } finally { Pop-Location }
 }
-Write-Host "Machine 1 environment and three worktrees are ready. Python: $python"
+Write-Host "Single-machine environment and seven worktrees are ready. Python: $python"
