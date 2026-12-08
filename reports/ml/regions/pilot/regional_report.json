@@ -1,0 +1,31 @@
+{
+  "status": "blocked_semantic_validation",
+  "rows": 36,
+  "regions": 12,
+  "indicators": [
+    "CNSS:entreprises_declarantes",
+    "CNSS:masse_salariale",
+    "CNSS:salaries_declares"
+  ],
+  "unit_values_by_indicator": {
+    "CNSS:entreprises_declarantes": [
+      "entreprises"
+    ],
+    "CNSS:salaries_declares": [
+      "entreprises"
+    ],
+    "CNSS:masse_salariale": [
+      "entreprises"
+    ]
+  },
+  "reasons": [
+    "only 3 certified common raw indicators; pilot gate requires at least 4",
+    "Gold unit label 'entreprises' appears on counts and payroll; do not fit clustering until corrected/semantically resolved upstream"
+  ],
+  "gold_sha256": "3a535e20e15f95e037bf643b5f3b0051fadf4f7ba4f278f42c66006ef0c7ca24",
+  "dataset_sha256": "8a1c93031ed994e65955430f54bd36e4910cc37dc286f91237ec444b1160222a",
+  "git_commit": "9d1377a6886c75b3f35ad69886f3fabebac60a43",
+  "branch": "feature/ml-regions",
+  "runner_commit": "457935195827a9c83c72132d6a9f8afcfd55462d",
+  "methodology": "No PCA or clustering fitted because the selected regional features fail the semantic unit gate; no labels or conclusions fabricated."
+}
