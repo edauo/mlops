@@ -1,0 +1,6 @@
+outs:
+- md5: 9ad8984707babb5223c6bfd94c78f098.dir
+  size: 163021
+  nfiles: 2
+  hash: md5
+  path: pilot
