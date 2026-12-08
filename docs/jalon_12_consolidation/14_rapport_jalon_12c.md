@@ -22,7 +22,9 @@ L'accès Docker Engine depuis Work échoue car le moteur Docker Desktop n'est pa
 
 Le premier essai local a chargé les 673 périodes puis a révélé un défaut réel de contrat : 22 des 127 ressources n'ont pas de feuille (format non tableur ou feuille non renseignée), alors que `gold.dim_source.sheet_name` était `NOT NULL`. La migration additive `005_gold_optional_source_sheet.sql` autorise désormais SQL `NULL` pour cette métadonnée facultative, sans inventer de valeur ni modifier les faits. Le registre Silver conserve son contrat séparé. La provenance du builder calcule maintenant l'empreinte de l'ensemble des migrations, y compris cette correction.
 
-La tentative depuis Work a initialisé le cluster, mais l'ouverture du port loopback a été rejetée par le sandbox (`Permission denied (10013)`). Le script a nettoyé son cluster; aucun processus PostgreSQL, port d'écoute ni répertoire temporaire ne subsiste. Le chargement et les appels API ne sont pas encore déclarés réussis : il faut rejouer la commande ci-dessous après cette correction, depuis un PowerShell local non restreint et le worktree à jour :
+Le premier chargement natif a réussi sur la machine locale : `COPY` a chargé 673 périodes, 127 sources, 588 indicateurs, 47 géographies, 54 secteurs, 30 596 catégories, 833 471 faits, 683 lignes d'inventaire Silver et 6 exclusions. L'étape Python/FastAPI a ensuite échoué par `AssertionError` au contrôle de `/api/gold/indicators` (ligne 49 du script Python embarqué). L'ancienne assertion ne montrait pas le statut HTTP ni le corps de la réponse; le script a été instrumenté pour les afficher au prochain essai. PostgreSQL a été créé uniquement dans un répertoire temporaire `work/j12c-pg-*`; le `finally` du script l'arrête et le supprime après échec.
+
+La validation API reste donc en attente de diagnostic; les comptes COPY seuls ne prouvent pas le bon fonctionnement des routes. Rejouer depuis PowerShell local non restreint avec le worktree à jour :
 
 ```powershell
 Set-Location 'C:\Users\mouad\Documents\ChatGPT\Projet mlops\work-integration'
@@ -68,4 +70,4 @@ Le snapshot contient `input_fingerprint.sha256`, `build_provenance.json`, `build
 
 Les domaines, périodes, sources et séries détaillés sont dans `build_report.json` et le registre de certification. Le volume de faits n'implique pas autant d'observations indépendantes : plusieurs dimensions sont des catégories détaillées, et des séries sont courtes, clairsemées ou non comparables entre bases, fréquences et périmètres. Les indicateurs Gold ne doivent pas être agrégés sans tenir compte de leur nature (stock, flux, taux, indice) et de leurs règles d'additivité.
 
-Les validations du snapshot, DVC et des tests disponibles sont terminées. La vérification PostgreSQL/FastAPI reste le seul contrôle d'exécution en attente, car Work interdit l'écoute TCP locale; elle ne sera pas déclarée réussie avant la sortie du script ci-dessus depuis PowerShell local.
+Les validations du snapshot, DVC et des tests disponibles sont terminées. Le chargement PostgreSQL local a réussi, mais l'appel API `/api/gold/indicators` doit être diagnostiqué à partir du statut et du corps détaillés par le script mis à jour avant de déclarer le contrôle FastAPI achevé.

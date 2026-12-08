@@ -130,10 +130,11 @@ with TestClient(create_app()) as client:
     assert sum(row['observations'] for row in domain_rows) == 833471
     assert not any(row['domain'] == 'Education' for row in domain_rows)
     indicators = client.get('/api/gold/indicators', params={'domain':'HCP_Inflation','limit':5})
-    assert indicators.status_code == 200 and indicators.json()['items']
+    assert indicators.status_code == 200, f"GET /api/gold/indicators: HTTP {indicators.status_code}: {indicators.text[:1200]}"
+    assert indicators.json()['items'], f"GET /api/gold/indicators returned no rows for HCP_Inflation; domains={domain_rows}"
     indicator = indicators.json()['items'][0]['indicator_key']
     observations = client.get('/api/gold/observations', params={'domain':'HCP_Inflation','limit':5})
-    assert observations.status_code == 200 and observations.json()['items']
+    assert observations.status_code == 200 and observations.json()['items'], f"GET /api/gold/observations: HTTP {observations.status_code}: {observations.text[:1200]}"
     series = client.get('/api/gold/timeseries', params={'domain':'HCP_Inflation','indicator':indicator,'limit':5})
     assert series.status_code == 200 and series.json()['items']
     sources = client.get('/api/gold/sources', params={'domain':'Construction','limit':5})
