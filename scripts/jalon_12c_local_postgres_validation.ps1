@@ -35,7 +35,7 @@ $pgCtl = Join-Path $pgBin 'pg_ctl.exe'
 $ready = $false
 $envNames = @('MEI_DB_HOST','MEI_DB_PORT','MEI_DB_NAME','MEI_DB_USER','MEI_DB_PASSWORD',
     'MEI_DB_ADMIN_USER','MEI_DB_ADMIN_PASSWORD','MEI_DB_READER_PASSWORD',
-    'MEI_DB_PIPELINE_USER','MEI_DB_PIPELINE_PASSWORD','PYTHONPATH','PGPASSWORD')
+    'MEI_DB_PIPELINE_USER','MEI_DB_PIPELINE_PASSWORD','PYTHONPATH','PGPASSWORD','PGCLIENTENCODING')
 $oldEnv = @{}
 foreach ($name in $envNames) { $oldEnv[$name] = [Environment]::GetEnvironmentVariable($name, 'Process') }
 
@@ -57,6 +57,7 @@ try {
     $env:MEI_DB_READER_PASSWORD = 'j12c-reader-local'
     $env:MEI_DB_PIPELINE_USER = 'mei_writer'; $env:MEI_DB_PIPELINE_PASSWORD = 'j12c-writer-local'
     $env:PYTHONPATH = "$repo;$(Join-Path $repo 'work\python-deps')"
+    $env:PGCLIENTENCODING = 'UTF8'
     & $python -m app.migrate
     if ($LASTEXITCODE -ne 0) { throw 'Les migrations Gold ont échoué.' }
 

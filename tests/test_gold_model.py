@@ -1,3 +1,5 @@
+from pathlib import Path
+
 from app.data_pipeline.gold import build_records, period, silver_inventory
 from app.data_pipeline.gold import build_financement_silver
 
@@ -61,6 +63,11 @@ def test_periods_keep_frequency_and_exact_dates():
     assert period("2022", "annual")[0] == "annual:2022"
     assert period("2020-Q2", "quarterly")[1:] == (__import__("datetime").date(2020, 4, 1), __import__("datetime").date(2020, 6, 30))
     assert period("2021-12-13", "daily")[0] == "daily:2021-12-13"
+
+
+def test_gold_schema_preserves_missing_sheet_as_nullable_source_metadata():
+    migration = Path("infrastructure/migrations/005_gold_optional_source_sheet.sql").read_text(encoding="utf-8")
+    assert "ALTER COLUMN sheet_name DROP NOT NULL" in migration
 
 
 def test_silver_is_inventory_only_with_full_audit_counts():

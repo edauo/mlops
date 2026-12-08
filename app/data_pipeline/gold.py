@@ -736,9 +736,17 @@ def write_local_catalog(facts: list[dict], dims: dict, inventory: list[dict]) ->
         for path in sorted(input_fingerprint_files) if path.exists()
     ).encode("utf-8")).hexdigest()
     (BUILD / "input_fingerprint.sha256").write_text(input_fingerprint + "\n", encoding="ascii")
+    schema_migrations = {
+        path.name: sha(path)
+        for path in sorted((ROOT / "infrastructure/migrations").glob("*.sql"))
+    }
+    schema_fingerprint = hashlib.sha256(json.dumps(
+        schema_migrations, sort_keys=True, separators=(",", ":")
+    ).encode("utf-8")).hexdigest()
     build_provenance = {
         "gold_builder_sha256": sha(ROOT / "app/data_pipeline/gold.py"),
-        "gold_schema_sha256": sha(ROOT / "infrastructure/migrations/004_gold.sql"),
+        "gold_schema_sha256": schema_fingerprint,
+        "gold_schema_migrations": schema_migrations,
         "dependency_lock_sha256": sha(ROOT / "requirements-win-py314.lock"),
         "python_version": sys.version.split()[0],
     }
