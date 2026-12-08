@@ -8,6 +8,8 @@ import json
 import math
 import re
 import shutil
+import gzip
+import io
 from calendar import monthrange
 from datetime import date, datetime, timezone
 from pathlib import Path
@@ -422,6 +424,166 @@ def build_records() -> tuple[list[dict], dict]:
                 f"native category, no aggregation; resource {row['resource_id']}"))
         facts[-1]["source_locator"] = f"{row['source_sheet']}!{row['source_cell']}"
 
+    # Jalon 12B: normalize certified specialist deliveries into the existing
+    # dimensional contract. Candidate status alone is insufficient: each row
+    # must have a data.gov.ma lineage, a matching local SHA-256, a source cell,
+    # a supported calendar period, a numeric finite value, and a declared unit.
+    # REVIEW rows are recorded in the certification register but never passed
+    # to add().
+    specialist_root = ROOT / "data/processed"
+    deliveries = [
+        ("market", specialist_root / "market_integration", "market"),
+        ("construction", specialist_root / "construction_integration" / "construction_gold_candidates.csv.gz", "construction"),
+        ("sector", specialist_root / "sector_integration", "sector"),
+        ("environment", specialist_root / "environment", "environment"),
+    ]
+    certification = []
+    verified_hashes = {}
+    new_fact_keys = set()
+    for family, location, _ in deliveries:
+        if family == "market":
+            candidate_files = sorted(location.glob("*/gold_candidates.csv"))
+        elif family == "construction":
+            candidate_files = [location]
+        elif family == "sector":
+            candidate_files = sorted(location.glob("*/gold_candidates.csv"))
+        else:
+            candidate_files = sorted(location.glob("*/gold_candidates.csv"))
+        for candidate_path in candidate_files:
+            sector_provenance = {}
+            if family == "sector":
+                manifest_path = candidate_path.with_name("provenance_manifest.csv")
+                if manifest_path.exists():
+                    sector_provenance = {r["resource_id"]: r for r in rows(manifest_path)}
+            opener = gzip.open if candidate_path.suffix == ".gz" else open
+            with opener(candidate_path, "rt", encoding="utf-8-sig", newline="") as stream:
+                for row_number, raw in enumerate(csv.DictReader(stream), start=2):
+                    status = raw.get("status") or raw.get("publication_status") or "CANDIDATE"
+                    reasons = []
+                    if status != "CANDIDATE":
+                        reasons.append("source_delivery_status_review_or_non_candidate")
+                    source_key_parts = (raw.get("source_key") or "").split(":", 1)
+                    resource_id = (raw.get("resource_id") or (source_key_parts[0] if source_key_parts else "")).strip()
+                    provenance = sector_provenance.get(resource_id, {})
+                    dataset_id = (raw.get("dataset_id") or provenance.get("dataset_id") or "").strip()
+                    source_file = (raw.get("source_file") or provenance.get("source_file") or "").replace("\\", "/")
+                    source_url = (raw.get("source_url") or provenance.get("source_url") or "").strip()
+                    digest = (raw.get("source_sha256") or raw.get("sha256") or provenance.get("source_sha256") or
+                              (source_key_parts[1] if len(source_key_parts) == 2 else "")).strip().lower()
+                    source_cell = (raw.get("source_cell") or raw.get("source_locator") or "").strip()
+                    label = (raw.get("indicator_label") or raw.get("indicator") or raw.get("indicator_code") or raw.get("indicator_key") or "").strip()
+                    indicator_code = (raw.get("indicator_code") or raw.get("indicator_key") or raw.get("indicator") or label).strip()
+                    unit = (raw.get("unit") or "").strip()
+                    raw_value = (raw.get("value") or "").strip()
+                    raw_period = (raw.get("period") or raw.get("period_key") or "").strip()
+                    frequency = (raw.get("frequency") or (raw_period.split(":", 1)[0] if ":" in raw_period else "annual")).strip().lower()
+                    if ":" in raw_period:
+                        raw_period = raw_period.split(":", 1)[1]
+                    if not resource_id or not dataset_id or not source_file or not source_url.startswith("https://data.gov.ma/"):
+                        reasons.append("missing_or_non_official_source_identity")
+                    if not re.fullmatch(r"[0-9a-f]{64}", digest):
+                        reasons.append("missing_sha256")
+                    if not source_cell or not label or not unit:
+                        reasons.append("missing_source_cell_indicator_or_unit")
+                    source_path = ROOT / source_file
+                    if source_path.exists() and digest and re.fullmatch(r"[0-9a-f]{64}", digest):
+                        if resource_id not in verified_hashes:
+                            verified_hashes[resource_id] = sha(source_path) == digest
+                        if not verified_hashes[resource_id]:
+                            reasons.append("raw_source_sha256_mismatch")
+                    else:
+                        reasons.append("raw_source_file_missing")
+                    try:
+                        numeric_value = float(raw_value)
+                        if not math.isfinite(numeric_value):
+                            raise ValueError
+                    except (TypeError, ValueError):
+                        numeric_value = None
+                        reasons.append("value_not_finite_numeric")
+                    try:
+                        pkey, _, _ = period(raw_period, frequency)
+                    except (ValueError, TypeError):
+                        pkey = ""
+                        reasons.append("period_or_frequency_not_supported")
+                    dimensions = {}
+                    try:
+                        dimensions = json.loads(raw.get("dimensions_json") or "{}")
+                    except (TypeError, json.JSONDecodeError):
+                        reasons.append("dimensions_json_invalid")
+                    if not isinstance(dimensions, dict):
+                        reasons.append("dimensions_json_not_object")
+                        dimensions = {}
+                    if family == "construction":
+                        for field in ("geography_level", "region", "agglomeration", "locality", "building_type",
+                                      "standing", "trade", "activity", "product", "variety", "weighting_scheme"):
+                            if raw.get(field):
+                                dimensions.setdefault(field, raw[field])
+                    # Market and Sector already emit native Gold dimension keys;
+                    # retain those values when they are not embedded in JSON.
+                    for native_key, dim_name in (("geography_key", "geography"),
+                                                 ("sector_key", "sector"),
+                                                 ("category_key", "category")):
+                        native_value = (raw.get(native_key) or "").strip()
+                        if native_value and native_value.casefold() not in {"null", "none"}:
+                            dimensions.setdefault(dim_name, native_value)
+                    if any("campaign" in str(v).casefold() or "/" in str(v) and str(k).casefold() in {"period", "campaign"} for k, v in dimensions.items()):
+                        reasons.append("non_calendar_or_ambiguous_period_dimension")
+                    decision = "ACCEPTED" if not reasons else ("REVIEW" if status == "REVIEW" else "REJECTED")
+                    certification.append({"family": family, "domain": raw.get("domain", ""), "candidate_file": candidate_path.relative_to(ROOT).as_posix(),
+                        "candidate_row": row_number, "resource_id": resource_id, "source_cell": source_cell,
+                        "indicator": label, "period": raw_period, "unit": unit, "value": raw_value,
+                        "source_status": status, "decision": decision, "reasons": ";".join(dict.fromkeys(reasons))})
+                    if decision != "ACCEPTED":
+                        continue
+                    domain = (raw.get("domain") or family).strip()
+                    geo = None
+                    sector = None
+                    category = None
+                    for key in ("geography", "region", "locality", "agglomeration", "province", "city"):
+                        if dimensions.get(key):
+                            geo = {"label": str(dimensions.pop(key)), "level": key, "scheme": raw.get("geography_scheme") or f"{domain}:source"}
+                            break
+                    for key in ("sector", "activity"):
+                        if dimensions.get(key):
+                            sector = {"label": str(dimensions.pop(key)), "scheme": raw.get("sector_scheme") or f"{domain}:source"}
+                            break
+                    if dimensions:
+                        category = {"label": json.dumps(dimensions, ensure_ascii=False, sort_keys=True),
+                                    "dimension_name": "source_dimensions", "scheme": f"{domain}:{resource_id}"}
+                    adapted = {"status": "CANDIDATE", "period": raw_period, "frequency": frequency,
+                        "resource_id": resource_id, "dataset_id": dataset_id, "source_url": source_url,
+                        "source_file": source_file, "source_sheet": raw.get("source_sheet") or "",
+                        "sha256": digest, "source_row": raw.get("source_row"), "indicator": indicator_code}
+                    src = source_record(adapted)
+                    source_by_key[src["source_key"]] = src
+                    measure = raw.get("measure_type") or "measure"
+                    aggregation = raw.get("aggregation") or "non_additive"
+                    add(adapted, label, domain, "specialist-adapted", numeric_value, unit, measure, aggregation,
+                        raw.get("source_row"), geography=geo, sector=sector, category=category,
+                        frequency=frequency, definition=raw.get("definition") or label)
+                    if facts:
+                        fact = facts[-1]
+                        fact["source_locator"] = source_cell
+                        # Keep parser-supplied provenance and measure semantics in the indicator dimension.
+                        indicators[fact["indicator_key"]]["measure_type"] = measure
+                        indicators[fact["indicator_key"]]["aggregation"] = aggregation
+                        new_fact_keys.add(fact["fact_key"])
+
+    if certification:
+        cert_path = specialist_root / "gold" / "certification_register.csv"
+        cert_path.parent.mkdir(parents=True, exist_ok=True)
+        with cert_path.open("w", encoding="utf-8", newline="") as stream:
+            writer = csv.DictWriter(stream, fieldnames=list(certification[0]))
+            writer.writeheader()
+            writer.writerows(certification)
+        docs_register = ROOT / "docs/jalon_12_consolidation/certification_register.csv.gz"
+        with docs_register.open("wb") as binary_stream:
+            with gzip.GzipFile(fileobj=binary_stream, mode="wb", mtime=0, compresslevel=9) as compressed:
+                with io.TextIOWrapper(compressed, encoding="utf-8", newline="", write_through=True) as stream:
+                    writer = csv.DictWriter(stream, fieldnames=list(certification[0]))
+                    writer.writeheader()
+                    writer.writerows(certification)
+
     metadata_sources = {}
     for source in source_by_key.values():
         metadata_sources[source["source_key"]] = source
@@ -429,7 +591,12 @@ def build_records() -> tuple[list[dict], dict]:
                    "geographies": list(geos.values()), "sectors": list(sectors.values()),
                    "categories": list(categories.values()), "periods": list(periods.values()),
                    "silver": metadata_sources,
-                   "financement_parser_report": financement_report,
+                    "financement_parser_report": financement_report,
+                    "specialist_certification": {"candidates_examined": len(certification),
+                        "accepted": sum(r["decision"] == "ACCEPTED" for r in certification),
+                        "rejected": sum(r["decision"] == "REJECTED" for r in certification),
+                        "review": sum(r["decision"] == "REVIEW" for r in certification),
+                        "new_fact_keys": len(new_fact_keys), "register": "data/processed/gold/certification_register.csv"},
                    "hcp_identity_checks": hcp_identity_checks,
                    "exclusions": [{"exclusion_key": f"hcp:{check['resource_id']}:{check['status'].lower()}",
                        "artifact": "lot1_hcp_candidate/20261204_174117",
@@ -522,6 +689,11 @@ def write_local_catalog(facts: list[dict], dims: dict, inventory: list[dict]) ->
         domain_coverage["Financement"]["specialist_sources"] = len(dims["financement_parser_report"]["sources"])
         domain_coverage["Financement"]["specialist_silver_rows"] = dims["financement_parser_report"]["rows"]
     source_keys = {item["source_key"] for item in dims["sources"]}
+    indicator_keys = {item["indicator_key"] for item in dims["indicators"]}
+    period_keys = {item["period_key"] for item in dims["periods"]}
+    geography_keys = {item["geography_key"] for item in dims["geographies"]}
+    sector_keys = {item["sector_key"] for item in dims["sectors"]}
+    category_keys = {item["category_key"] for item in dims["categories"]}
     duplicate_grains = len(facts) - len({(item["source_key"], item["grain_key"]) for item in facts})
     orphan_sources = sum(item["source_key"] not in source_keys for item in facts)
     grain_digest = hashlib.sha256("\n".join(sorted(item["fact_key"] for item in facts)).encode("utf-8")).hexdigest()
@@ -544,12 +716,32 @@ def write_local_catalog(facts: list[dict], dims: dict, inventory: list[dict]) ->
     input_fingerprint_files = [ROOT / row["path"] for row in raw_files]
     input_fingerprint_files += [ROOT / row["silver_path"].replace("\\", "/")
                                 for row in rows(AUDIT / "inventaire_feuilles.csv") if row.get("silver_path")]
+    # Fingerprint every delivered candidate and its parser-level lineage map so
+    # the integrated snapshot can be rebuilt from the exact specialist outputs.
+    for pattern in (
+        "data/processed/market_integration/**/gold_candidates.csv",
+        "data/processed/market_integration/**/gold_dimensions.json",
+        "data/processed/market_integration/**/sha256_manifest.csv",
+        "data/processed/sector_integration/**/gold_candidates.csv",
+        "data/processed/sector_integration/**/provenance_manifest.csv",
+        "data/processed/environment/**/gold_candidates.csv",
+        "data/processed/environment/**/manifest.json",
+        "data/processed/construction_integration/construction_gold_candidates.csv.gz",
+        "data/processed/construction_integration/provenance_manifest.jsonl",
+    ):
+        input_fingerprint_files.extend(ROOT.glob(pattern))
     input_fingerprint = hashlib.sha256("\n".join(
         f"{path.relative_to(ROOT).as_posix()}:{sha(path)}"
         for path in sorted(input_fingerprint_files) if path.exists()
     ).encode("utf-8")).hexdigest()
+    (BUILD / "input_fingerprint.sha256").write_text(input_fingerprint + "\n", encoding="ascii")
     validation = {"duplicate_grains": duplicate_grains, "orphan_sources": orphan_sources,
                   "review_published": review_published, "units_missing": sum(not row["unit"] for row in facts),
+                  "orphan_indicators": sum(row["indicator_key"] not in indicator_keys for row in facts),
+                  "orphan_periods": sum(row["period_key"] not in period_keys for row in facts),
+                  "orphan_geographies": sum(row["geography_key"] is not None and row["geography_key"] not in geography_keys for row in facts),
+                  "orphan_sectors": sum(row["sector_key"] is not None and row["sector_key"] not in sector_keys for row in facts),
+                  "orphan_categories": sum(row["category_key"] is not None and row["category_key"] not in category_keys for row in facts),
                   "fact_key_sha256": grain_digest}
     local_report = {
         "run_status": "local_build_complete_database_not_loaded",

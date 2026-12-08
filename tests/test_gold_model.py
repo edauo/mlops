@@ -4,7 +4,11 @@ from app.data_pipeline.gold import build_financement_silver
 
 def test_candidate_facts_have_unique_grain_and_source_lineage():
     facts, dims = build_records()
-    assert len(facts) == 365654
+    certification = dims["specialist_certification"]
+    assert certification["candidates_examined"] == 470107
+    assert certification["review"] == 2290
+    assert certification["accepted"] + certification["rejected"] + certification["review"] == certification["candidates_examined"]
+    assert len(facts) == 365654 + certification["accepted"]
     assert len({(row["source_key"], row["grain_key"]) for row in facts}) == len(facts)
     assert all(row["source_key"] in {s["source_key"] for s in dims["sources"]} for row in facts)
     assert all(row["source_locator"] and row["unit"] for row in facts)
@@ -16,8 +20,22 @@ def test_candidate_facts_have_unique_grain_and_source_lineage():
                and row["period_key"] == "annual:2006" for row in obi)
     assert {row["domain"] for row in facts} == {
         "CNSS", "CNSS_AMO", "CNSS_Prestations", "HCP_Chomage", "HCP_PIB", "HCP_Inflation",
-        "Finances_Publiques", "Financement"
+        "Finances_Publiques", "Financement", "Construction", "Consommation", "Entrepreneuriat",
+        "Agriculture", "Commerce_Exterieur", "Industrie", "Tourisme", "Assurances", "Demographie",
+        "Energie", "Numerique", "Transport_Logistique"
     }
+    assert not any(row["domain"] == "Education" for row in facts)
+    by_domain = {domain: sum(row["domain"] == domain for row in facts)
+                 for domain in {row["domain"] for row in facts}}
+    assert by_domain["Construction"] == 457568
+    assert {domain: by_domain[domain] for domain in (
+        "Consommation", "Entrepreneuriat", "Agriculture", "Commerce_Exterieur",
+        "Industrie", "Tourisme", "Assurances", "Demographie", "Energie",
+        "Numerique", "Transport_Logistique") } == {
+        "Consommation": 1542, "Entrepreneuriat": 2844, "Agriculture": 906,
+        "Commerce_Exterieur": 1954, "Industrie": 163, "Tourisme": 541,
+        "Assurances": 253, "Demographie": 13, "Energie": 566,
+        "Numerique": 1413, "Transport_Logistique": 54}
     assert sum(row["domain"].startswith("HCP_") for row in facts) == 352541
     assert sum(row["domain"] == "HCP_Chomage" for row in facts) == 6746
     assert sum(row["domain"] == "HCP_PIB" for row in facts) == 1951
