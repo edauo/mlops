@@ -15,6 +15,9 @@ if (Test-Path $repoPath) { throw "Le dépôt cible existe déjà : $repoPath. Ch
 New-Item -ItemType Directory -Path $InstallRoot -Force | Out-Null
 git clone (Join-Path $packageRoot 'git.bundle') $repoPath
 if ($LASTEXITCODE -ne 0) { throw 'Échec du clone depuis le bundle.' }
+git -C $repoPath config core.longpaths true
+git -C $repoPath checkout -B integration/j12-consolidation origin/integration/j12-consolidation
+if ($LASTEXITCODE -ne 0) { throw 'Impossible de sélectionner le commit commun de campagne.' }
 
 & $PythonLauncher -3.14 -m venv $venvPath
 if ($LASTEXITCODE -ne 0) { throw 'Python 3.14 est requis. Installer Python 3.14 x64 et réessayer.' }
