@@ -41,6 +41,6 @@ La priorité du projet devient la validation de la donnée Gold, le versionnemen
 | Audit de faisabilité ML et audit des composants MLOps | Jalon 13; aucun entraînement avant validation de la stratégie |
 | Assistant V2, Gemini/Qwen, RAG, fine-tuning, multi-agent, chat UI | Reporté; aucun travail d'optimisation pendant cette phase |
 
-Le script `scripts/jalon_12c_isolated_validation.ps1` crée un conteneur PostgreSQL jetable sur un port libre, sans arrêter ni modifier les conteneurs existants. Il applique les migrations, charge le Gold, appelle les sept endpoints Gold et supprime uniquement le conteneur créé par ce script. L'exécution locale se fait depuis la racine du worktree avec `.\scripts\jalon_12c_isolated_validation.ps1`.
+Le contrôle PostgreSQL local est dans `scripts/jalon_12c_local_postgres_validation.ps1`. Il crée un cluster PostgreSQL 17 temporaire dans `work/`, charge le snapshot DVC et appelle les endpoints Gold, puis arrête et supprime uniquement son cluster. La tentative depuis Work a été bloquée par la politique réseau loopback du sandbox (`Permission denied (10013)`); l'exécution reste à faire depuis PowerShell local avec `.\scripts\jalon_12c_local_postgres_validation.ps1`. L'ancien script Docker `scripts/jalon_12c_isolated_validation.ps1` reste également disponible.
 
 La branche reste `integration/j12-consolidation`. Ne pas fusionner ni appliquer ces changements à `master` sans autorisation.

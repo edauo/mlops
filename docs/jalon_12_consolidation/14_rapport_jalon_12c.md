@@ -18,16 +18,16 @@ Le builder émet `build_provenance.json` avec les empreintes SHA-256 du code bui
 
 ## PostgreSQL et endpoints
 
-L'accès Docker Engine depuis l'environnement Work échoue avec une erreur d'autorisation sur le named pipe Docker Desktop. Aucun conteneur existant ni base partagée n'a été modifié. Le script `scripts/jalon_12c_isolated_validation.ps1` est conçu pour une exécution PowerShell locale : il vérifie la branche et le chemin, crée un conteneur PostgreSQL éphémère à port libre, exécute la migration et le chargement, vérifie les endpoints Gold avec le client de test FastAPI puis supprime uniquement le conteneur qu'il a créé. Il ne redémarre aucun conteneur existant.
+L'accès Docker Engine depuis Work échoue car le moteur Docker Desktop n'est pas actif. Pour éviter de lancer Docker Desktop et d'éventuels redémarrages automatiques de conteneurs existants, une seconde procédure utilise directement PostgreSQL 17 installé localement. `scripts/jalon_12c_local_postgres_validation.ps1` crée un cluster temporaire sous `work/`, avec un port libre, charge le snapshot DVC par `psql`, contrôle les invariants en base et appelle les sept routes Gold FastAPI ainsi que `/health`. Elle arrête et supprime uniquement son cluster temporaire.
 
-Commande locale exacte, depuis le worktree :
+La tentative depuis Work a initialisé le cluster, mais l'ouverture du port loopback a été rejetée par le sandbox (`Permission denied (10013)`). Le script a nettoyé son cluster; aucun processus PostgreSQL, port d'écoute ni répertoire temporaire ne subsiste. Le chargement et les appels API ne sont donc pas déclarés réussis. À exécuter depuis un PowerShell local non restreint, depuis le worktree :
 
 ```powershell
 Set-Location 'C:\Users\mouad\Documents\ChatGPT\Projet mlops\work-integration'
-& '.\scripts\jalon_12c_isolated_validation.ps1'
+& '.\scripts\jalon_12c_local_postgres_validation.ps1'
 ```
 
-Le chargement PostgreSQL et le test d'intégration HTTP réel restent à exécuter localement tant que l'accès Docker Engine est bloqué dans Work. Le script vérifie les endpoints `/api/gold/summary`, `/api/gold/indicators`, `/api/gold/observations`, `/api/gold/coverage`, `/api/gold/domains`, `/api/gold/series` et `/api/gold/query` via FastAPI TestClient après chargement isolé.
+Le script alternatif `scripts/jalon_12c_isolated_validation.ps1` reste disponible pour Docker local. Le script PostgreSQL natif vérifie `/health`, `/api/gold/domains`, `/api/gold/indicators`, `/api/gold/observations`, `/api/gold/timeseries`, `/api/gold/sources`, `/api/gold/quality` et `/api/gold/compare` après chargement isolé.
 
 ## DVC et reconstruction
 
@@ -66,4 +66,4 @@ Le snapshot contient `input_fingerprint.sha256`, `build_provenance.json`, `build
 
 Les domaines, périodes, sources et séries détaillés sont dans `build_report.json` et le registre de certification. Le volume de faits n'implique pas autant d'observations indépendantes : plusieurs dimensions sont des catégories détaillées, et des séries sont courtes, clairsemées ou non comparables entre bases, fréquences et périmètres. Les indicateurs Gold ne doivent pas être agrégés sans tenir compte de leur nature (stock, flux, taux, indice) et de leurs règles d'additivité.
 
-Le Jalon 12C est finalisé au niveau fichier et tests locaux disponibles. La validation PostgreSQL isolée reste explicitement bloquée à l'exécution locale Docker; elle ne sera pas déclarée réussie avant l'exécution du script ci-dessus.
+Les validations du snapshot, DVC et des tests disponibles sont terminées. La vérification PostgreSQL/FastAPI reste le seul contrôle d'exécution en attente, car Work interdit l'écoute TCP locale; elle ne sera pas déclarée réussie avant la sortie du script ci-dessus depuis PowerShell local.
