@@ -1,0 +1,335 @@
+{
+  "domain": "gdp",
+  "target": "gdp_chain_volume_cvs",
+  "experiment": "beyond-numbers/gdp/gdp_chain_volume_cvs/quarterly/h1-4/feature-ml-gdp",
+  "git_commit": "472c7a3bc3e8e088ce456782b194e9841e5eb2ad",
+  "runner_commit": "457935195827a9c83c72132d6a9f8afcfd55462d",
+  "branch": "feature/ml-gdp",
+  "dvc_version": "e686e48f5bd3ffe029123eb48a7e03a2911b054fe14ae7a0ce0ac38e01b900fc",
+  "gold_sha256": "3a535e20e15f95e037bf643b5f3b0051fadf4f7ba4f278f42c66006ef0c7ca24",
+  "dataset_sha256": "2bd4bcad76d139c64eb22541594787605a6c8f234398a3e6b57ea321135ca345",
+  "machine_id": "MSI",
+  "protocol": "CPU, expanding-window rolling-origin validation; hyperparameters selected on validation folds; fixed final chronological holdout scored once; no random split.",
+  "no_final_promotion": "Pilot results do not establish a production champion; the held-out test is reported for diagnostic review only.",
+  "candidate_failures": [],
+  "results": [
+    {
+      "domain": "gdp",
+      "series_id": "ee592a7ba8e34070152f7ab9e21f2d1af677c86700fe02b37321a27e3789e36a",
+      "indicator": "Décomposition du PIB (CVS) aux prix de l'année precedente chainés (Trimestrielle Base 2014)",
+      "category": "Produit intérieur brut PIB",
+      "frequency": "quarterly",
+      "unit": "En millions de dhs",
+      "model": "naive",
+      "horizon": 1,
+      "best_params": {},
+      "validation_folds": 4,
+      "validation": {
+        "mae": 3306.5,
+        "rmse": 3306.5,
+        "mase": 0.2921596958527192
+      },
+      "test": {
+        "mae": 10074.0,
+        "rmse": 10074.0,
+        "mase": 0.885493216751674
+      },
+      "train_start": "2014Q1",
+      "train_end": "2024Q2",
+      "test_start": "2024Q3",
+      "test_end": "2024Q3",
+      "test_prediction": [
+        318457.0
+      ],
+      "test_actual": [
+        328531.0
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "gdp",
+      "series_id": "ee592a7ba8e34070152f7ab9e21f2d1af677c86700fe02b37321a27e3789e36a",
+      "indicator": "Décomposition du PIB (CVS) aux prix de l'année precedente chainés (Trimestrielle Base 2014)",
+      "category": "Produit intérieur brut PIB",
+      "frequency": "quarterly",
+      "unit": "En millions de dhs",
+      "model": "seasonal_naive",
+      "horizon": 1,
+      "best_params": {},
+      "validation_folds": 4,
+      "validation": {
+        "mae": 11881.0,
+        "rmse": 11881.0,
+        "mase": 1.0478002262273864
+      },
+      "test": {
+        "mae": 17230.0,
+        "rmse": 17230.0,
+        "mase": 1.5144975307356903
+      },
+      "train_start": "2014Q1",
+      "train_end": "2024Q2",
+      "test_start": "2024Q3",
+      "test_end": "2024Q3",
+      "test_prediction": [
+        311301.0
+      ],
+      "test_actual": [
+        328531.0
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "gdp",
+      "series_id": "ee592a7ba8e34070152f7ab9e21f2d1af677c86700fe02b37321a27e3789e36a",
+      "indicator": "Décomposition du PIB (CVS) aux prix de l'année precedente chainés (Trimestrielle Base 2014)",
+      "category": "Produit intérieur brut PIB",
+      "frequency": "quarterly",
+      "unit": "En millions de dhs",
+      "model": "ets",
+      "horizon": 1,
+      "best_params": {
+        "trend": "add",
+        "damped": false
+      },
+      "validation_folds": 4,
+      "validation": {
+        "mae": 2428.0522071614687,
+        "rmse": 2428.0522071614687,
+        "mase": 0.21447350930763012
+      },
+      "test": {
+        "mae": 8401.42438791378,
+        "rmse": 8401.42438791378,
+        "mase": 0.7384757103980283
+      },
+      "train_start": "2014Q1",
+      "train_end": "2024Q2",
+      "test_start": "2024Q3",
+      "test_end": "2024Q3",
+      "test_prediction": [
+        320129.5756120862
+      ],
+      "test_actual": [
+        328531.0
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "gdp",
+      "series_id": "ee592a7ba8e34070152f7ab9e21f2d1af677c86700fe02b37321a27e3789e36a",
+      "indicator": "Décomposition du PIB (CVS) aux prix de l'année precedente chainés (Trimestrielle Base 2014)",
+      "category": "Produit intérieur brut PIB",
+      "frequency": "quarterly",
+      "unit": "En millions de dhs",
+      "model": "sarima",
+      "horizon": 1,
+      "best_params": {
+        "order": [
+          0,
+          1,
+          1
+        ],
+        "seasonal_order": [
+          0,
+          1,
+          1,
+          4
+        ]
+      },
+      "validation_folds": 4,
+      "validation": {
+        "mae": 2160.6822772543674,
+        "rmse": 2160.6822772543674,
+        "mase": 0.1907632218818926
+      },
+      "test": {
+        "mae": 6325.413282144815,
+        "rmse": 6325.413282144815,
+        "mase": 0.5559966800168926
+      },
+      "train_start": "2014Q1",
+      "train_end": "2024Q2",
+      "test_start": "2024Q3",
+      "test_end": "2024Q3",
+      "test_prediction": [
+        322205.5867178552
+      ],
+      "test_actual": [
+        328531.0
+      ],
+      "validation_champion": true
+    },
+    {
+      "domain": "gdp",
+      "series_id": "ee592a7ba8e34070152f7ab9e21f2d1af677c86700fe02b37321a27e3789e36a",
+      "indicator": "Décomposition du PIB (CVS) aux prix de l'année precedente chainés (Trimestrielle Base 2014)",
+      "category": "Produit intérieur brut PIB",
+      "frequency": "quarterly",
+      "unit": "En millions de dhs",
+      "model": "naive",
+      "horizon": 4,
+      "best_params": {},
+      "validation_folds": 2,
+      "validation": {
+        "mae": 6495.75,
+        "rmse": 7043.387316492901,
+        "mase": 0.5647295940012851
+      },
+      "test": {
+        "mae": 14020.0,
+        "rmse": 14325.579063339814,
+        "mase": 1.2323421579172593
+      },
+      "train_start": "2014Q1",
+      "train_end": "2024Q2",
+      "test_start": "2024Q3",
+      "test_end": "2025Q2",
+      "test_prediction": [
+        318457.0,
+        318457.0,
+        318457.0,
+        318457.0
+      ],
+      "test_actual": [
+        328531.0,
+        332388.0,
+        332157.0,
+        336832.0
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "gdp",
+      "series_id": "ee592a7ba8e34070152f7ab9e21f2d1af677c86700fe02b37321a27e3789e36a",
+      "indicator": "Décomposition du PIB (CVS) aux prix de l'année precedente chainés (Trimestrielle Base 2014)",
+      "category": "Produit intérieur brut PIB",
+      "frequency": "quarterly",
+      "unit": "En millions de dhs",
+      "model": "seasonal_naive",
+      "horizon": 4,
+      "best_params": {},
+      "validation_folds": 2,
+      "validation": {
+        "mae": 9587.5,
+        "rmse": 9986.962285470107,
+        "mase": 0.8325647178114814
+      },
+      "test": {
+        "mae": 16638.25,
+        "rmse": 16686.7865016006,
+        "mase": 1.4624833743913581
+      },
+      "train_start": "2014Q1",
+      "train_end": "2024Q2",
+      "test_start": "2024Q3",
+      "test_end": "2025Q2",
+      "test_prediction": [
+        311301.0,
+        317357.0,
+        316240.0,
+        318457.0
+      ],
+      "test_actual": [
+        328531.0,
+        332388.0,
+        332157.0,
+        336832.0
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "gdp",
+      "series_id": "ee592a7ba8e34070152f7ab9e21f2d1af677c86700fe02b37321a27e3789e36a",
+      "indicator": "Décomposition du PIB (CVS) aux prix de l'année precedente chainés (Trimestrielle Base 2014)",
+      "category": "Produit intérieur brut PIB",
+      "frequency": "quarterly",
+      "unit": "En millions de dhs",
+      "model": "ets",
+      "horizon": 4,
+      "best_params": {
+        "trend": "add",
+        "damped": false
+      },
+      "validation_folds": 2,
+      "validation": {
+        "mae": 3008.1937239285326,
+        "rmse": 3259.7291028499403,
+        "mase": 0.2630057983281669
+      },
+      "test": {
+        "mae": 9796.440875331245,
+        "rmse": 9887.249985536551,
+        "mase": 0.8610960833248611
+      },
+      "train_start": "2014Q1",
+      "train_end": "2024Q2",
+      "test_start": "2024Q3",
+      "test_end": "2025Q2",
+      "test_prediction": [
+        320129.5756120862,
+        321830.2312871413,
+        323530.88696219627,
+        325231.54263725126
+      ],
+      "test_actual": [
+        328531.0,
+        332388.0,
+        332157.0,
+        336832.0
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "gdp",
+      "series_id": "ee592a7ba8e34070152f7ab9e21f2d1af677c86700fe02b37321a27e3789e36a",
+      "indicator": "Décomposition du PIB (CVS) aux prix de l'année precedente chainés (Trimestrielle Base 2014)",
+      "category": "Produit intérieur brut PIB",
+      "frequency": "quarterly",
+      "unit": "En millions de dhs",
+      "model": "sarima",
+      "horizon": 4,
+      "best_params": {
+        "order": [
+          1,
+          0,
+          0
+        ],
+        "seasonal_order": [
+          1,
+          0,
+          0,
+          4
+        ]
+      },
+      "validation_folds": 2,
+      "validation": {
+        "mae": 2920.5203389675153,
+        "rmse": 3164.3366871797534,
+        "mase": 0.25530811221257677
+      },
+      "test": {
+        "mae": 10398.134276973986,
+        "rmse": 10505.50098158555,
+        "mase": 0.9139842534379132
+      },
+      "train_start": "2014Q1",
+      "train_end": "2024Q2",
+      "test_start": "2024Q3",
+      "test_end": "2025Q2",
+      "test_prediction": [
+        319783.1882723678,
+        320619.31589938054,
+        323091.4449800604,
+        324821.5137402953
+      ],
+      "test_actual": [
+        328531.0,
+        332388.0,
+        332157.0,
+        336832.0
+      ],
+      "validation_champion": true
+    }
+  ]
+}
