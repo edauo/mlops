@@ -24,8 +24,10 @@
   ],
   "gold_sha256": "3a535e20e15f95e037bf643b5f3b0051fadf4f7ba4f278f42c66006ef0c7ca24",
   "dataset_sha256": "8a1c93031ed994e65955430f54bd36e4910cc37dc286f91237ec444b1160222a",
-  "git_commit": "9d1377a6886c75b3f35ad69886f3fabebac60a43",
+  "dvc_version": "3.67.1",
+  "dvc_pointer_sha256": "73fee9c757b1cee0210b505fb91cfd1d7299fefb5debfc80e92440af98ccf66c",
+  "git_commit": "ce1981abc3292dd83347c1592cdc9f493ba10758",
   "branch": "feature/ml-regions",
-  "runner_commit": "457935195827a9c83c72132d6a9f8afcfd55462d",
+  "runner_commit": "8e3c06380a62fc9e07f3277a3e3f278827ec0ed7",
   "methodology": "No PCA or clustering fitted because the selected regional features fail the semantic unit gate; no labels or conclusions fabricated."
 }
