@@ -36,7 +36,13 @@ Depuis PowerShell sur machine 2, exporter branches, rapports, modèles, datasets
 .\scripts\export_machine2_results.ps1 -InstallRoot "$env:USERPROFILE\Beyond-Numbers-ML"
 ```
 
-Copier le dossier `Beyond-Numbers-ML-Return` vers machine 1 et vérifier son `manifest.sha256` ainsi que `machine2-branches.bundle`. Fetcher les branches depuis le bundle dans le dépôt commun; intégrer chaque branche par revue et tests isolés. Les artefacts MLflow sont exportés dossier par dossier; importer les runs/artefacts dans un nouveau store ou les conserver séparés. Ne jamais fusionner les fichiers SQLite MLflow.
+Copier le dossier `Beyond-Numbers-ML-Return` vers machine 1, puis vérifier ses empreintes et son bundle :
+
+```powershell
+.\verify_machine2_return.ps1 -ReturnRoot 'D:\Beyond-Numbers-ML-Return'
+```
+
+Fetcher les branches depuis le bundle dans le dépôt commun; intégrer chaque branche par revue et tests isolés. Les artefacts MLflow sont exportés dossier par dossier; importer les runs/artefacts dans un nouveau store ou les conserver séparés. Ne jamais fusionner les fichiers SQLite MLflow.
 
 ## Contenu exclu
 
