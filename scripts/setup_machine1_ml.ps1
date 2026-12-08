@@ -55,11 +55,14 @@ foreach ($task in $tasks) {
     }
     $workRoot = Join-Path $task.Path "work\$($task.Name)"
     $cachePath = Join-Path $workRoot 'dvc-cache'
+    $siteCachePath = Join-Path $workRoot 'dvc-site-cache'
     $remoteCache = Join-Path $workRoot 'mlflow'
     $artifacts = Join-Path $workRoot 'artifacts'
-    New-Item -ItemType Directory -Path $cachePath,$remoteCache,$artifacts -Force | Out-Null
+    New-Item -ItemType Directory -Path $cachePath,$siteCachePath,$remoteCache,$artifacts -Force | Out-Null
+    $previousDvcSiteCache = $env:DVC_SITE_CACHE_DIR
     Push-Location $task.Path
     try {
+        $env:DVC_SITE_CACHE_DIR = $siteCachePath
         & $dvc remote add --local --force transfer $remotePath
         if ($LASTEXITCODE -ne 0) { throw "Could not configure DVC transfer remote for $($task.Name)." }
         & $dvc cache dir $cachePath --local
@@ -74,6 +77,10 @@ foreach ($task in $tasks) {
         & $dvc status data/mlops/gold_snapshot.dvc
         if ($LASTEXITCODE -ne 0) { throw "DVC status failed for $($task.Name)." }
         Write-Host "$($task.Name): Git and Gold checks passed ($hash)"
-    } finally { Pop-Location }
+    } finally {
+        Pop-Location
+        if ($null -eq $previousDvcSiteCache) { Remove-Item Env:DVC_SITE_CACHE_DIR -ErrorAction SilentlyContinue }
+        else { $env:DVC_SITE_CACHE_DIR = $previousDvcSiteCache }
+    }
 }
 Write-Host "Single-machine environment and seven worktrees are ready. Python: $python"
