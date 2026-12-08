@@ -12,6 +12,7 @@ import warnings
 from pathlib import Path
 
 import mlflow
+import dvc
 import numpy as np
 from mlflow.tracking import MlflowClient
 from sklearn.ensemble import IsolationForest
@@ -28,12 +29,17 @@ def git_value(root: Path, *args: str) -> str:
     return subprocess.check_output(["git", *args], cwd=root, text=True).strip()
 
 
+def dvc_pointer_sha256(worktree: Path, domain: str) -> str:
+    pointer = worktree / "data" / "ml" / domain / "pilot.dvc"
+    return hashlib.sha256(pointer.read_bytes()).hexdigest()
+
+
 def mlflow_setup(worktree: Path, experiment: str) -> None:
     task_dir = worktree / "work" / f"ml-{worktree.name.removeprefix('work-ml-')}"
     directory = task_dir / "mlflow"
     directory.mkdir(parents=True, exist_ok=True)
-    tracking_uri = f"sqlite:///{(directory / 'pilot_verified.sqlite3').resolve().as_posix()}"
-    artifact_root = task_dir / "artifacts" / "mlflow" / "verified"
+    tracking_uri = f"sqlite:///{(directory / 'pilot_final.sqlite3').resolve().as_posix()}"
+    artifact_root = task_dir / "artifacts" / "mlflow" / "final"
     artifact_root.mkdir(parents=True, exist_ok=True)
     client = MlflowClient(tracking_uri=tracking_uri)
     if client.get_experiment_by_name(experiment) is None:
@@ -48,6 +54,7 @@ def run_regions(workspace: Path, runner_commit: str) -> dict[str, object]:
     sample_rows = rows(sample)
     branch = git_value(worktree, "branch", "--show-current")
     commit = git_value(worktree, "rev-parse", "HEAD")
+    pointer_hash = dvc_pointer_sha256(worktree, "regions")
     units: dict[str, set[str]] = {}
     regions: set[str] = set()
     indicators: set[str] = set()
@@ -74,6 +81,8 @@ def run_regions(workspace: Path, runner_commit: str) -> dict[str, object]:
         "reasons": reasons,
         "gold_sha256": sample_rows[0]["gold_sha256"] if sample_rows else None,
         "dataset_sha256": hashlib.sha256(sample.read_bytes()).hexdigest(),
+        "dvc_version": dvc.__version__,
+        "dvc_pointer_sha256": pointer_hash,
         "git_commit": commit,
         "branch": branch,
         "runner_commit": runner_commit,
@@ -84,7 +93,7 @@ def run_regions(workspace: Path, runner_commit: str) -> dict[str, object]:
     (output / "regional_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     mlflow_setup(worktree, f"beyond-numbers/regions/cnss-regional-profile/annual/2022/{branch.replace('/', '-')}" )
     with mlflow.start_run(run_name="pilot-region-semantic-gate"):
-        mlflow.log_params({"git_commit": commit, "runner_commit": runner_commit, "branch": branch, "dataset_sha256": report["dataset_sha256"], "regions": len(regions), "indicator_count": len(indicators), "seed": 20261208})
+        mlflow.log_params({"git_commit": commit, "runner_commit": runner_commit, "branch": branch, "dataset_sha256": report["dataset_sha256"], "dvc_version": dvc.__version__, "dvc_pointer_sha256": pointer_hash, "regions": len(regions), "indicator_count": len(indicators), "seed": 20261208})
         mlflow.set_tags({"pilot": "true", "status": report["status"], "promotion": "blocked"})
         mlflow.log_dict(report, "regional_report.json")
     return {"domain": "regions", "status": report["status"], "regions": len(regions), "indicators": len(indicators), "reasons": reasons, "report": str(output / "regional_report.json")}
@@ -108,6 +117,7 @@ def run_anomalies(workspace: Path, runner_commit: str) -> dict[str, object]:
     branch = git_value(worktree, "branch", "--show-current")
     commit = git_value(worktree, "rev-parse", "HEAD")
     dataset_hash = hashlib.sha256(sample.read_bytes()).hexdigest()
+    pointer_hash = dvc_pointer_sha256(worktree, "anomalies")
     grouped: dict[str, list[dict[str, str]]] = {}
     for row in sample_rows:
         grouped.setdefault(row["series_id"], []).append(row)
@@ -199,6 +209,8 @@ def run_anomalies(workspace: Path, runner_commit: str) -> dict[str, object]:
         "runner_commit": runner_commit,
         "gold_sha256": sample_rows[0]["gold_sha256"] if sample_rows else None,
         "dataset_sha256": dataset_hash,
+        "dvc_version": dvc.__version__,
+        "dvc_pointer_sha256": pointer_hash,
         "seed": 20261208,
         "protocol": "Rolling MAD/z-score use past-only windows; Isolation Forest is fitted on first 80% and scored on the last 20%; robust STL is retrospective.",
         "limits": ["No anomaly labels exist; precision, recall, F1 and supervised claims are not calculated.", "All candidate alerts require human review for real shocks, publication changes and methodology breaks.", "Scores are exploratory and are not a promotion metric."],
@@ -216,7 +228,7 @@ def run_anomalies(workspace: Path, runner_commit: str) -> dict[str, object]:
     mlflow_setup(worktree, f"beyond-numbers/anomalies/unlabeled-timeseries/mixed/{branch.replace('/', '-')}" )
     for result in series_results:
         with mlflow.start_run(run_name=f"pilot-anomaly-{str(result['series_id'])[:10]}"):
-            mlflow.log_params({"series_id": result["series_id"], "git_commit": commit, "runner_commit": runner_commit, "branch": branch, "dataset_sha256": dataset_hash, "seed": 20261208, "window": result.get("window", 0)})
+            mlflow.log_params({"series_id": result["series_id"], "git_commit": commit, "runner_commit": runner_commit, "branch": branch, "dataset_sha256": dataset_hash, "dvc_version": dvc.__version__, "dvc_pointer_sha256": pointer_hash, "seed": 20261208, "window": result.get("window", 0)})
             mlflow.set_tags({"pilot": "true", "labels": "none", "promotion": "not_applicable"})
             mlflow.log_metrics({key: float(result[key]) for key in ("mad_alerts", "rolling_z_alerts", "stl_alerts_retrospective", "isolation_forest_test_alerts") if key in result})
             mlflow.log_dict(result, "series_assessment.json")

@@ -12,6 +12,7 @@ import warnings
 from pathlib import Path
 
 import mlflow
+import dvc
 import numpy as np
 from mlflow.tracking import MlflowClient
 from sklearn.linear_model import Ridge
@@ -134,7 +135,7 @@ def load_series(rows: list[dict[str, str]], domain: str) -> dict[str, tuple[dict
     return result
 
 
-def dvc_version(worktree: Path) -> str:
+def dvc_pointer_sha256(worktree: Path) -> str:
     dvc_file = worktree / "data" / "ml" / worktree.name.removeprefix("work-ml-") / "pilot.dvc"
     if not dvc_file.exists():
         return "missing"
@@ -157,9 +158,9 @@ def run_domain(workspace: Path, domain: str) -> dict[str, object]:
 
     mlflow_dir = worktree / "work" / f"ml-{domain}" / "mlflow"
     mlflow_dir.mkdir(parents=True, exist_ok=True)
-    db = (mlflow_dir / "pilot_verified.sqlite3").resolve().as_posix()
+    db = (mlflow_dir / "pilot_final.sqlite3").resolve().as_posix()
     tracking_uri = f"sqlite:///{db}"
-    artifact_root = worktree / "work" / f"ml-{domain}" / "artifacts" / "mlflow" / "verified"
+    artifact_root = worktree / "work" / f"ml-{domain}" / "artifacts" / "mlflow" / "final"
     artifact_root.mkdir(parents=True, exist_ok=True)
     client = MlflowClient(tracking_uri=tracking_uri)
     if client.get_experiment_by_name(experiment_name) is None:
@@ -237,7 +238,8 @@ def run_domain(workspace: Path, domain: str) -> dict[str, object]:
                     mlflow.log_params({
                         "domain": domain, "target": cfg["target"], "series_id": sid,
                         "model": model_name, "horizon": horizon, "season": season,
-                        "git_commit": commit, "branch": branch, "dvc_version": dvc_version(worktree),
+                        "git_commit": commit, "branch": branch, "dvc_version": dvc.__version__,
+                        "dvc_pointer_sha256": dvc_pointer_sha256(worktree),
                         "runner_commit": runner_commit,
                         "dataset_sha256": dataset_hash, "seed": 20261208,
                         "machine_id": machine, "train_period_start": item["train_start"],
@@ -266,7 +268,8 @@ def run_domain(workspace: Path, domain: str) -> dict[str, object]:
         "git_commit": commit,
         "runner_commit": runner_commit,
         "branch": branch,
-        "dvc_version": dvc_version(worktree),
+        "dvc_version": dvc.__version__,
+        "dvc_pointer_sha256": dvc_pointer_sha256(worktree),
         "gold_sha256": rows[0]["gold_sha256"],
         "dataset_sha256": dataset_hash,
         "machine_id": machine,
