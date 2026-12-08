@@ -1,0 +1,2485 @@
+{
+  "domain": "inflation",
+  "target": "cpi_yoy",
+  "experiment": "beyond-numbers/inflation/cpi_yoy/monthly/h1-3-6/feature-ml-inflation",
+  "git_commit": "9d15965bba6e47bb989a502ca21c557be35f3b10",
+  "runner_commit": "457935195827a9c83c72132d6a9f8afcfd55462d",
+  "branch": "feature/ml-inflation",
+  "dvc_version": "e24be533b3a01d8827ec88bfa8b6cf2b487b671086f310ee307c6f93e5cb13c5",
+  "gold_sha256": "3a535e20e15f95e037bf643b5f3b0051fadf4f7ba4f278f42c66006ef0c7ca24",
+  "dataset_sha256": "dd98bd96882fd4670df5339dae0c0c69b32f45d17ea9e20397b5cfb77957c9bb",
+  "machine_id": "MSI",
+  "protocol": "CPU, expanding-window rolling-origin validation; hyperparameters selected on validation folds; fixed final chronological holdout scored once; no random split.",
+  "no_final_promotion": "Pilot results do not establish a production champion; the held-out test is reported for diagnostic review only.",
+  "candidate_failures": [
+    {
+      "series_id": "a73af9dfb6a3e506d2247f8c2484651f046dc150f088fedf21cba604453b70fd",
+      "model": "sarima",
+      "horizon": 1,
+      "origin": "2025-08",
+      "params": {
+        "order": [
+          1,
+          0,
+          0
+        ],
+        "seasonal_order": [
+          1,
+          0,
+          0,
+          12
+        ]
+      },
+      "error": "SARIMA optimizer did not converge; candidate excluded"
+    },
+    {
+      "series_id": "aa1fc62fe44983cccb2c2920801381a7d273d9f5760df7859b71ef44d47c0415",
+      "model": "sarima",
+      "horizon": 3,
+      "origin": "2025-09",
+      "params": {
+        "order": [
+          1,
+          0,
+          0
+        ],
+        "seasonal_order": [
+          1,
+          0,
+          0,
+          12
+        ]
+      },
+      "error": "SARIMA optimizer did not converge; candidate excluded"
+    }
+  ],
+  "results": [
+    {
+      "domain": "inflation",
+      "series_id": "37defcf8fdc347382a94deb362a55eaea9ce0186dd5d332cc0a87f4f14a799b3",
+      "indicator": "Indice des prix à la consommation (Mensuel) (Base 100 2017)",
+      "category": "Marrakech | (GR) GENERAL",
+      "frequency": "monthly",
+      "unit": "% YoY",
+      "model": "naive",
+      "horizon": 1,
+      "best_params": {},
+      "validation_folds": 4,
+      "validation": {
+        "mae": 0.34827015166518094,
+        "rmse": 0.34827015166518094,
+        "mase": 0.10907367040835632
+      },
+      "test": {
+        "mae": 0.16366612111292644,
+        "rmse": 0.16366612111292644,
+        "mase": 0.0514587528575935
+      },
+      "train_start": "2018-01",
+      "train_end": "2025-08",
+      "test_start": "2025-09",
+      "test_end": "2025-09",
+      "test_prediction": [
+        -0.40916530278232166
+      ],
+      "test_actual": [
+        -0.24549918166939522
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "inflation",
+      "series_id": "37defcf8fdc347382a94deb362a55eaea9ce0186dd5d332cc0a87f4f14a799b3",
+      "indicator": "Indice des prix à la consommation (Mensuel) (Base 100 2017)",
+      "category": "Marrakech | (GR) GENERAL",
+      "frequency": "monthly",
+      "unit": "% YoY",
+      "model": "seasonal_naive",
+      "horizon": 1,
+      "best_params": {},
+      "validation_folds": 4,
+      "validation": {
+        "mae": 2.534272298883919,
+        "rmse": 2.534272298883919,
+        "mase": 0.7942755822138687
+      },
+      "test": {
+        "mae": 1.153839396368006,
+        "rmse": 1.153839396368006,
+        "mase": 0.3627820830071998
+      },
+      "train_start": "2018-01",
+      "train_end": "2025-08",
+      "test_start": "2025-09",
+      "test_end": "2025-09",
+      "test_prediction": [
+        0.9083402146986108
+      ],
+      "test_actual": [
+        -0.24549918166939522
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "inflation",
+      "series_id": "37defcf8fdc347382a94deb362a55eaea9ce0186dd5d332cc0a87f4f14a799b3",
+      "indicator": "Indice des prix à la consommation (Mensuel) (Base 100 2017)",
+      "category": "Marrakech | (GR) GENERAL",
+      "frequency": "monthly",
+      "unit": "% YoY",
+      "model": "ets",
+      "horizon": 1,
+      "best_params": {
+        "trend": "add",
+        "damped": true
+      },
+      "validation_folds": 4,
+      "validation": {
+        "mae": 0.32297097678662656,
+        "rmse": 0.32297097678662656,
+        "mase": 0.10119729371956025
+      },
+      "test": {
+        "mae": 0.17484612588239318,
+        "rmse": 0.17484612588239318,
+        "mase": 0.05497389147312746
+      },
+      "train_start": "2018-01",
+      "train_end": "2025-08",
+      "test_start": "2025-09",
+      "test_end": "2025-09",
+      "test_prediction": [
+        -0.4203453075517884
+      ],
+      "test_actual": [
+        -0.24549918166939522
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "inflation",
+      "series_id": "37defcf8fdc347382a94deb362a55eaea9ce0186dd5d332cc0a87f4f14a799b3",
+      "indicator": "Indice des prix à la consommation (Mensuel) (Base 100 2017)",
+      "category": "Marrakech | (GR) GENERAL",
+      "frequency": "monthly",
+      "unit": "% YoY",
+      "model": "sarima",
+      "horizon": 1,
+      "best_params": {
+        "order": [
+          1,
+          0,
+          0
+        ],
+        "seasonal_order": [
+          1,
+          0,
+          0,
+          12
+        ]
+      },
+      "validation_folds": 4,
+      "validation": {
+        "mae": 0.06987648850793883,
+        "rmse": 0.06987648850793883,
+        "mase": 0.021803864297062853
+      },
+      "test": {
+        "mae": 0.5167012392574905,
+        "rmse": 0.5167012392574905,
+        "mase": 0.16245757638392208
+      },
+      "train_start": "2018-01",
+      "train_end": "2025-08",
+      "test_start": "2025-09",
+      "test_end": "2025-09",
+      "test_prediction": [
+        0.27120205758809524
+      ],
+      "test_actual": [
+        -0.24549918166939522
+      ],
+      "validation_champion": true
+    },
+    {
+      "domain": "inflation",
+      "series_id": "37defcf8fdc347382a94deb362a55eaea9ce0186dd5d332cc0a87f4f14a799b3",
+      "indicator": "Indice des prix à la consommation (Mensuel) (Base 100 2017)",
+      "category": "Marrakech | (GR) GENERAL",
+      "frequency": "monthly",
+      "unit": "% YoY",
+      "model": "ridge",
+      "horizon": 1,
+      "best_params": {
+        "lags": 12,
+        "alpha": 10.0
+      },
+      "validation_folds": 4,
+      "validation": {
+        "mae": 0.4509228080482827,
+        "rmse": 0.4509228080482827,
+        "mase": 0.1413846277491569
+      },
+      "test": {
+        "mae": 0.474513625332911,
+        "rmse": 0.474513625332911,
+        "mase": 0.1491932429724972
+      },
+      "train_start": "2018-01",
+      "train_end": "2025-08",
+      "test_start": "2025-09",
+      "test_end": "2025-09",
+      "test_prediction": [
+        0.2290144436635158
+      ],
+      "test_actual": [
+        -0.24549918166939522
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "inflation",
+      "series_id": "37defcf8fdc347382a94deb362a55eaea9ce0186dd5d332cc0a87f4f14a799b3",
+      "indicator": "Indice des prix à la consommation (Mensuel) (Base 100 2017)",
+      "category": "Marrakech | (GR) GENERAL",
+      "frequency": "monthly",
+      "unit": "% YoY",
+      "model": "naive",
+      "horizon": 3,
+      "best_params": {},
+      "validation_folds": 4,
+      "validation": {
+        "mae": 1.344247105954006,
+        "rmse": 1.4073728609011815,
+        "mase": 0.407424851491383
+      },
+      "test": {
+        "mae": 0.10703665851080994,
+        "rmse": 0.11428300300790022,
+        "mase": 0.033653714767334204
+      },
+      "train_start": "2018-01",
+      "train_end": "2025-08",
+      "test_start": "2025-09",
+      "test_end": "2025-11",
+      "test_prediction": [
+        -0.40916530278232166,
+        -0.40916530278232166,
+        -0.40916530278232166
+      ],
+      "test_actual": [
+        -0.24549918166939522,
+        -0.3297609233305798,
+        -0.3311258278145601
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "inflation",
+      "series_id": "37defcf8fdc347382a94deb362a55eaea9ce0186dd5d332cc0a87f4f14a799b3",
+      "indicator": "Indice des prix à la consommation (Mensuel) (Base 100 2017)",
+      "category": "Marrakech | (GR) GENERAL",
+      "frequency": "monthly",
+      "unit": "% YoY",
+      "model": "seasonal_naive",
+      "horizon": 3,
+      "best_params": {},
+      "validation_folds": 4,
+      "validation": {
+        "mae": 2.54360308547985,
+        "rmse": 2.70477221296874,
+        "mase": 0.77712047781249
+      },
+      "test": {
+        "mae": 0.9094752394152769,
+        "rmse": 0.9315045515785556,
+        "mase": 0.28595082022430285
+      },
+      "train_start": "2018-01",
+      "train_end": "2025-08",
+      "test_start": "2025-09",
+      "test_end": "2025-11",
+      "test_prediction": [
+        0.9083402146986108,
+        0.3308519437551727,
+        0.5828476269775118
+      ],
+      "test_actual": [
+        -0.24549918166939522,
+        -0.3297609233305798,
+        -0.3311258278145601
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "inflation",
+      "series_id": "37defcf8fdc347382a94deb362a55eaea9ce0186dd5d332cc0a87f4f14a799b3",
+      "indicator": "Indice des prix à la consommation (Mensuel) (Base 100 2017)",
+      "category": "Marrakech | (GR) GENERAL",
+      "frequency": "monthly",
+      "unit": "% YoY",
+      "model": "ets",
+      "horizon": 3,
+      "best_params": {
+        "trend": null,
+        "damped": false
+      },
+      "validation_folds": 4,
+      "validation": {
+        "mae": 1.3442471068915776,
+        "rmse": 1.4073728616844934,
+        "mase": 0.4074248517796166
+      },
+      "test": {
+        "mae": 0.10703665731950394,
+        "rmse": 0.11428300189213138,
+        "mase": 0.033653714392772135
+      },
+      "train_start": "2018-01",
+      "train_end": "2025-08",
+      "test_start": "2025-09",
+      "test_end": "2025-11",
+      "test_prediction": [
+        -0.40916530159101566,
+        -0.40916530159101566,
+        -0.40916530159101566
+      ],
+      "test_actual": [
+        -0.24549918166939522,
+        -0.3297609233305798,
+        -0.3311258278145601
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "inflation",
+      "series_id": "37defcf8fdc347382a94deb362a55eaea9ce0186dd5d332cc0a87f4f14a799b3",
+      "indicator": "Indice des prix à la consommation (Mensuel) (Base 100 2017)",
+      "category": "Marrakech | (GR) GENERAL",
+      "frequency": "monthly",
+      "unit": "% YoY",
+      "model": "sarima",
+      "horizon": 3,
+      "best_params": {
+        "order": [
+          1,
+          0,
+          0
+        ],
+        "seasonal_order": [
+          1,
+          0,
+          0,
+          12
+        ]
+      },
+      "validation_folds": 4,
+      "validation": {
+        "mae": 1.0136446681086309,
+        "rmse": 1.0635464400095878,
+        "mase": 0.307223984560911
+      },
+      "test": {
+        "mae": 0.702438126959632,
+        "rmse": 0.7162624595410383,
+        "mase": 0.22085566473483015
+      },
+      "train_start": "2018-01",
+      "train_end": "2025-08",
+      "test_start": "2025-09",
+      "test_end": "2025-11",
+      "test_prediction": [
+        0.27120205758809524,
+        0.525087561472484,
+        0.40463882900378173
+      ],
+      "test_actual": [
+        -0.24549918166939522,
+        -0.3297609233305798,
+        -0.3311258278145601
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "inflation",
+      "series_id": "37defcf8fdc347382a94deb362a55eaea9ce0186dd5d332cc0a87f4f14a799b3",
+      "indicator": "Indice des prix à la consommation (Mensuel) (Base 100 2017)",
+      "category": "Marrakech | (GR) GENERAL",
+      "frequency": "monthly",
+      "unit": "% YoY",
+      "model": "ridge",
+      "horizon": 3,
+      "best_params": {
+        "lags": 12,
+        "alpha": 10.0
+      },
+      "validation_folds": 4,
+      "validation": {
+        "mae": 0.9317266235902427,
+        "rmse": 0.9805158316724849,
+        "mase": 0.2846381208318779
+      },
+      "test": {
+        "mae": 0.5938477132551637,
+        "rmse": 0.6022979549487395,
+        "mase": 0.18671342916692965
+      },
+      "train_start": "2018-01",
+      "train_end": "2025-08",
+      "test_start": "2025-09",
+      "test_end": "2025-11",
+      "test_prediction": [
+        0.2290144436635158,
+        0.3906949392724079,
+        0.2554478240150323
+      ],
+      "test_actual": [
+        -0.24549918166939522,
+        -0.3297609233305798,
+        -0.3311258278145601
+      ],
+      "validation_champion": true
+    },
+    {
+      "domain": "inflation",
+      "series_id": "37defcf8fdc347382a94deb362a55eaea9ce0186dd5d332cc0a87f4f14a799b3",
+      "indicator": "Indice des prix à la consommation (Mensuel) (Base 100 2017)",
+      "category": "Marrakech | (GR) GENERAL",
+      "frequency": "monthly",
+      "unit": "% YoY",
+      "model": "naive",
+      "horizon": 6,
+      "best_params": {},
+      "validation_folds": 4,
+      "validation": {
+        "mae": 1.7535306942095352,
+        "rmse": 2.0600495100312797,
+        "mase": 0.5684714639282998
+      },
+      "test": {
+        "mae": 0.2329160317397938,
+        "rmse": 0.30236887544915114,
+        "mase": 0.07323182361974379
+      },
+      "train_start": "2018-01",
+      "train_end": "2025-08",
+      "test_start": "2025-09",
+      "test_end": "2026-02",
+      "test_prediction": [
+        -0.40916530278232166,
+        -0.40916530278232166,
+        -0.40916530278232166,
+        -0.40916530278232166,
+        -0.40916530278232166,
+        -0.40916530278232166
+      ],
+      "test_actual": [
+        -0.24549918166939522,
+        -0.3297609233305798,
+        -0.3311258278145601,
+        -0.4971002485501308,
+        -0.9844134536505345,
+        -0.8223684210526327
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "inflation",
+      "series_id": "37defcf8fdc347382a94deb362a55eaea9ce0186dd5d332cc0a87f4f14a799b3",
+      "indicator": "Indice des prix à la consommation (Mensuel) (Base 100 2017)",
+      "category": "Marrakech | (GR) GENERAL",
+      "frequency": "monthly",
+      "unit": "% YoY",
+      "model": "seasonal_naive",
+      "horizon": 6,
+      "best_params": {},
+      "validation_folds": 4,
+      "validation": {
+        "mae": 4.065776696633635,
+        "rmse": 4.618479272936159,
+        "mase": 1.3402696904655833
+      },
+      "test": {
+        "mae": 1.7056259091535075,
+        "rmse": 1.9890894756660968,
+        "mase": 0.536270924793772
+      },
+      "train_start": "2018-01",
+      "train_end": "2025-08",
+      "test_start": "2025-09",
+      "test_end": "2026-02",
+      "test_prediction": [
+        0.9083402146986108,
+        0.3308519437551727,
+        0.5828476269775118,
+        0.7512520868113493,
+        2.1793797150041927,
+        2.270815811606375
+      ],
+      "test_actual": [
+        -0.24549918166939522,
+        -0.3297609233305798,
+        -0.3311258278145601,
+        -0.4971002485501308,
+        -0.9844134536505345,
+        -0.8223684210526327
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "inflation",
+      "series_id": "37defcf8fdc347382a94deb362a55eaea9ce0186dd5d332cc0a87f4f14a799b3",
+      "indicator": "Indice des prix à la consommation (Mensuel) (Base 100 2017)",
+      "category": "Marrakech | (GR) GENERAL",
+      "frequency": "monthly",
+      "unit": "% YoY",
+      "model": "ets",
+      "horizon": 6,
+      "best_params": {
+        "trend": null,
+        "damped": false
+      },
+      "validation_folds": 4,
+      "validation": {
+        "mae": 1.7535306871386105,
+        "rmse": 2.0600495012037627,
+        "mase": 0.5684714616161702
+      },
+      "test": {
+        "mae": 0.2329160317397938,
+        "rmse": 0.3023688759451044,
+        "mase": 0.07323182361974379
+      },
+      "train_start": "2018-01",
+      "train_end": "2025-08",
+      "test_start": "2025-09",
+      "test_end": "2026-02",
+      "test_prediction": [
+        -0.40916530159101566,
+        -0.40916530159101566,
+        -0.40916530159101566,
+        -0.40916530159101566,
+        -0.40916530159101566,
+        -0.40916530159101566
+      ],
+      "test_actual": [
+        -0.24549918166939522,
+        -0.3297609233305798,
+        -0.3311258278145601,
+        -0.4971002485501308,
+        -0.9844134536505345,
+        -0.8223684210526327
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "inflation",
+      "series_id": "37defcf8fdc347382a94deb362a55eaea9ce0186dd5d332cc0a87f4f14a799b3",
+      "indicator": "Indice des prix à la consommation (Mensuel) (Base 100 2017)",
+      "category": "Marrakech | (GR) GENERAL",
+      "frequency": "monthly",
+      "unit": "% YoY",
+      "model": "sarima",
+      "horizon": 6,
+      "best_params": {
+        "order": [
+          1,
+          0,
+          0
+        ],
+        "seasonal_order": [
+          1,
+          0,
+          0,
+          12
+        ]
+      },
+      "validation_folds": 4,
+      "validation": {
+        "mae": 1.642495242565249,
+        "rmse": 1.8223783737602888,
+        "mase": 0.5309930686206477
+      },
+      "test": {
+        "mae": 0.6711687187534766,
+        "rmse": 0.6877117592413592,
+        "mase": 0.21102415691915022
+      },
+      "train_start": "2018-01",
+      "train_end": "2025-08",
+      "test_start": "2025-09",
+      "test_end": "2026-02",
+      "test_prediction": [
+        0.27120205758809524,
+        0.525087561472484,
+        0.40463882900378173,
+        0.32198709116976076,
+        -0.3291959507381577,
+        -0.3769753320429371
+      ],
+      "test_actual": [
+        -0.24549918166939522,
+        -0.3297609233305798,
+        -0.3311258278145601,
+        -0.4971002485501308,
+        -0.9844134536505345,
+        -0.8223684210526327
+      ],
+      "validation_champion": true
+    },
+    {
+      "domain": "inflation",
+      "series_id": "37defcf8fdc347382a94deb362a55eaea9ce0186dd5d332cc0a87f4f14a799b3",
+      "indicator": "Indice des prix à la consommation (Mensuel) (Base 100 2017)",
+      "category": "Marrakech | (GR) GENERAL",
+      "frequency": "monthly",
+      "unit": "% YoY",
+      "model": "ridge",
+      "horizon": 6,
+      "best_params": {
+        "lags": 12,
+        "alpha": 10.0
+      },
+      "validation_folds": 4,
+      "validation": {
+        "mae": 1.8233079006287052,
+        "rmse": 1.981140104482265,
+        "mase": 0.5893514000280757
+      },
+      "test": {
+        "mae": 0.7403707824972884,
+        "rmse": 0.7609396934771457,
+        "mase": 0.2327821840002172
+      },
+      "train_start": "2018-01",
+      "train_end": "2025-08",
+      "test_start": "2025-09",
+      "test_end": "2026-02",
+      "test_prediction": [
+        0.2290144436635158,
+        0.3906949392724079,
+        0.2554478240150323,
+        0.3079603374486848,
+        0.033117946068422555,
+        0.015721148447833677
+      ],
+      "test_actual": [
+        -0.24549918166939522,
+        -0.3297609233305798,
+        -0.3311258278145601,
+        -0.4971002485501308,
+        -0.9844134536505345,
+        -0.8223684210526327
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "inflation",
+      "series_id": "5a8e0aa068f056bcc71cfdc30791f1d1f2398a4ffc92f3a8be7117a3bc55b79a",
+      "indicator": "Indice des prix à la consommation (Mensuel) (Base 100 2017)",
+      "category": "Rabat | (GR) GENERAL",
+      "frequency": "monthly",
+      "unit": "% YoY",
+      "model": "naive",
+      "horizon": 1,
+      "best_params": {},
+      "validation_folds": 4,
+      "validation": {
+        "mae": 0.3221942004192624,
+        "rmse": 0.3221942004192624,
+        "mase": 0.14571757179911782
+      },
+      "test": {
+        "mae": 0.25358265100976496,
+        "rmse": 0.25358265100976496,
+        "mase": 0.11619299244451117
+      },
+      "train_start": "2018-01",
+      "train_end": "2025-08",
+      "test_start": "2025-09",
+      "test_end": "2025-09",
+      "test_prediction": [
+        0.5110732538330387
+      ],
+      "test_actual": [
+        0.7646559048428037
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "inflation",
+      "series_id": "5a8e0aa068f056bcc71cfdc30791f1d1f2398a4ffc92f3a8be7117a3bc55b79a",
+      "indicator": "Indice des prix à la consommation (Mensuel) (Base 100 2017)",
+      "category": "Rabat | (GR) GENERAL",
+      "frequency": "monthly",
+      "unit": "% YoY",
+      "model": "seasonal_naive",
+      "horizon": 1,
+      "best_params": {},
+      "validation_folds": 4,
+      "validation": {
+        "mae": 1.3386923468400813,
+        "rmse": 1.3386923468400813,
+        "mase": 0.6058088524760417
+      },
+      "test": {
+        "mae": 0.5262218920590866,
+        "rmse": 0.5262218920590866,
+        "mase": 0.24111782128897816
+      },
+      "train_start": "2018-01",
+      "train_end": "2025-08",
+      "test_start": "2025-09",
+      "test_end": "2025-09",
+      "test_prediction": [
+        1.2908777969018903
+      ],
+      "test_actual": [
+        0.7646559048428037
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "inflation",
+      "series_id": "5a8e0aa068f056bcc71cfdc30791f1d1f2398a4ffc92f3a8be7117a3bc55b79a",
+      "indicator": "Indice des prix à la consommation (Mensuel) (Base 100 2017)",
+      "category": "Rabat | (GR) GENERAL",
+      "frequency": "monthly",
+      "unit": "% YoY",
+      "model": "ets",
+      "horizon": 1,
+      "best_params": {
+        "trend": null,
+        "damped": false
+      },
+      "validation_folds": 4,
+      "validation": {
+        "mae": 0.3221942029867847,
+        "rmse": 0.3221942029867847,
+        "mase": 0.14571757294433374
+      },
+      "test": {
+        "mae": 0.2535826458565743,
+        "rmse": 0.2535826458565743,
+        "mase": 0.11619299008329032
+      },
+      "train_start": "2018-01",
+      "train_end": "2025-08",
+      "test_start": "2025-09",
+      "test_end": "2025-09",
+      "test_prediction": [
+        0.5110732589862294
+      ],
+      "test_actual": [
+        0.7646559048428037
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "inflation",
+      "series_id": "5a8e0aa068f056bcc71cfdc30791f1d1f2398a4ffc92f3a8be7117a3bc55b79a",
+      "indicator": "Indice des prix à la consommation (Mensuel) (Base 100 2017)",
+      "category": "Rabat | (GR) GENERAL",
+      "frequency": "monthly",
+      "unit": "% YoY",
+      "model": "sarima",
+      "horizon": 1,
+      "best_params": {
+        "order": [
+          1,
+          0,
+          0
+        ],
+        "seasonal_order": [
+          1,
+          0,
+          0,
+          12
+        ]
+      },
+      "validation_folds": 4,
+      "validation": {
+        "mae": 0.225128536581399,
+        "rmse": 0.225128536581399,
+        "mase": 0.10151318689274692
+      },
+      "test": {
+        "mae": 0.10272267154135273,
+        "rmse": 0.10272267154135273,
+        "mase": 0.04706810403139441
+      },
+      "train_start": "2018-01",
+      "train_end": "2025-08",
+      "test_start": "2025-09",
+      "test_end": "2025-09",
+      "test_prediction": [
+        0.8673785763841564
+      ],
+      "test_actual": [
+        0.7646559048428037
+      ],
+      "validation_champion": true
+    },
+    {
+      "domain": "inflation",
+      "series_id": "5a8e0aa068f056bcc71cfdc30791f1d1f2398a4ffc92f3a8be7117a3bc55b79a",
+      "indicator": "Indice des prix à la consommation (Mensuel) (Base 100 2017)",
+      "category": "Rabat | (GR) GENERAL",
+      "frequency": "monthly",
+      "unit": "% YoY",
+      "model": "ridge",
+      "horizon": 1,
+      "best_params": {
+        "lags": 12,
+        "alpha": 10.0
+      },
+      "validation_folds": 4,
+      "validation": {
+        "mae": 0.39163652108474195,
+        "rmse": 0.39163652108474195,
+        "mase": 0.17774240884909717
+      },
+      "test": {
+        "mae": 0.16990985715262696,
+        "rmse": 0.16990985715262696,
+        "mase": 0.07785364917422098
+      },
+      "train_start": "2018-01",
+      "train_end": "2025-08",
+      "test_start": "2025-09",
+      "test_end": "2025-09",
+      "test_prediction": [
+        0.9345657619954306
+      ],
+      "test_actual": [
+        0.7646559048428037
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "inflation",
+      "series_id": "5a8e0aa068f056bcc71cfdc30791f1d1f2398a4ffc92f3a8be7117a3bc55b79a",
+      "indicator": "Indice des prix à la consommation (Mensuel) (Base 100 2017)",
+      "category": "Rabat | (GR) GENERAL",
+      "frequency": "monthly",
+      "unit": "% YoY",
+      "model": "naive",
+      "horizon": 3,
+      "best_params": {},
+      "validation_folds": 4,
+      "validation": {
+        "mae": 1.0742070808739586,
+        "rmse": 1.1861708477885504,
+        "mase": 0.4717039349367372
+      },
+      "test": {
+        "mae": 0.31186436808468737,
+        "rmse": 0.3438602224834941,
+        "mase": 0.1428980019740425
+      },
+      "train_start": "2018-01",
+      "train_end": "2025-08",
+      "test_start": "2025-09",
+      "test_end": "2025-11",
+      "test_prediction": [
+        0.5110732538330387,
+        0.5110732538330387,
+        0.5110732538330387
+      ],
+      "test_actual": [
+        0.7646559048428037,
+        0.3401360544217802,
+        0.0
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "inflation",
+      "series_id": "5a8e0aa068f056bcc71cfdc30791f1d1f2398a4ffc92f3a8be7117a3bc55b79a",
+      "indicator": "Indice des prix à la consommation (Mensuel) (Base 100 2017)",
+      "category": "Rabat | (GR) GENERAL",
+      "frequency": "monthly",
+      "unit": "% YoY",
+      "model": "seasonal_naive",
+      "horizon": 3,
+      "best_params": {},
+      "validation_folds": 4,
+      "validation": {
+        "mae": 1.6220260939965463,
+        "rmse": 1.7341141209914084,
+        "mase": 0.714173745231375
+      },
+      "test": {
+        "mae": 0.5759717912070528,
+        "rmse": 0.6137501163697389,
+        "mase": 0.26391350400937147
+      },
+      "train_start": "2018-01",
+      "train_end": "2025-08",
+      "test_start": "2025-09",
+      "test_end": "2025-11",
+      "test_prediction": [
+        1.2908777969018903,
+        0.6849315068493178,
+        0.8568980291345341
+      ],
+      "test_actual": [
+        0.7646559048428037,
+        0.3401360544217802,
+        0.0
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "inflation",
+      "series_id": "5a8e0aa068f056bcc71cfdc30791f1d1f2398a4ffc92f3a8be7117a3bc55b79a",
+      "indicator": "Indice des prix à la consommation (Mensuel) (Base 100 2017)",
+      "category": "Rabat | (GR) GENERAL",
+      "frequency": "monthly",
+      "unit": "% YoY",
+      "model": "ets",
+      "horizon": 3,
+      "best_params": {
+        "trend": null,
+        "damped": false
+      },
+      "validation_folds": 4,
+      "validation": {
+        "mae": 1.0742070737474791,
+        "rmse": 1.186170840935757,
+        "mase": 0.47170393178595404
+      },
+      "test": {
+        "mae": 0.3118643698024176,
+        "rmse": 0.3438602246236759,
+        "mase": 0.14289800276111614
+      },
+      "train_start": "2018-01",
+      "train_end": "2025-08",
+      "test_start": "2025-09",
+      "test_end": "2025-11",
+      "test_prediction": [
+        0.5110732589862294,
+        0.5110732589862294,
+        0.5110732589862294
+      ],
+      "test_actual": [
+        0.7646559048428037,
+        0.3401360544217802,
+        0.0
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "inflation",
+      "series_id": "5a8e0aa068f056bcc71cfdc30791f1d1f2398a4ffc92f3a8be7117a3bc55b79a",
+      "indicator": "Indice des prix à la consommation (Mensuel) (Base 100 2017)",
+      "category": "Rabat | (GR) GENERAL",
+      "frequency": "monthly",
+      "unit": "% YoY",
+      "model": "sarima",
+      "horizon": 3,
+      "best_params": {
+        "order": [
+          1,
+          0,
+          0
+        ],
+        "seasonal_order": [
+          1,
+          0,
+          0,
+          12
+        ]
+      },
+      "validation_folds": 4,
+      "validation": {
+        "mae": 0.9034343279248029,
+        "rmse": 0.9727718850100178,
+        "mase": 0.3974508444692587
+      },
+      "test": {
+        "mae": 0.6311142188237117,
+        "rmse": 0.7408259711911217,
+        "mase": 0.2891800735081962
+      },
+      "train_start": "2018-01",
+      "train_end": "2025-08",
+      "test_start": "2025-09",
+      "test_end": "2025-11",
+      "test_prediction": [
+        0.8673785763841564,
+        1.1074666612219344,
+        1.023289378129628
+      ],
+      "test_actual": [
+        0.7646559048428037,
+        0.3401360544217802,
+        0.0
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "inflation",
+      "series_id": "5a8e0aa068f056bcc71cfdc30791f1d1f2398a4ffc92f3a8be7117a3bc55b79a",
+      "indicator": "Indice des prix à la consommation (Mensuel) (Base 100 2017)",
+      "category": "Rabat | (GR) GENERAL",
+      "frequency": "monthly",
+      "unit": "% YoY",
+      "model": "ridge",
+      "horizon": 3,
+      "best_params": {
+        "lags": 12,
+        "alpha": 10.0
+      },
+      "validation_folds": 4,
+      "validation": {
+        "mae": 0.7915191809434476,
+        "rmse": 0.8888529597354933,
+        "mase": 0.3481040545179311
+      },
+      "test": {
+        "mae": 0.6534551431803988,
+        "rmse": 0.745213101758514,
+        "mase": 0.2994168103064087
+      },
+      "train_start": "2018-01",
+      "train_end": "2025-08",
+      "test_start": "2025-09",
+      "test_end": "2025-11",
+      "test_prediction": [
+        0.9345657619954306,
+        1.1044196479396238,
+        1.0261719788707258
+      ],
+      "test_actual": [
+        0.7646559048428037,
+        0.3401360544217802,
+        0.0
+      ],
+      "validation_champion": true
+    },
+    {
+      "domain": "inflation",
+      "series_id": "5a8e0aa068f056bcc71cfdc30791f1d1f2398a4ffc92f3a8be7117a3bc55b79a",
+      "indicator": "Indice des prix à la consommation (Mensuel) (Base 100 2017)",
+      "category": "Rabat | (GR) GENERAL",
+      "frequency": "monthly",
+      "unit": "% YoY",
+      "model": "naive",
+      "horizon": 6,
+      "best_params": {},
+      "validation_folds": 4,
+      "validation": {
+        "mae": 1.2097768451099074,
+        "rmse": 1.3844365414980477,
+        "mase": 0.5515677399234725
+      },
+      "test": {
+        "mae": 0.6083046253919718,
+        "rmse": 0.7137480961311685,
+        "mase": 0.2787285899121261
+      },
+      "train_start": "2018-01",
+      "train_end": "2025-08",
+      "test_start": "2025-09",
+      "test_end": "2026-02",
+      "test_prediction": [
+        0.5110732538330387,
+        0.5110732538330387,
+        0.5110732538330387,
+        0.5110732538330387,
+        0.5110732538330387,
+        0.5110732538330387
+      ],
+      "test_actual": [
+        0.7646559048428037,
+        0.3401360544217802,
+        0.0,
+        0.0,
+        -0.5076142131979822,
+        -0.6734006734006703
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "inflation",
+      "series_id": "5a8e0aa068f056bcc71cfdc30791f1d1f2398a4ffc92f3a8be7117a3bc55b79a",
+      "indicator": "Indice des prix à la consommation (Mensuel) (Base 100 2017)",
+      "category": "Rabat | (GR) GENERAL",
+      "frequency": "monthly",
+      "unit": "% YoY",
+      "model": "seasonal_naive",
+      "horizon": 6,
+      "best_params": {},
+      "validation_folds": 4,
+      "validation": {
+        "mae": 2.752044020046407,
+        "rmse": 2.978217284015013,
+        "mase": 1.3094055256199804
+      },
+      "test": {
+        "mae": 1.4052135012379636,
+        "rmse": 1.8023132129261716,
+        "mase": 0.6438767048222883
+      },
+      "train_start": "2018-01",
+      "train_end": "2025-08",
+      "test_start": "2025-09",
+      "test_end": "2026-02",
+      "test_prediction": [
+        1.2908777969018903,
+        0.6849315068493178,
+        0.8568980291345341,
+        0.8576329331046351,
+        1.8965517241379404,
+        2.768166089965396
+      ],
+      "test_actual": [
+        0.7646559048428037,
+        0.3401360544217802,
+        0.0,
+        0.0,
+        -0.5076142131979822,
+        -0.6734006734006703
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "inflation",
+      "series_id": "5a8e0aa068f056bcc71cfdc30791f1d1f2398a4ffc92f3a8be7117a3bc55b79a",
+      "indicator": "Indice des prix à la consommation (Mensuel) (Base 100 2017)",
+      "category": "Rabat | (GR) GENERAL",
+      "frequency": "monthly",
+      "unit": "% YoY",
+      "model": "ets",
+      "horizon": 6,
+      "best_params": {
+        "trend": null,
+        "damped": false
+      },
+      "validation_folds": 4,
+      "validation": {
+        "mae": 1.2097768325823834,
+        "rmse": 1.384436529399605,
+        "mase": 0.5515677342796964
+      },
+      "test": {
+        "mae": 0.6083046288274323,
+        "rmse": 0.7137480999127873,
+        "mase": 0.2787285914862734
+      },
+      "train_start": "2018-01",
+      "train_end": "2025-08",
+      "test_start": "2025-09",
+      "test_end": "2026-02",
+      "test_prediction": [
+        0.5110732589862294,
+        0.5110732589862294,
+        0.5110732589862294,
+        0.5110732589862294,
+        0.5110732589862294,
+        0.5110732589862294
+      ],
+      "test_actual": [
+        0.7646559048428037,
+        0.3401360544217802,
+        0.0,
+        0.0,
+        -0.5076142131979822,
+        -0.6734006734006703
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "inflation",
+      "series_id": "5a8e0aa068f056bcc71cfdc30791f1d1f2398a4ffc92f3a8be7117a3bc55b79a",
+      "indicator": "Indice des prix à la consommation (Mensuel) (Base 100 2017)",
+      "category": "Rabat | (GR) GENERAL",
+      "frequency": "monthly",
+      "unit": "% YoY",
+      "model": "sarima",
+      "horizon": 6,
+      "best_params": {
+        "order": [
+          1,
+          0,
+          0
+        ],
+        "seasonal_order": [
+          1,
+          0,
+          0,
+          12
+        ]
+      },
+      "validation_folds": 4,
+      "validation": {
+        "mae": 0.9943200480158996,
+        "rmse": 1.1715638308137355,
+        "mase": 0.4551223893773896
+      },
+      "test": {
+        "mae": 0.8066202259279366,
+        "rmse": 0.8721058593677572,
+        "mase": 0.3695979099659524
+      },
+      "train_start": "2018-01",
+      "train_end": "2025-08",
+      "test_start": "2025-09",
+      "test_end": "2026-02",
+      "test_prediction": [
+        0.8673785763841564,
+        1.1074666612219344,
+        1.023289378129628,
+        1.0106247376232853,
+        0.5651635800042818,
+        0.18957549487026504
+      ],
+      "test_actual": [
+        0.7646559048428037,
+        0.3401360544217802,
+        0.0,
+        0.0,
+        -0.5076142131979822,
+        -0.6734006734006703
+      ],
+      "validation_champion": true
+    },
+    {
+      "domain": "inflation",
+      "series_id": "5a8e0aa068f056bcc71cfdc30791f1d1f2398a4ffc92f3a8be7117a3bc55b79a",
+      "indicator": "Indice des prix à la consommation (Mensuel) (Base 100 2017)",
+      "category": "Rabat | (GR) GENERAL",
+      "frequency": "monthly",
+      "unit": "% YoY",
+      "model": "ridge",
+      "horizon": 6,
+      "best_params": {
+        "lags": 12,
+        "alpha": 10.0
+      },
+      "validation_folds": 4,
+      "validation": {
+        "mae": 1.7179645599222575,
+        "rmse": 1.8291596179886176,
+        "mase": 0.8227214843736803
+      },
+      "test": {
+        "mae": 0.9146879237454861,
+        "rmse": 1.00057873151298,
+        "mase": 0.4191151350048479
+      },
+      "train_start": "2018-01",
+      "train_end": "2025-08",
+      "test_start": "2025-09",
+      "test_end": "2026-02",
+      "test_prediction": [
+        0.9345657619954306,
+        1.1044196479396238,
+        1.0261719788707258,
+        0.8699108076065236,
+        0.6599306896227495,
+        0.8169057291037953
+      ],
+      "test_actual": [
+        0.7646559048428037,
+        0.3401360544217802,
+        0.0,
+        0.0,
+        -0.5076142131979822,
+        -0.6734006734006703
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "inflation",
+      "series_id": "a73af9dfb6a3e506d2247f8c2484651f046dc150f088fedf21cba604453b70fd",
+      "indicator": "Indice des prix à la consommation (Mensuel) (Base 100 2017)",
+      "category": "National | (GR) GENERAL",
+      "frequency": "monthly",
+      "unit": "% YoY",
+      "model": "naive",
+      "horizon": 1,
+      "best_params": {},
+      "validation_folds": 4,
+      "validation": {
+        "mae": 0.14827657393796656,
+        "rmse": 0.14827657393796656,
+        "mase": 0.05249673676310921
+      },
+      "test": {
+        "mae": 0.1670843776107045,
+        "rmse": 0.1670843776107045,
+        "mase": 0.060324785670584975
+      },
+      "train_start": "2018-01",
+      "train_end": "2025-08",
+      "test_start": "2025-09",
+      "test_end": "2025-09",
+      "test_prediction": [
+        0.25062656641603454
+      ],
+      "test_actual": [
+        0.41771094402673903
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "inflation",
+      "series_id": "a73af9dfb6a3e506d2247f8c2484651f046dc150f088fedf21cba604453b70fd",
+      "indicator": "Indice des prix à la consommation (Mensuel) (Base 100 2017)",
+      "category": "National | (GR) GENERAL",
+      "frequency": "monthly",
+      "unit": "% YoY",
+      "model": "seasonal_naive",
+      "horizon": 1,
+      "best_params": {},
+      "validation_folds": 4,
+      "validation": {
+        "mae": 0.9000894137090931,
+        "rmse": 0.9000894137090931,
+        "mase": 0.3204409280347701
+      },
+      "test": {
+        "mae": 0.4247490391240616,
+        "rmse": 0.4247490391240616,
+        "mase": 0.15335302507243118
+      },
+      "train_start": "2018-01",
+      "train_end": "2025-08",
+      "test_start": "2025-09",
+      "test_end": "2025-09",
+      "test_prediction": [
+        0.8424599831508006
+      ],
+      "test_actual": [
+        0.41771094402673903
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "inflation",
+      "series_id": "a73af9dfb6a3e506d2247f8c2484651f046dc150f088fedf21cba604453b70fd",
+      "indicator": "Indice des prix à la consommation (Mensuel) (Base 100 2017)",
+      "category": "National | (GR) GENERAL",
+      "frequency": "monthly",
+      "unit": "% YoY",
+      "model": "ets",
+      "horizon": 1,
+      "best_params": {
+        "trend": null,
+        "damped": false
+      },
+      "validation_folds": 4,
+      "validation": {
+        "mae": 0.14827657804164687,
+        "rmse": 0.14827657804164687,
+        "mase": 0.05249673819491234
+      },
+      "test": {
+        "mae": 0.16708437381949243,
+        "rmse": 0.16708437381949243,
+        "mase": 0.0603247843017912
+      },
+      "train_start": "2018-01",
+      "train_end": "2025-08",
+      "test_start": "2025-09",
+      "test_end": "2025-09",
+      "test_prediction": [
+        0.2506265702072466
+      ],
+      "test_actual": [
+        0.41771094402673903
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "inflation",
+      "series_id": "a73af9dfb6a3e506d2247f8c2484651f046dc150f088fedf21cba604453b70fd",
+      "indicator": "Indice des prix à la consommation (Mensuel) (Base 100 2017)",
+      "category": "National | (GR) GENERAL",
+      "frequency": "monthly",
+      "unit": "% YoY",
+      "model": "sarima",
+      "horizon": 1,
+      "best_params": {
+        "order": [
+          0,
+          1,
+          1
+        ],
+        "seasonal_order": [
+          0,
+          1,
+          1,
+          12
+        ]
+      },
+      "validation_folds": 4,
+      "validation": {
+        "mae": 0.09935532233533625,
+        "rmse": 0.09935532233533625,
+        "mase": 0.0355684996325534
+      },
+      "test": {
+        "mae": 0.3427449542490869,
+        "rmse": 0.3427449542490869,
+        "mase": 0.12374595518992425
+      },
+      "train_start": "2018-01",
+      "train_end": "2025-08",
+      "test_start": "2025-09",
+      "test_end": "2025-09",
+      "test_prediction": [
+        0.07496598977765212
+      ],
+      "test_actual": [
+        0.41771094402673903
+      ],
+      "validation_champion": true
+    },
+    {
+      "domain": "inflation",
+      "series_id": "a73af9dfb6a3e506d2247f8c2484651f046dc150f088fedf21cba604453b70fd",
+      "indicator": "Indice des prix à la consommation (Mensuel) (Base 100 2017)",
+      "category": "National | (GR) GENERAL",
+      "frequency": "monthly",
+      "unit": "% YoY",
+      "model": "ridge",
+      "horizon": 1,
+      "best_params": {
+        "lags": 12,
+        "alpha": 1.0
+      },
+      "validation_folds": 4,
+      "validation": {
+        "mae": 0.333717398018299,
+        "rmse": 0.333717398018299,
+        "mase": 0.11930548575268356
+      },
+      "test": {
+        "mae": 0.3498419427381907,
+        "rmse": 0.3498419427381907,
+        "mase": 0.12630827918235216
+      },
+      "train_start": "2018-01",
+      "train_end": "2025-08",
+      "test_start": "2025-09",
+      "test_end": "2025-09",
+      "test_prediction": [
+        0.7675528867649297
+      ],
+      "test_actual": [
+        0.41771094402673903
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "inflation",
+      "series_id": "a73af9dfb6a3e506d2247f8c2484651f046dc150f088fedf21cba604453b70fd",
+      "indicator": "Indice des prix à la consommation (Mensuel) (Base 100 2017)",
+      "category": "National | (GR) GENERAL",
+      "frequency": "monthly",
+      "unit": "% YoY",
+      "model": "naive",
+      "horizon": 3,
+      "best_params": {},
+      "validation_folds": 4,
+      "validation": {
+        "mae": 0.9629343197649057,
+        "rmse": 1.046368839795145,
+        "mase": 0.3266466942564681
+      },
+      "test": {
+        "mae": 0.3067186288130334,
+        "rmse": 0.36487040809879867,
+        "mase": 0.11073887223275951
+      },
+      "train_start": "2018-01",
+      "train_end": "2025-08",
+      "test_start": "2025-09",
+      "test_end": "2025-11",
+      "test_prediction": [
+        0.25062656641603454,
+        0.25062656641603454,
+        0.25062656641603454
+      ],
+      "test_actual": [
+        0.41771094402673903,
+        0.08375209380233617,
+        -0.3355704697986628
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "inflation",
+      "series_id": "a73af9dfb6a3e506d2247f8c2484651f046dc150f088fedf21cba604453b70fd",
+      "indicator": "Indice des prix à la consommation (Mensuel) (Base 100 2017)",
+      "category": "National | (GR) GENERAL",
+      "frequency": "monthly",
+      "unit": "% YoY",
+      "model": "seasonal_naive",
+      "horizon": 3,
+      "best_params": {},
+      "validation_folds": 4,
+      "validation": {
+        "mae": 1.7094608504041373,
+        "rmse": 1.8294413078135732,
+        "mase": 0.5818244412510007
+      },
+      "test": {
+        "mae": 0.7039604517662612,
+        "rmse": 0.7596966383458426,
+        "mase": 0.2541605862895899
+      },
+      "train_start": "2018-01",
+      "train_end": "2025-08",
+      "test_start": "2025-09",
+      "test_end": "2025-11",
+      "test_prediction": [
+        0.8424599831508006,
+        0.6745362563237878,
+        0.7607776838546076
+      ],
+      "test_actual": [
+        0.41771094402673903,
+        0.08375209380233617,
+        -0.3355704697986628
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "inflation",
+      "series_id": "a73af9dfb6a3e506d2247f8c2484651f046dc150f088fedf21cba604453b70fd",
+      "indicator": "Indice des prix à la consommation (Mensuel) (Base 100 2017)",
+      "category": "National | (GR) GENERAL",
+      "frequency": "monthly",
+      "unit": "% YoY",
+      "model": "ets",
+      "horizon": 3,
+      "best_params": {
+        "trend": null,
+        "damped": false
+      },
+      "validation_folds": 4,
+      "validation": {
+        "mae": 0.9629343163741285,
+        "rmse": 1.046368836586013,
+        "mase": 0.3266466931071392
+      },
+      "test": {
+        "mae": 0.30671863007677075,
+        "rmse": 0.364870410128379,
+        "mase": 0.11073887268902409
+      },
+      "train_start": "2018-01",
+      "train_end": "2025-08",
+      "test_start": "2025-09",
+      "test_end": "2025-11",
+      "test_prediction": [
+        0.2506265702072466,
+        0.2506265702072466,
+        0.2506265702072466
+      ],
+      "test_actual": [
+        0.41771094402673903,
+        0.08375209380233617,
+        -0.3355704697986628
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "inflation",
+      "series_id": "a73af9dfb6a3e506d2247f8c2484651f046dc150f088fedf21cba604453b70fd",
+      "indicator": "Indice des prix à la consommation (Mensuel) (Base 100 2017)",
+      "category": "National | (GR) GENERAL",
+      "frequency": "monthly",
+      "unit": "% YoY",
+      "model": "sarima",
+      "horizon": 3,
+      "best_params": {
+        "order": [
+          1,
+          0,
+          0
+        ],
+        "seasonal_order": [
+          1,
+          0,
+          0,
+          12
+        ]
+      },
+      "validation_folds": 4,
+      "validation": {
+        "mae": 0.9639167712467014,
+        "rmse": 1.018298174878893,
+        "mase": 0.3291195462019538
+      },
+      "test": {
+        "mae": 0.6181539546625179,
+        "rmse": 0.6944864521555335,
+        "mase": 0.2231806788862339
+      },
+      "train_start": "2018-01",
+      "train_end": "2025-08",
+      "test_start": "2025-09",
+      "test_end": "2025-11",
+      "test_prediction": [
+        0.6427467870949181,
+        0.7130215991280321,
+        0.6645860457950159
+      ],
+      "test_actual": [
+        0.41771094402673903,
+        0.08375209380233617,
+        -0.3355704697986628
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "inflation",
+      "series_id": "a73af9dfb6a3e506d2247f8c2484651f046dc150f088fedf21cba604453b70fd",
+      "indicator": "Indice des prix à la consommation (Mensuel) (Base 100 2017)",
+      "category": "National | (GR) GENERAL",
+      "frequency": "monthly",
+      "unit": "% YoY",
+      "model": "ridge",
+      "horizon": 3,
+      "best_params": {
+        "lags": 12,
+        "alpha": 10.0
+      },
+      "validation_folds": 4,
+      "validation": {
+        "mae": 0.8603670333699824,
+        "rmse": 0.9556911106815494,
+        "mase": 0.29438181749356807
+      },
+      "test": {
+        "mae": 0.8004099122461324,
+        "rmse": 0.8452078339776667,
+        "mase": 0.2889830700830659
+      },
+      "train_start": "2018-01",
+      "train_end": "2025-08",
+      "test_start": "2025-09",
+      "test_end": "2025-11",
+      "test_prediction": [
+        0.8596616222421123,
+        0.944183336243688,
+        0.7632773462830094
+      ],
+      "test_actual": [
+        0.41771094402673903,
+        0.08375209380233617,
+        -0.3355704697986628
+      ],
+      "validation_champion": true
+    },
+    {
+      "domain": "inflation",
+      "series_id": "a73af9dfb6a3e506d2247f8c2484651f046dc150f088fedf21cba604453b70fd",
+      "indicator": "Indice des prix à la consommation (Mensuel) (Base 100 2017)",
+      "category": "National | (GR) GENERAL",
+      "frequency": "monthly",
+      "unit": "% YoY",
+      "model": "naive",
+      "horizon": 6,
+      "best_params": {},
+      "validation_folds": 4,
+      "validation": {
+        "mae": 1.3715737715766665,
+        "rmse": 1.5629873397694583,
+        "mase": 0.5060364915982475
+      },
+      "test": {
+        "mae": 0.5427734306720907,
+        "rmse": 0.6255260114487293,
+        "mase": 0.19596500487478416
+      },
+      "train_start": "2018-01",
+      "train_end": "2025-08",
+      "test_start": "2025-09",
+      "test_end": "2026-02",
+      "test_prediction": [
+        0.25062656641603454,
+        0.25062656641603454,
+        0.25062656641603454,
+        0.25062656641603454,
+        0.25062656641603454,
+        0.25062656641603454
+      ],
+      "test_actual": [
+        0.41771094402673903,
+        0.08375209380233617,
+        -0.3355704697986628,
+        -0.25210084033613356,
+        -0.7506255212677226,
+        -0.5818786367414841
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "inflation",
+      "series_id": "a73af9dfb6a3e506d2247f8c2484651f046dc150f088fedf21cba604453b70fd",
+      "indicator": "Indice des prix à la consommation (Mensuel) (Base 100 2017)",
+      "category": "National | (GR) GENERAL",
+      "frequency": "monthly",
+      "unit": "% YoY",
+      "model": "seasonal_naive",
+      "horizon": 6,
+      "best_params": {},
+      "validation_folds": 4,
+      "validation": {
+        "mae": 3.5868631501035613,
+        "rmse": 3.8666401593213555,
+        "mase": 1.3570231088462017
+      },
+      "test": {
+        "mae": 1.5101516151005558,
+        "rmse": 1.8623118420822062,
+        "mase": 0.545230941478471
+      },
+      "train_start": "2018-01",
+      "train_end": "2025-08",
+      "test_start": "2025-09",
+      "test_end": "2026-02",
+      "test_prediction": [
+        0.8424599831508006,
+        0.6745362563237878,
+        0.7607776838546076,
+        0.6768189509306133,
+        2.04255319148936,
+        2.6450511945392385
+      ],
+      "test_actual": [
+        0.41771094402673903,
+        0.08375209380233617,
+        -0.3355704697986628,
+        -0.25210084033613356,
+        -0.7506255212677226,
+        -0.5818786367414841
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "inflation",
+      "series_id": "a73af9dfb6a3e506d2247f8c2484651f046dc150f088fedf21cba604453b70fd",
+      "indicator": "Indice des prix à la consommation (Mensuel) (Base 100 2017)",
+      "category": "National | (GR) GENERAL",
+      "frequency": "monthly",
+      "unit": "% YoY",
+      "model": "ets",
+      "horizon": 6,
+      "best_params": {
+        "trend": null,
+        "damped": false
+      },
+      "validation_folds": 4,
+      "validation": {
+        "mae": 1.3715737637575032,
+        "rmse": 1.562987331173011,
+        "mase": 0.50603648878685
+      },
+      "test": {
+        "mae": 0.5427734331995654,
+        "rmse": 0.6255260144008341,
+        "mase": 0.19596500578731332
+      },
+      "train_start": "2018-01",
+      "train_end": "2025-08",
+      "test_start": "2025-09",
+      "test_end": "2026-02",
+      "test_prediction": [
+        0.2506265702072466,
+        0.2506265702072466,
+        0.2506265702072466,
+        0.2506265702072466,
+        0.2506265702072466,
+        0.2506265702072466
+      ],
+      "test_actual": [
+        0.41771094402673903,
+        0.08375209380233617,
+        -0.3355704697986628,
+        -0.25210084033613356,
+        -0.7506255212677226,
+        -0.5818786367414841
+      ],
+      "validation_champion": true
+    },
+    {
+      "domain": "inflation",
+      "series_id": "a73af9dfb6a3e506d2247f8c2484651f046dc150f088fedf21cba604453b70fd",
+      "indicator": "Indice des prix à la consommation (Mensuel) (Base 100 2017)",
+      "category": "National | (GR) GENERAL",
+      "frequency": "monthly",
+      "unit": "% YoY",
+      "model": "sarima",
+      "horizon": 6,
+      "best_params": {
+        "order": [
+          1,
+          0,
+          0
+        ],
+        "seasonal_order": [
+          1,
+          0,
+          0,
+          12
+        ]
+      },
+      "validation_folds": 4,
+      "validation": {
+        "mae": 1.6374375441722853,
+        "rmse": 1.798147044248861,
+        "mase": 0.6061649343430042
+      },
+      "test": {
+        "mae": 0.6573927830910676,
+        "rmse": 0.7190831730019144,
+        "mase": 0.23734761626701195
+      },
+      "train_start": "2018-01",
+      "train_end": "2025-08",
+      "test_start": "2025-09",
+      "test_end": "2026-02",
+      "test_prediction": [
+        0.6427467870949181,
+        0.7130215991280321,
+        0.6645860457950159,
+        0.6957519381271489,
+        0.04951822815247853,
+        -0.23998033006611608
+      ],
+      "test_actual": [
+        0.41771094402673903,
+        0.08375209380233617,
+        -0.3355704697986628,
+        -0.25210084033613356,
+        -0.7506255212677226,
+        -0.5818786367414841
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "inflation",
+      "series_id": "a73af9dfb6a3e506d2247f8c2484651f046dc150f088fedf21cba604453b70fd",
+      "indicator": "Indice des prix à la consommation (Mensuel) (Base 100 2017)",
+      "category": "National | (GR) GENERAL",
+      "frequency": "monthly",
+      "unit": "% YoY",
+      "model": "ridge",
+      "horizon": 6,
+      "best_params": {
+        "lags": 12,
+        "alpha": 10.0
+      },
+      "validation_folds": 4,
+      "validation": {
+        "mae": 1.8725371421209753,
+        "rmse": 2.059032242890203,
+        "mase": 0.6949574951946063
+      },
+      "test": {
+        "mae": 1.0457767964026197,
+        "rmse": 1.09912149536881,
+        "mase": 0.3775712726969951
+      },
+      "train_start": "2018-01",
+      "train_end": "2025-08",
+      "test_start": "2025-09",
+      "test_end": "2026-02",
+      "test_prediction": [
+        0.8596616222421123,
+        0.944183336243688,
+        0.7632773462830094,
+        0.7831974467983069,
+        0.7229303599970267,
+        0.7826982365366466
+      ],
+      "test_actual": [
+        0.41771094402673903,
+        0.08375209380233617,
+        -0.3355704697986628,
+        -0.25210084033613356,
+        -0.7506255212677226,
+        -0.5818786367414841
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "inflation",
+      "series_id": "aa1fc62fe44983cccb2c2920801381a7d273d9f5760df7859b71ef44d47c0415",
+      "indicator": "Indice des prix à la consommation (Mensuel) (Base 100 2017)",
+      "category": "Casablanca | (GR) GENERAL",
+      "frequency": "monthly",
+      "unit": "% YoY",
+      "model": "naive",
+      "horizon": 1,
+      "best_params": {},
+      "validation_folds": 4,
+      "validation": {
+        "mae": 0.23443902026993868,
+        "rmse": 0.23443902026993868,
+        "mase": 0.09194512135298827
+      },
+      "test": {
+        "mae": 0.2531631073284135,
+        "rmse": 0.2531631073284135,
+        "mase": 0.10143169549216295
+      },
+      "train_start": "2018-01",
+      "train_end": "2025-08",
+      "test_start": "2025-09",
+      "test_end": "2025-09",
+      "test_prediction": [
+        0.2540220152413397
+      ],
+      "test_actual": [
+        0.5071851225697532
+      ],
+      "validation_champion": true
+    },
+    {
+      "domain": "inflation",
+      "series_id": "aa1fc62fe44983cccb2c2920801381a7d273d9f5760df7859b71ef44d47c0415",
+      "indicator": "Indice des prix à la consommation (Mensuel) (Base 100 2017)",
+      "category": "Casablanca | (GR) GENERAL",
+      "frequency": "monthly",
+      "unit": "% YoY",
+      "model": "seasonal_naive",
+      "horizon": 1,
+      "best_params": {},
+      "validation_folds": 4,
+      "validation": {
+        "mae": 0.5645426251652819,
+        "rmse": 0.5645426251652819,
+        "mase": 0.22255457912244841
+      },
+      "test": {
+        "mae": 0.16791455429154833,
+        "rmse": 0.16791455429154833,
+        "mase": 0.06727622408863931
+      },
+      "train_start": "2018-01",
+      "train_end": "2025-08",
+      "test_start": "2025-09",
+      "test_end": "2025-09",
+      "test_prediction": [
+        0.3392705682782049
+      ],
+      "test_actual": [
+        0.5071851225697532
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "inflation",
+      "series_id": "aa1fc62fe44983cccb2c2920801381a7d273d9f5760df7859b71ef44d47c0415",
+      "indicator": "Indice des prix à la consommation (Mensuel) (Base 100 2017)",
+      "category": "Casablanca | (GR) GENERAL",
+      "frequency": "monthly",
+      "unit": "% YoY",
+      "model": "ets",
+      "horizon": 1,
+      "best_params": {
+        "trend": null,
+        "damped": false
+      },
+      "validation_folds": 4,
+      "validation": {
+        "mae": 0.24300529923569583,
+        "rmse": 0.24300529923569583,
+        "mase": 0.095247637929038
+      },
+      "test": {
+        "mae": 0.2422838361558584,
+        "rmse": 0.2422838361558584,
+        "mase": 0.09707283399612449
+      },
+      "train_start": "2018-01",
+      "train_end": "2025-08",
+      "test_start": "2025-09",
+      "test_end": "2025-09",
+      "test_prediction": [
+        0.2649012864138948
+      ],
+      "test_actual": [
+        0.5071851225697532
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "inflation",
+      "series_id": "aa1fc62fe44983cccb2c2920801381a7d273d9f5760df7859b71ef44d47c0415",
+      "indicator": "Indice des prix à la consommation (Mensuel) (Base 100 2017)",
+      "category": "Casablanca | (GR) GENERAL",
+      "frequency": "monthly",
+      "unit": "% YoY",
+      "model": "sarima",
+      "horizon": 1,
+      "best_params": {
+        "order": [
+          0,
+          1,
+          1
+        ],
+        "seasonal_order": [
+          0,
+          1,
+          1,
+          12
+        ]
+      },
+      "validation_folds": 4,
+      "validation": {
+        "mae": 0.2744881474836167,
+        "rmse": 0.2744881474836167,
+        "mase": 0.10773026653783932
+      },
+      "test": {
+        "mae": 0.3222137676166382,
+        "rmse": 0.3222137676166382,
+        "mase": 0.12909735982137432
+      },
+      "train_start": "2018-01",
+      "train_end": "2025-08",
+      "test_start": "2025-09",
+      "test_end": "2025-09",
+      "test_prediction": [
+        0.184971354953115
+      ],
+      "test_actual": [
+        0.5071851225697532
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "inflation",
+      "series_id": "aa1fc62fe44983cccb2c2920801381a7d273d9f5760df7859b71ef44d47c0415",
+      "indicator": "Indice des prix à la consommation (Mensuel) (Base 100 2017)",
+      "category": "Casablanca | (GR) GENERAL",
+      "frequency": "monthly",
+      "unit": "% YoY",
+      "model": "ridge",
+      "horizon": 1,
+      "best_params": {
+        "lags": 12,
+        "alpha": 0.1
+      },
+      "validation_folds": 4,
+      "validation": {
+        "mae": 0.45321978245177397,
+        "rmse": 0.45321978245177397,
+        "mase": 0.1786313112791862
+      },
+      "test": {
+        "mae": 0.66455010155215,
+        "rmse": 0.66455010155215,
+        "mase": 0.2662569765841958
+      },
+      "train_start": "2018-01",
+      "train_end": "2025-08",
+      "test_start": "2025-09",
+      "test_end": "2025-09",
+      "test_prediction": [
+        1.1717352241219032
+      ],
+      "test_actual": [
+        0.5071851225697532
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "inflation",
+      "series_id": "aa1fc62fe44983cccb2c2920801381a7d273d9f5760df7859b71ef44d47c0415",
+      "indicator": "Indice des prix à la consommation (Mensuel) (Base 100 2017)",
+      "category": "Casablanca | (GR) GENERAL",
+      "frequency": "monthly",
+      "unit": "% YoY",
+      "model": "naive",
+      "horizon": 3,
+      "best_params": {},
+      "validation_folds": 4,
+      "validation": {
+        "mae": 0.9182577020495556,
+        "rmse": 0.9891181972384924,
+        "mase": 0.3446585926206115
+      },
+      "test": {
+        "mae": 0.4793181912123375,
+        "rmse": 0.5461469178380872,
+        "mase": 0.19204242406392502
+      },
+      "train_start": "2018-01",
+      "train_end": "2025-08",
+      "test_start": "2025-09",
+      "test_end": "2025-11",
+      "test_prediction": [
+        0.2540220152413397,
+        0.2540220152413397,
+        0.2540220152413397
+      ],
+      "test_actual": [
+        0.5071851225697532,
+        -0.08453085376162184,
+        -0.5922165820642977
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "inflation",
+      "series_id": "aa1fc62fe44983cccb2c2920801381a7d273d9f5760df7859b71ef44d47c0415",
+      "indicator": "Indice des prix à la consommation (Mensuel) (Base 100 2017)",
+      "category": "Casablanca | (GR) GENERAL",
+      "frequency": "monthly",
+      "unit": "% YoY",
+      "model": "seasonal_naive",
+      "horizon": 3,
+      "best_params": {},
+      "validation_folds": 4,
+      "validation": {
+        "mae": 1.4433691573824996,
+        "rmse": 1.556398217490922,
+        "mase": 0.5413060380667006
+      },
+      "test": {
+        "mae": 0.5648813197013713,
+        "rmse": 0.7197710547331172,
+        "mase": 0.22632393247896426
+      },
+      "train_start": "2018-01",
+      "train_end": "2025-08",
+      "test_start": "2025-09",
+      "test_end": "2025-11",
+      "test_prediction": [
+        0.3392705682782049,
+        0.25423728813558366,
+        0.5957446808510625
+      ],
+      "test_actual": [
+        0.5071851225697532,
+        -0.08453085376162184,
+        -0.5922165820642977
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "inflation",
+      "series_id": "aa1fc62fe44983cccb2c2920801381a7d273d9f5760df7859b71ef44d47c0415",
+      "indicator": "Indice des prix à la consommation (Mensuel) (Base 100 2017)",
+      "category": "Casablanca | (GR) GENERAL",
+      "frequency": "monthly",
+      "unit": "% YoY",
+      "model": "ets",
+      "horizon": 3,
+      "best_params": {
+        "trend": null,
+        "damped": false
+      },
+      "validation_folds": 4,
+      "validation": {
+        "mae": 0.9080308116231551,
+        "rmse": 0.9804016850111753,
+        "mase": 0.3408002256598336
+      },
+      "test": {
+        "mae": 0.4829446149365226,
+        "rmse": 0.5524054423804557,
+        "mase": 0.19349537789593785
+      },
+      "train_start": "2018-01",
+      "train_end": "2025-08",
+      "test_start": "2025-09",
+      "test_end": "2025-11",
+      "test_prediction": [
+        0.2649012864138948,
+        0.2649012864138948,
+        0.2649012864138948
+      ],
+      "test_actual": [
+        0.5071851225697532,
+        -0.08453085376162184,
+        -0.5922165820642977
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "inflation",
+      "series_id": "aa1fc62fe44983cccb2c2920801381a7d273d9f5760df7859b71ef44d47c0415",
+      "indicator": "Indice des prix à la consommation (Mensuel) (Base 100 2017)",
+      "category": "Casablanca | (GR) GENERAL",
+      "frequency": "monthly",
+      "unit": "% YoY",
+      "model": "ridge",
+      "horizon": 3,
+      "best_params": {
+        "lags": 12,
+        "alpha": 0.1
+      },
+      "validation_folds": 4,
+      "validation": {
+        "mae": 0.7046069785826166,
+        "rmse": 0.837107108522684,
+        "mase": 0.26609075736317667
+      },
+      "test": {
+        "mae": 1.1460390618288219,
+        "rmse": 1.1956316073588433,
+        "mase": 0.4591691355358023
+      },
+      "train_start": "2018-01",
+      "train_end": "2025-08",
+      "test_start": "2025-09",
+      "test_end": "2025-11",
+      "test_prediction": [
+        1.1717352241219032,
+        1.2843529740800441,
+        0.8124666740283522
+      ],
+      "test_actual": [
+        0.5071851225697532,
+        -0.08453085376162184,
+        -0.5922165820642977
+      ],
+      "validation_champion": true
+    },
+    {
+      "domain": "inflation",
+      "series_id": "aa1fc62fe44983cccb2c2920801381a7d273d9f5760df7859b71ef44d47c0415",
+      "indicator": "Indice des prix à la consommation (Mensuel) (Base 100 2017)",
+      "category": "Casablanca | (GR) GENERAL",
+      "frequency": "monthly",
+      "unit": "% YoY",
+      "model": "naive",
+      "horizon": 6,
+      "best_params": {},
+      "validation_folds": 4,
+      "validation": {
+        "mae": 1.1399539177101523,
+        "rmse": 1.286929657168252,
+        "mase": 0.45837103742802565
+      },
+      "test": {
+        "mae": 0.5630582642855819,
+        "rmse": 0.6164687153525131,
+        "mase": 0.2255935116694274
+      },
+      "train_start": "2018-01",
+      "train_end": "2025-08",
+      "test_start": "2025-09",
+      "test_end": "2026-02",
+      "test_prediction": [
+        0.2540220152413397,
+        0.2540220152413397,
+        0.2540220152413397,
+        0.2540220152413397,
+        0.2540220152413397,
+        0.2540220152413397
+      ],
+      "test_actual": [
+        0.5071851225697532,
+        -0.08453085376162184,
+        -0.5922165820642977,
+        -0.16963528413910245,
+        -0.33755274261604296,
+        -0.6711409395973145
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "inflation",
+      "series_id": "aa1fc62fe44983cccb2c2920801381a7d273d9f5760df7859b71ef44d47c0415",
+      "indicator": "Indice des prix à la consommation (Mensuel) (Base 100 2017)",
+      "category": "Casablanca | (GR) GENERAL",
+      "frequency": "monthly",
+      "unit": "% YoY",
+      "model": "seasonal_naive",
+      "horizon": 6,
+      "best_params": {},
+      "validation_folds": 4,
+      "validation": {
+        "mae": 3.1388970275094796,
+        "rmse": 3.3284565752175617,
+        "mase": 1.2998802792415691
+      },
+      "test": {
+        "mae": 1.1506456989513045,
+        "rmse": 1.5465113780503421,
+        "mase": 0.46101481920899406
+      },
+      "train_start": "2018-01",
+      "train_end": "2025-08",
+      "test_start": "2025-09",
+      "test_end": "2026-02",
+      "test_prediction": [
+        0.3392705682782049,
+        0.25423728813558366,
+        0.5957446808510625,
+        0.1699235344095218,
+        1.4554794520547976,
+        2.405498281786933
+      ],
+      "test_actual": [
+        0.5071851225697532,
+        -0.08453085376162184,
+        -0.5922165820642977,
+        -0.16963528413910245,
+        -0.33755274261604296,
+        -0.6711409395973145
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "inflation",
+      "series_id": "aa1fc62fe44983cccb2c2920801381a7d273d9f5760df7859b71ef44d47c0415",
+      "indicator": "Indice des prix à la consommation (Mensuel) (Base 100 2017)",
+      "category": "Casablanca | (GR) GENERAL",
+      "frequency": "monthly",
+      "unit": "% YoY",
+      "model": "ets",
+      "horizon": 6,
+      "best_params": {
+        "trend": null,
+        "damped": false
+      },
+      "validation_folds": 4,
+      "validation": {
+        "mae": 1.1308271275641009,
+        "rmse": 1.2774742546938753,
+        "mase": 0.4549075728908333
+      },
+      "test": {
+        "mae": 0.570311111733952,
+        "rmse": 0.6249537656809804,
+        "mase": 0.22849941933345305
+      },
+      "train_start": "2018-01",
+      "train_end": "2025-08",
+      "test_start": "2025-09",
+      "test_end": "2026-02",
+      "test_prediction": [
+        0.2649012864138948,
+        0.2649012864138948,
+        0.2649012864138948,
+        0.2649012864138948,
+        0.2649012864138948,
+        0.2649012864138948
+      ],
+      "test_actual": [
+        0.5071851225697532,
+        -0.08453085376162184,
+        -0.5922165820642977,
+        -0.16963528413910245,
+        -0.33755274261604296,
+        -0.6711409395973145
+      ],
+      "validation_champion": true
+    },
+    {
+      "domain": "inflation",
+      "series_id": "aa1fc62fe44983cccb2c2920801381a7d273d9f5760df7859b71ef44d47c0415",
+      "indicator": "Indice des prix à la consommation (Mensuel) (Base 100 2017)",
+      "category": "Casablanca | (GR) GENERAL",
+      "frequency": "monthly",
+      "unit": "% YoY",
+      "model": "sarima",
+      "horizon": 6,
+      "best_params": {
+        "order": [
+          0,
+          1,
+          1
+        ],
+        "seasonal_order": [
+          0,
+          1,
+          1,
+          12
+        ]
+      },
+      "validation_folds": 4,
+      "validation": {
+        "mae": 1.2497742713720874,
+        "rmse": 1.3965255234941052,
+        "mase": 0.5036747880257821
+      },
+      "test": {
+        "mae": 0.4960221835042779,
+        "rmse": 0.5545384511779732,
+        "mase": 0.1987350037116444
+      },
+      "train_start": "2018-01",
+      "train_end": "2025-08",
+      "test_start": "2025-09",
+      "test_end": "2026-02",
+      "test_prediction": [
+        0.184971354953115,
+        0.23946136989350994,
+        0.14142523171287952,
+        0.07589826130947502,
+        0.08732112533246772,
+        0.2547369429823174
+      ],
+      "test_actual": [
+        0.5071851225697532,
+        -0.08453085376162184,
+        -0.5922165820642977,
+        -0.16963528413910245,
+        -0.33755274261604296,
+        -0.6711409395973145
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "inflation",
+      "series_id": "aa1fc62fe44983cccb2c2920801381a7d273d9f5760df7859b71ef44d47c0415",
+      "indicator": "Indice des prix à la consommation (Mensuel) (Base 100 2017)",
+      "category": "Casablanca | (GR) GENERAL",
+      "frequency": "monthly",
+      "unit": "% YoY",
+      "model": "ridge",
+      "horizon": 6,
+      "best_params": {
+        "lags": 12,
+        "alpha": 10.0
+      },
+      "validation_folds": 4,
+      "validation": {
+        "mae": 1.5331615395772245,
+        "rmse": 1.68536829709879,
+        "mase": 0.6324019099317816
+      },
+      "test": {
+        "mae": 1.329842489782089,
+        "rmse": 1.3807773817338473,
+        "mase": 0.5328113558865993
+      },
+      "train_start": "2018-01",
+      "train_end": "2025-08",
+      "test_start": "2025-09",
+      "test_end": "2026-02",
+      "test_prediction": [
+        1.1127422104027345,
+        1.2530463882220864,
+        0.9835149260152234,
+        1.0521049729125371,
+        1.1026321521703046,
+        1.1271230093610232
+      ],
+      "test_actual": [
+        0.5071851225697532,
+        -0.08453085376162184,
+        -0.5922165820642977,
+        -0.16963528413910245,
+        -0.33755274261604296,
+        -0.6711409395973145
+      ],
+      "validation_champion": false
+    }
+  ]
+}
