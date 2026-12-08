@@ -13,6 +13,7 @@ from pathlib import Path
 
 import mlflow
 import numpy as np
+from mlflow.tracking import MlflowClient
 from sklearn.linear_model import Ridge
 from statsmodels.tsa.holtwinters import ExponentialSmoothing
 from statsmodels.tsa.statespace.sarimax import SARIMAX
@@ -151,8 +152,14 @@ def run_domain(workspace: Path, domain: str) -> dict[str, object]:
 
     mlflow_dir = worktree / "work" / f"ml-{domain}" / "mlflow"
     mlflow_dir.mkdir(parents=True, exist_ok=True)
-    db = (mlflow_dir / "pilot.sqlite3").resolve().as_posix()
-    mlflow.set_tracking_uri(f"sqlite:///{db}")
+    db = (mlflow_dir / "pilot_isolated.sqlite3").resolve().as_posix()
+    tracking_uri = f"sqlite:///{db}"
+    artifact_root = worktree / "work" / f"ml-{domain}" / "artifacts" / "mlflow"
+    artifact_root.mkdir(parents=True, exist_ok=True)
+    client = MlflowClient(tracking_uri=tracking_uri)
+    if client.get_experiment_by_name(experiment_name) is None:
+        client.create_experiment(experiment_name, artifact_location=artifact_root.resolve().as_uri())
+    mlflow.set_tracking_uri(tracking_uri)
     mlflow.set_experiment(experiment_name)
     runner_commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=Path(__file__).resolve().parents[2], text=True).strip()
 

@@ -13,6 +13,7 @@ from pathlib import Path
 
 import mlflow
 import numpy as np
+from mlflow.tracking import MlflowClient
 from sklearn.ensemble import IsolationForest
 from sklearn.preprocessing import StandardScaler
 from statsmodels.tsa.seasonal import STL
@@ -28,9 +29,16 @@ def git_value(root: Path, *args: str) -> str:
 
 
 def mlflow_setup(worktree: Path, experiment: str) -> None:
-    directory = worktree / "work" / f"ml-{worktree.name.removeprefix('work-ml-')}" / "mlflow"
+    task_dir = worktree / "work" / f"ml-{worktree.name.removeprefix('work-ml-')}"
+    directory = task_dir / "mlflow"
     directory.mkdir(parents=True, exist_ok=True)
-    mlflow.set_tracking_uri(f"sqlite:///{(directory / 'pilot.sqlite3').resolve().as_posix()}")
+    tracking_uri = f"sqlite:///{(directory / 'pilot_isolated.sqlite3').resolve().as_posix()}"
+    artifact_root = task_dir / "artifacts" / "mlflow"
+    artifact_root.mkdir(parents=True, exist_ok=True)
+    client = MlflowClient(tracking_uri=tracking_uri)
+    if client.get_experiment_by_name(experiment) is None:
+        client.create_experiment(experiment, artifact_location=artifact_root.resolve().as_uri())
+    mlflow.set_tracking_uri(tracking_uri)
     mlflow.set_experiment(experiment)
 
 
