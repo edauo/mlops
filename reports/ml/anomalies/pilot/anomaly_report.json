@@ -1,11 +1,13 @@
 {
   "domain": "anomalies",
   "status": "exploratory_unlabeled",
-  "git_commit": "fc420bf71b8380cf5f17f9eecedef5e88951527d",
+  "git_commit": "8d696fba9e214e543d4487f12eea10dafff83e48",
   "branch": "feature/ml-anomalies",
-  "runner_commit": "457935195827a9c83c72132d6a9f8afcfd55462d",
+  "runner_commit": "8e3c06380a62fc9e07f3277a3e3f278827ec0ed7",
   "gold_sha256": "3a535e20e15f95e037bf643b5f3b0051fadf4f7ba4f278f42c66006ef0c7ca24",
   "dataset_sha256": "da9978af14a51835070c2b65a2814e278d6408cd548f3f9c145bd3f20bd26135",
+  "dvc_version": "3.67.1",
+  "dvc_pointer_sha256": "49d6de0e76d5aa5009f60fcc8a0c01546898692bcbea1c112484e6f83c43e686",
   "seed": 20261208,
   "protocol": "Rolling MAD/z-score use past-only windows; Isolation Forest is fitted on first 80% and scored on the last 20%; robust STL is retrospective.",
   "limits": [
