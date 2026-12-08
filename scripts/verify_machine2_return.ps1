@@ -18,6 +18,14 @@ Get-Content $manifest | ForEach-Object {
     }
 }
 if ($count -eq 0) { throw 'Aucune ligne valide dans le manifeste.' }
-git bundle verify $bundle
-if ($LASTEXITCODE -ne 0) { throw 'Bundle de branches invalide.' }
+$tempRoot = [IO.Path]::GetFullPath($env:TEMP)
+$checkRepo = [IO.Path]::GetFullPath((Join-Path $tempRoot ("bn-return-check-" + [guid]::NewGuid().ToString('N'))))
+if (-not $checkRepo.StartsWith($tempRoot.TrimEnd('\') + '\', [StringComparison]::OrdinalIgnoreCase)) { throw 'Chemin temporaire de vérification invalide.' }
+New-Item -ItemType Directory -Path $checkRepo | Out-Null
+try {
+    git init --bare $checkRepo | Out-Null
+    if ($LASTEXITCODE -ne 0) { throw 'Initialisation du dépôt temporaire échouée.' }
+    git -C $checkRepo bundle verify $bundle
+    if ($LASTEXITCODE -ne 0) { throw 'Bundle de branches invalide.' }
+} finally { Remove-Item -LiteralPath $checkRepo -Recurse -Force }
 Write-Host "Retour machine 2 validé : $count fichiers contrôlés."

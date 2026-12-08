@@ -10,7 +10,7 @@ $refs = @('feature/ml-inflation','feature/ml-unemployment','feature/ml-credit','
 $args = @('bundle','create',(Join-Path $out 'machine2-branches.bundle')) + $refs
 git -C $repoPath @args
 if ($LASTEXITCODE -ne 0) { throw 'Création du bundle de retour échouée.' }
-git bundle verify (Join-Path $out 'machine2-branches.bundle')
+git -C $repoPath bundle verify (Join-Path $out 'machine2-branches.bundle')
 if ($LASTEXITCODE -ne 0) { throw 'Vérification du bundle de retour échouée.' }
 foreach ($name in @('work-ml-inflation','work-ml-unemployment','work-ml-credit','work-ml-anomalies')) {
     $root = Join-Path $InstallRoot $name

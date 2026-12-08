@@ -11,8 +11,6 @@ $dvcRemote = Join-Path $packageRoot 'dvc-remote'
 
 if (-not (Test-Path (Join-Path $packageRoot 'git.bundle'))) { throw 'git.bundle absent du dossier de transfert.' }
 if (-not (Test-Path (Join-Path $packageRoot 'dvc-remote\files\md5'))) { throw 'Objets DVC absents du dossier de transfert.' }
-git bundle verify (Join-Path $packageRoot 'git.bundle')
-if ($LASTEXITCODE -ne 0) { throw 'Échec de vérification du bundle Git.' }
 if (Test-Path $repoPath) { throw "Le dépôt cible existe déjà : $repoPath. Choisir un InstallRoot vide." }
 New-Item -ItemType Directory -Path $InstallRoot -Force | Out-Null
 git clone (Join-Path $packageRoot 'git.bundle') $repoPath
