@@ -1,0 +1,4 @@
+# Dépendances directes campagne ML; versions retenues pour Python 3.14 / Windows x64.
+# Le lock complet du dépôt reste la source des versions runtime communes.
+-r requirements-win-py314.lock
+statsmodels==0.15.0

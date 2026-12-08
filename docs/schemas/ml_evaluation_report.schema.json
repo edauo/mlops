@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Beyond Numbers ML evaluation report",
+  "type": "object",
+  "required": [
+    "schema_version", "run_id", "domain", "target", "frequency", "gold", "dataset",
+    "git", "dvc", "machine", "seed", "splits", "metrics_by_series", "aggregate_metrics",
+    "promotion", "limitations"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "run_id": {"type": "string"},
+    "domain": {"type": "string"},
+    "target": {"type": "string"},
+    "frequency": {"enum": ["monthly", "quarterly", "annual", "cross_sectional"]},
+    "gold": {
+      "type": "object", "required": ["commit", "sha256"],
+      "properties": {"commit": {"type": "string"}, "sha256": {"type": "string"}}
+    },
+    "dataset": {
+      "type": "object", "required": ["dvc_version", "sha256", "rows", "series_count"],
+      "properties": {
+        "dvc_version": {"type": "string"}, "sha256": {"type": "string"},
+        "rows": {"type": "integer", "minimum": 0},
+        "series_count": {"type": "integer", "minimum": 0}
+      }
+    },
+    "git": {
+      "type": "object", "required": ["commit", "branch"],
+      "properties": {"commit": {"type": "string"}, "branch": {"type": "string"}}
+    },
+    "dvc": {
+      "type": "object", "required": ["version", "data_revision"],
+      "properties": {"version": {"type": "string"}, "data_revision": {"type": "string"}}
+    },
+    "machine": {
+      "type": "object", "required": ["id", "python", "platform"],
+      "properties": {
+        "id": {"type": "string"}, "python": {"type": "string"},
+        "platform": {"type": "string"}, "cpu": {"type": "string"}, "gpu": {"type": "string"}
+      }
+    },
+    "seed": {"type": "integer"},
+    "splits": {
+      "type": "object",
+      "required": ["train_start", "train_end", "test_start", "test_end", "horizons", "origins"],
+      "properties": {
+        "train_start": {"type": "string"}, "train_end": {"type": "string"},
+        "test_start": {"type": "string"}, "test_end": {"type": "string"},
+        "validation_start": {"type": ["string", "null"]},
+        "validation_end": {"type": ["string", "null"]},
+        "horizons": {"type": "array", "items": {"type": "integer", "minimum": 1}},
+        "origins": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "hyperparameters": {"type": "object"},
+    "metrics_by_series": {
+      "type": "array",
+      "items": {"type": "object", "required": ["series_id", "horizon", "metric_values"]}
+    },
+    "aggregate_metrics": {"type": "object", "required": ["macro", "micro", "weighting"]},
+    "promotion": {
+      "type": "object", "required": ["decision", "champion", "evidence"],
+      "properties": {
+        "decision": {"enum": ["promote", "retain_baseline", "inconclusive"]},
+        "champion": {"type": "string"},
+        "evidence": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "limitations": {"type": "array", "items": {"type": "string"}},
+    "explainability": {"type": "object"},
+    "artifacts": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": false
+}

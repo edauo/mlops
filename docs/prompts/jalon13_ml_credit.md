@@ -1,0 +1,9 @@
+# Mission Work — Financement et crédit
+
+Travaille seulement dans `work-ml-credit`, branche `feature/ml-credit`. Lis et respecte contrat commun, audit et préparation. Vérifie commit commun, Gold SHA, DVC et environnement; arrête-toi à toute divergence. Sources data.gov.ma uniquement via Gold. Ne modifie ni master, Gold, PostgreSQL, assistant ou composants centraux. Aucun entraînement avant préparation commune.
+
+Cible : encours certifiés mensuels ou trimestriels, en séparant chaque famille, catégorie, unité, unité de compte, périmètre et fréquence. Ne jamais agréger des stocks entre périodes, convertir un trimestre en mois, additionner catégories qui se recouvrent ou confondre encours avec nouveaux crédits. Traiter explicitement les trous (dont microcrédit), périodes et révisions. Sélectionner uniquement des séries suffisamment longues et stables; exclusions traçables. Baselines dernière valeur et saisonnière seulement si saisonnalité justifiée; ETS/SARIMA/Ridge retardé. Horizons fixés après profilage par fréquence, jamais de mélange mensuel/trimestriel. Features contemporaines interdites sans date de publication vérifiée.
+
+Réalise les 14 étapes: profilage/sélection, features, dataset DVC, baselines, candidats, backtest chronologique, tuning borné, runs MLflow, évaluation par série/famille/horizon, explication (coefficients/composantes/résidus), packaging signé et exemples, tests reproductibilité/anti-fuite, rapport JSON valide et humain, commit sur branche dédiée. Enregistre commit, version DVC, SHA Gold/dataset, dates train/test/origines, paramètres, seed et machine. MAE/RMSE/MASE (direction si utile), macro/micro distincts. Baseline peut rester championne.
+
+Outputs isolés `work/ml-credit/`; jusqu'à trois entraînements simultanés sur machine 2 avec surveillance ressources. N'invente aucun score ni série. Rapporte intégrité sémantique, exclusions, trous et limites. En fin, fournis preuves réelles, commit, artefacts et décision prudente.
