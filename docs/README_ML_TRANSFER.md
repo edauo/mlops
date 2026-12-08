@@ -1,5 +1,7 @@
 # Package de transfert Beyond Numbers ML
 
+**Parcours actif mis à jour :** machine 2 indisponible; les sept chantiers sont regroupés sur machine 1. Pour préparer l'environnement local et les sept worktrees, exécuter `work-mlops/scripts/setup_machine1_ml.ps1`. Les instructions ci-dessous de transfert vers machine 2 sont archivées et ne font plus partie du parcours actif.
+
 Le dossier transféré contient un bundle Git autonome, le Gold certifié, les objets du remote DVC local et les dépendances épinglées. Le remote a été reconstruit à partir des 17 fichiers du snapshot, puis son hash de répertoire a été comparé au pointeur versionné `179edad9d1eb67091c624cf3aa2f1464.dir`. Le SHA-256 du fichier de faits doit être `3a535e20e15f95e037bf643b5f3b0051fadf4f7ba4f278f42c66006ef0c7ca24`.
 
 ## Installation machine 2 (Windows)

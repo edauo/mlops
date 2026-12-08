@@ -17,7 +17,7 @@
 
 ## Branches et isolation
 
-Les sept branches démarrent du même commit préparatoire documenté par le bundle. Worktrees sur la machine 1 : `work-ml-gdp`, `work-ml-regions`, `work-mlops`. Worktrees à installer sur la machine 2 : `work-ml-inflation`, `work-ml-unemployment`, `work-ml-credit`, `work-ml-anomalies`.
+Les sept branches démarrent du même commit préparatoire documenté par le bundle. La machine 2 étant indisponible, les sept worktrees sont maintenant exécutés localement sur une seule machine : `work-ml-gdp`, `work-ml-regions`, `work-mlops`, `work-ml-inflation`, `work-ml-unemployment`, `work-ml-credit` et `work-ml-anomalies`. Le package de transfert est conservé comme sauvegarde, mais ne fait plus partie du parcours actif.
 
 Fichiers partagés en lecture seule pour les six chantiers modèles : `app/ml_contract/**`, `docs/jalon_13_contrat_ml_commun.md`, `docs/schemas/ml_evaluation_report.schema.json`, fichiers de lock et `data/mlops/gold_snapshot/**`. Ne jamais modifier ces chemins dans une branche modèle.
 
@@ -35,7 +35,7 @@ Chaque worktree doit garder sorties et caches distincts : `work/<mission>/`, `wo
 
 ## Capacité et arrêt
 
-Limite initiale : deux entraînements sur machine 1, trois sur machine 2; mesure de RAM/VRAM requise au démarrage. Cette livraison est une préparation : aucun modèle n'a été entraîné. Commencer les chantiers en parallèle seulement après validation de l'installation machine 2 et du contrat commun.
+Ressources locales observées : 16 Go RAM déclarés, NVIDIA RTX 3050 avec 4 Go VRAM; au contrôle, la VRAM était libre. Les modèles retenus sont classiques et peuvent tourner sur CPU. Commencer avec un seul entraînement actif; après observation de la RAM, VRAM et temps de réponse, autoriser au plus deux si la machine reste stable. Ne pas lancer de jobs simultanés en aveugle. Le Gold est copié et son SHA-256 vérifié dans les sept worktrees. Aucun modèle n'a été entraîné. Les dépendances restent à installer : le DNS vers PyPI échoue dans l'environnement actuel. Le script `work-mlops/scripts/setup_machine1_ml.ps1` automatise la reprise; l'entraînement ne commence qu'après son succès et la validation DVC.
 
 ## MLOps TP1–TP11
 
