@@ -17,6 +17,7 @@ from mlflow.tracking import MlflowClient
 from sklearn.linear_model import Ridge
 from statsmodels.tsa.holtwinters import ExponentialSmoothing
 from statsmodels.tsa.statespace.sarimax import SARIMAX
+from statsmodels.tools.sm_exceptions import ConvergenceWarning
 
 
 TASKS = {
@@ -78,13 +79,17 @@ def forecast(name: str, params: dict[str, object], train: np.ndarray, horizon: i
         ).fit(optimized=True)
         return list(map(float, fit.forecast(horizon)))
     if name == "sarima":
-        fit = SARIMAX(
-            train,
-            order=tuple(params["order"]),
-            seasonal_order=tuple(params["seasonal_order"]),
-            enforce_stationarity=False,
-            enforce_invertibility=False,
-        ).fit(disp=False, maxiter=100)
+        with warnings.catch_warnings(record=True) as caught:
+            warnings.simplefilter("always", ConvergenceWarning)
+            fit = SARIMAX(
+                train,
+                order=tuple(params["order"]),
+                seasonal_order=tuple(params["seasonal_order"]),
+                enforce_stationarity=False,
+                enforce_invertibility=False,
+            ).fit(disp=False, maxiter=200)
+        if any(issubclass(w.category, ConvergenceWarning) for w in caught) or not fit.mle_retvals.get("converged", True):
+            raise RuntimeError("SARIMA optimizer did not converge; candidate excluded")
         return list(map(float, fit.forecast(horizon)))
     raise ValueError(f"Unsupported model: {name}")
 
@@ -152,9 +157,9 @@ def run_domain(workspace: Path, domain: str) -> dict[str, object]:
 
     mlflow_dir = worktree / "work" / f"ml-{domain}" / "mlflow"
     mlflow_dir.mkdir(parents=True, exist_ok=True)
-    db = (mlflow_dir / "pilot_isolated.sqlite3").resolve().as_posix()
+    db = (mlflow_dir / "pilot_verified.sqlite3").resolve().as_posix()
     tracking_uri = f"sqlite:///{db}"
-    artifact_root = worktree / "work" / f"ml-{domain}" / "artifacts" / "mlflow"
+    artifact_root = worktree / "work" / f"ml-{domain}" / "artifacts" / "mlflow" / "verified"
     artifact_root.mkdir(parents=True, exist_ok=True)
     client = MlflowClient(tracking_uri=tracking_uri)
     if client.get_experiment_by_name(experiment_name) is None:
@@ -165,6 +170,7 @@ def run_domain(workspace: Path, domain: str) -> dict[str, object]:
 
     results = []
     predictions = []
+    candidate_failures = []
     for sid, (meta, y, period_labels) in series_map.items():
         if len(y) <= cfg["holdout"] + max(cfg["horizons"]):
             raise ValueError(f"Series too short after target transform: {sid}")
@@ -185,7 +191,7 @@ def run_domain(workspace: Path, domain: str) -> dict[str, object]:
                             pred = np.asarray(forecast(model_name, params, y[:origin], horizon, season), dtype=float)
                             fold_metrics.append(metrics(y[origin:origin + horizon], pred, y[:origin], season))
                         except Exception as error:
-                            warnings.warn(f"Candidate failed {domain}/{model_name}/{params}: {error}")
+                            candidate_failures.append({"series_id": sid, "model": model_name, "horizon": horizon, "origin": period_labels[origin], "params": params, "error": str(error)})
                             fold_metrics = []
                             break
                     if fold_metrics:
@@ -195,7 +201,11 @@ def run_domain(workspace: Path, domain: str) -> dict[str, object]:
                     continue
                 candidates.sort(key=lambda item: item[0])
                 _, best_params, fold_metrics = candidates[0]
-                final_forecast = np.asarray(forecast(model_name, best_params, test_train, horizon, season), dtype=float)
+                try:
+                    final_forecast = np.asarray(forecast(model_name, best_params, test_train, horizon, season), dtype=float)
+                except Exception as error:
+                    candidate_failures.append({"series_id": sid, "model": model_name, "horizon": horizon, "origin": period_labels[test_start], "params": best_params, "error": str(error)})
+                    continue
                 actual = y[test_start:test_start + horizon]
                 final_metrics = metrics(actual, final_forecast, test_train, season)
                 validation_mean = {key: float(np.mean([m[key] for m in fold_metrics if m[key] is not None])) if any(m[key] is not None for m in fold_metrics) else None for key in ("mae", "rmse", "mase")}
@@ -262,6 +272,7 @@ def run_domain(workspace: Path, domain: str) -> dict[str, object]:
         "machine_id": machine,
         "protocol": "CPU, expanding-window rolling-origin validation; hyperparameters selected on validation folds; fixed final chronological holdout scored once; no random split.",
         "no_final_promotion": "Pilot results do not establish a production champion; the held-out test is reported for diagnostic review only.",
+        "candidate_failures": candidate_failures,
         "results": results,
     }
     output = worktree / "reports" / "ml" / domain / "pilot"

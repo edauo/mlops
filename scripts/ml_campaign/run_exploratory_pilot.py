@@ -32,8 +32,8 @@ def mlflow_setup(worktree: Path, experiment: str) -> None:
     task_dir = worktree / "work" / f"ml-{worktree.name.removeprefix('work-ml-')}"
     directory = task_dir / "mlflow"
     directory.mkdir(parents=True, exist_ok=True)
-    tracking_uri = f"sqlite:///{(directory / 'pilot_isolated.sqlite3').resolve().as_posix()}"
-    artifact_root = task_dir / "artifacts" / "mlflow"
+    tracking_uri = f"sqlite:///{(directory / 'pilot_verified.sqlite3').resolve().as_posix()}"
+    artifact_root = task_dir / "artifacts" / "mlflow" / "verified"
     artifact_root.mkdir(parents=True, exist_ok=True)
     client = MlflowClient(tracking_uri=tracking_uri)
     if client.get_experiment_by_name(experiment) is None:
