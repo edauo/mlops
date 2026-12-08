@@ -1,0 +1,809 @@
+{
+  "domain": "credit",
+  "target": "certified_credit_outstanding",
+  "experiment": "beyond-numbers/credit/certified_credit_outstanding/quarterly/h1-4/feature-ml-credit",
+  "git_commit": "69d0ad965587421f445df28195539d1b5214edee",
+  "runner_commit": "457935195827a9c83c72132d6a9f8afcfd55462d",
+  "branch": "feature/ml-credit",
+  "dvc_version": "62569a426ecf591eab071379c7df29fa3d0288faa573fe2ba6aefc7b77db254c",
+  "gold_sha256": "3a535e20e15f95e037bf643b5f3b0051fadf4f7ba4f278f42c66006ef0c7ca24",
+  "dataset_sha256": "27ca13d3e047f2a9fb78635657aacaad10a4af43b17d6d7b6e9e116515f27740",
+  "machine_id": "MSI",
+  "protocol": "CPU, expanding-window rolling-origin validation; hyperparameters selected on validation folds; fixed final chronological holdout scored once; no random split.",
+  "no_final_promotion": "Pilot results do not establish a production champion; the held-out test is reported for diagnostic review only.",
+  "candidate_failures": [],
+  "results": [
+    {
+      "domain": "credit",
+      "series_id": "9acdb4df6f6e3be3e2eaecc65177b8c67a0dae6732e2b4ca84bf0e7757e0f9c7",
+      "indicator": "Crédits  immobiliers",
+      "category": "Crédits  immobiliers",
+      "frequency": "quarterly",
+      "unit": "MDH",
+      "model": "naive",
+      "horizon": 1,
+      "best_params": {},
+      "validation_folds": 4,
+      "validation": {
+        "mae": 2956.9104616779514,
+        "rmse": 2956.9104616779514,
+        "mase": 0.2063660462538724
+      },
+      "test": {
+        "mae": 2234.3660635756096,
+        "rmse": 2234.3660635756096,
+        "mase": 0.15824164837670343
+      },
+      "train_start": "2006Q4",
+      "train_end": "2021Q3",
+      "test_start": "2021Q4",
+      "test_end": "2021Q4",
+      "test_prediction": [
+        290496.7605799195
+      ],
+      "test_actual": [
+        292731.1266434951
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "credit",
+      "series_id": "9acdb4df6f6e3be3e2eaecc65177b8c67a0dae6732e2b4ca84bf0e7757e0f9c7",
+      "indicator": "Crédits  immobiliers",
+      "category": "Crédits  immobiliers",
+      "frequency": "quarterly",
+      "unit": "MDH",
+      "model": "seasonal_naive",
+      "horizon": 1,
+      "best_params": {},
+      "validation_folds": 4,
+      "validation": {
+        "mae": 9735.375179582348,
+        "rmse": 9735.375179582348,
+        "mase": 0.681516841075964
+      },
+      "test": {
+        "mae": 7404.192242295714,
+        "rmse": 7404.192242295714,
+        "mase": 0.5243776319462641
+      },
+      "train_start": "2006Q4",
+      "train_end": "2021Q3",
+      "test_start": "2021Q4",
+      "test_end": "2021Q4",
+      "test_prediction": [
+        285326.9344011994
+      ],
+      "test_actual": [
+        292731.1266434951
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "credit",
+      "series_id": "9acdb4df6f6e3be3e2eaecc65177b8c67a0dae6732e2b4ca84bf0e7757e0f9c7",
+      "indicator": "Crédits  immobiliers",
+      "category": "Crédits  immobiliers",
+      "frequency": "quarterly",
+      "unit": "MDH",
+      "model": "ets",
+      "horizon": 1,
+      "best_params": {
+        "trend": "add",
+        "damped": true
+      },
+      "validation_folds": 4,
+      "validation": {
+        "mae": 2563.661652312585,
+        "rmse": 2563.661652312585,
+        "mase": 0.1792113009116493
+      },
+      "test": {
+        "mae": 265.1421544717159,
+        "rmse": 265.1421544717159,
+        "mase": 0.018777823500690256
+      },
+      "train_start": "2006Q4",
+      "train_end": "2021Q3",
+      "test_start": "2021Q4",
+      "test_end": "2021Q4",
+      "test_prediction": [
+        292465.9844890234
+      ],
+      "test_actual": [
+        292731.1266434951
+      ],
+      "validation_champion": true
+    },
+    {
+      "domain": "credit",
+      "series_id": "9acdb4df6f6e3be3e2eaecc65177b8c67a0dae6732e2b4ca84bf0e7757e0f9c7",
+      "indicator": "Crédits  immobiliers",
+      "category": "Crédits  immobiliers",
+      "frequency": "quarterly",
+      "unit": "MDH",
+      "model": "sarima",
+      "horizon": 1,
+      "best_params": {
+        "order": [
+          1,
+          0,
+          0
+        ],
+        "seasonal_order": [
+          1,
+          0,
+          0,
+          4
+        ]
+      },
+      "validation_folds": 4,
+      "validation": {
+        "mae": 2645.899031922876,
+        "rmse": 2645.899031922876,
+        "mase": 0.18524401279235725
+      },
+      "test": {
+        "mae": 2755.618466833199,
+        "rmse": 2755.618466833199,
+        "mase": 0.19515764027992896
+      },
+      "train_start": "2006Q4",
+      "train_end": "2021Q3",
+      "test_start": "2021Q4",
+      "test_end": "2021Q4",
+      "test_prediction": [
+        295486.7451103283
+      ],
+      "test_actual": [
+        292731.1266434951
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "credit",
+      "series_id": "9acdb4df6f6e3be3e2eaecc65177b8c67a0dae6732e2b4ca84bf0e7757e0f9c7",
+      "indicator": "Crédits  immobiliers",
+      "category": "Crédits  immobiliers",
+      "frequency": "quarterly",
+      "unit": "MDH",
+      "model": "ridge",
+      "horizon": 1,
+      "best_params": {
+        "lags": 8,
+        "alpha": 10.0
+      },
+      "validation_folds": 4,
+      "validation": {
+        "mae": 3034.8312201308727,
+        "rmse": 3034.8312201308727,
+        "mase": 0.2125013891753581
+      },
+      "test": {
+        "mae": 566.9909625946893,
+        "rmse": 566.9909625946893,
+        "mase": 0.04015527535899729
+      },
+      "train_start": "2006Q4",
+      "train_end": "2021Q3",
+      "test_start": "2021Q4",
+      "test_end": "2021Q4",
+      "test_prediction": [
+        292164.1356809004
+      ],
+      "test_actual": [
+        292731.1266434951
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "credit",
+      "series_id": "9acdb4df6f6e3be3e2eaecc65177b8c67a0dae6732e2b4ca84bf0e7757e0f9c7",
+      "indicator": "Crédits  immobiliers",
+      "category": "Crédits  immobiliers",
+      "frequency": "quarterly",
+      "unit": "MDH",
+      "model": "naive",
+      "horizon": 4,
+      "best_params": {},
+      "validation_folds": 4,
+      "validation": {
+        "mae": 6044.735356048361,
+        "rmse": 6569.024768709141,
+        "mase": 0.39600788935595965
+      },
+      "test": {
+        "mae": 4976.012416200872,
+        "rmse": 5362.706513689707,
+        "mase": 0.35240975949235875
+      },
+      "train_start": "2006Q4",
+      "train_end": "2021Q3",
+      "test_start": "2021Q4",
+      "test_end": "2022Q3",
+      "test_prediction": [
+        290496.7605799195,
+        290496.7605799195,
+        290496.7605799195,
+        290496.7605799195
+      ],
+      "test_actual": [
+        292731.1266434951,
+        294392.62227876147,
+        297435.0019606593,
+        297332.34110156563
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "credit",
+      "series_id": "9acdb4df6f6e3be3e2eaecc65177b8c67a0dae6732e2b4ca84bf0e7757e0f9c7",
+      "indicator": "Crédits  immobiliers",
+      "category": "Crédits  immobiliers",
+      "frequency": "quarterly",
+      "unit": "MDH",
+      "model": "seasonal_naive",
+      "horizon": 4,
+      "best_params": {},
+      "validation_folds": 4,
+      "validation": {
+        "mae": 9101.465618144435,
+        "rmse": 9239.881686546341,
+        "mase": 0.5943152249503287
+      },
+      "test": {
+        "mae": 7085.001648476609,
+        "rmse": 7117.579990006859,
+        "mase": 0.5017720049920822
+      },
+      "train_start": "2006Q4",
+      "train_end": "2021Q3",
+      "test_start": "2021Q4",
+      "test_end": "2022Q3",
+      "test_prediction": [
+        285326.9344011994,
+        286424.8292776886,
+        291302.5611317676,
+        290496.7605799195
+      ],
+      "test_actual": [
+        292731.1266434951,
+        294392.62227876147,
+        297435.0019606593,
+        297332.34110156563
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "credit",
+      "series_id": "9acdb4df6f6e3be3e2eaecc65177b8c67a0dae6732e2b4ca84bf0e7757e0f9c7",
+      "indicator": "Crédits  immobiliers",
+      "category": "Crédits  immobiliers",
+      "frequency": "quarterly",
+      "unit": "MDH",
+      "model": "ets",
+      "horizon": 4,
+      "best_params": {
+        "trend": "add",
+        "damped": false
+      },
+      "validation_folds": 4,
+      "validation": {
+        "mae": 2840.5027499444222,
+        "rmse": 3135.9776567307304,
+        "mase": 0.1904910598104002
+      },
+      "test": {
+        "mae": 1153.9788886305323,
+        "rmse": 1389.6280556417503,
+        "mase": 0.08172677006944364
+      },
+      "train_start": "2006Q4",
+      "train_end": "2021Q3",
+      "test_start": "2021Q4",
+      "test_end": "2022Q3",
+      "test_prediction": [
+        293582.2576831181,
+        295611.92048420664,
+        297641.5832852952,
+        299671.2460863837
+      ],
+      "test_actual": [
+        292731.1266434951,
+        294392.62227876147,
+        297435.0019606593,
+        297332.34110156563
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "credit",
+      "series_id": "9acdb4df6f6e3be3e2eaecc65177b8c67a0dae6732e2b4ca84bf0e7757e0f9c7",
+      "indicator": "Crédits  immobiliers",
+      "category": "Crédits  immobiliers",
+      "frequency": "quarterly",
+      "unit": "MDH",
+      "model": "sarima",
+      "horizon": 4,
+      "best_params": {
+        "order": [
+          0,
+          1,
+          1
+        ],
+        "seasonal_order": [
+          0,
+          1,
+          1,
+          4
+        ]
+      },
+      "validation_folds": 4,
+      "validation": {
+        "mae": 2271.4162930755556,
+        "rmse": 2609.432137556902,
+        "mase": 0.1508148263645113
+      },
+      "test": {
+        "mae": 1927.5976289406535,
+        "rmse": 1973.2962756769891,
+        "mase": 0.1365157801056408
+      },
+      "train_start": "2006Q4",
+      "train_end": "2021Q3",
+      "test_start": "2021Q4",
+      "test_end": "2022Q3",
+      "test_prediction": [
+        294520.0795203126,
+        295712.15598978853,
+        299886.4718230531,
+        299482.7751670899
+      ],
+      "test_actual": [
+        292731.1266434951,
+        294392.62227876147,
+        297435.0019606593,
+        297332.34110156563
+      ],
+      "validation_champion": true
+    },
+    {
+      "domain": "credit",
+      "series_id": "9acdb4df6f6e3be3e2eaecc65177b8c67a0dae6732e2b4ca84bf0e7757e0f9c7",
+      "indicator": "Crédits  immobiliers",
+      "category": "Crédits  immobiliers",
+      "frequency": "quarterly",
+      "unit": "MDH",
+      "model": "ridge",
+      "horizon": 4,
+      "best_params": {
+        "lags": 8,
+        "alpha": 0.1
+      },
+      "validation_folds": 4,
+      "validation": {
+        "mae": 3453.6145027511284,
+        "rmse": 3779.1044806499312,
+        "mase": 0.2262930382957588
+      },
+      "test": {
+        "mae": 438.9593645184068,
+        "rmse": 606.7779200926558,
+        "mase": 0.031087857331947157
+      },
+      "train_start": "2006Q4",
+      "train_end": "2021Q3",
+      "test_start": "2021Q4",
+      "test_end": "2022Q3",
+      "test_prediction": [
+        292164.1352893765,
+        294504.97246551595,
+        296367.98454035376,
+        297322.86260467063
+      ],
+      "test_actual": [
+        292731.1266434951,
+        294392.62227876147,
+        297435.0019606593,
+        297332.34110156563
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "credit",
+      "series_id": "bf7a51d9c15fa64b4d8910cfb041fa52ee5afe040d2d7b16bdb62f164e76c002",
+      "indicator": "Crédits à la consommation",
+      "category": "Crédits à la consommation",
+      "frequency": "quarterly",
+      "unit": "MDH",
+      "model": "naive",
+      "horizon": 1,
+      "best_params": {},
+      "validation_folds": 4,
+      "validation": {
+        "mae": 542.2484238509041,
+        "rmse": 542.2484238509041,
+        "mase": 0.1729107229115866
+      },
+      "test": {
+        "mae": 83.52186509864987,
+        "rmse": 83.52186509864987,
+        "mase": 0.02749222210289832
+      },
+      "train_start": "2006Q4",
+      "train_end": "2021Q3",
+      "test_start": "2021Q4",
+      "test_end": "2021Q4",
+      "test_prediction": [
+        55705.7895836274
+      ],
+      "test_actual": [
+        55622.26771852875
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "credit",
+      "series_id": "bf7a51d9c15fa64b4d8910cfb041fa52ee5afe040d2d7b16bdb62f164e76c002",
+      "indicator": "Crédits à la consommation",
+      "category": "Crédits à la consommation",
+      "frequency": "quarterly",
+      "unit": "MDH",
+      "model": "seasonal_naive",
+      "horizon": 1,
+      "best_params": {},
+      "validation_folds": 4,
+      "validation": {
+        "mae": 1429.956025569667,
+        "rmse": 1429.956025569667,
+        "mase": 0.4554593232244182
+      },
+      "test": {
+        "mae": 1373.9186875904852,
+        "rmse": 1373.9186875904852,
+        "mase": 0.45224178921228103
+      },
+      "train_start": "2006Q4",
+      "train_end": "2021Q3",
+      "test_start": "2021Q4",
+      "test_end": "2021Q4",
+      "test_prediction": [
+        54248.34903093826
+      ],
+      "test_actual": [
+        55622.26771852875
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "credit",
+      "series_id": "bf7a51d9c15fa64b4d8910cfb041fa52ee5afe040d2d7b16bdb62f164e76c002",
+      "indicator": "Crédits à la consommation",
+      "category": "Crédits à la consommation",
+      "frequency": "quarterly",
+      "unit": "MDH",
+      "model": "ets",
+      "horizon": 1,
+      "best_params": {
+        "trend": "add",
+        "damped": true
+      },
+      "validation_folds": 4,
+      "validation": {
+        "mae": 407.2817862125248,
+        "rmse": 407.2817862125248,
+        "mase": 0.12928089267130566
+      },
+      "test": {
+        "mae": 351.89007449056953,
+        "rmse": 351.89007449056953,
+        "mase": 0.11582883203426639
+      },
+      "train_start": "2006Q4",
+      "train_end": "2021Q3",
+      "test_start": "2021Q4",
+      "test_end": "2021Q4",
+      "test_prediction": [
+        55974.157793019316
+      ],
+      "test_actual": [
+        55622.26771852875
+      ],
+      "validation_champion": true
+    },
+    {
+      "domain": "credit",
+      "series_id": "bf7a51d9c15fa64b4d8910cfb041fa52ee5afe040d2d7b16bdb62f164e76c002",
+      "indicator": "Crédits à la consommation",
+      "category": "Crédits à la consommation",
+      "frequency": "quarterly",
+      "unit": "MDH",
+      "model": "sarima",
+      "horizon": 1,
+      "best_params": {
+        "order": [
+          0,
+          1,
+          1
+        ],
+        "seasonal_order": [
+          0,
+          1,
+          1,
+          4
+        ]
+      },
+      "validation_folds": 4,
+      "validation": {
+        "mae": 657.5647431323414,
+        "rmse": 657.5647431323414,
+        "mase": 0.21006322885907353
+      },
+      "test": {
+        "mae": 54.59981477725523,
+        "rmse": 54.59981477725523,
+        "mase": 0.01797218288720513
+      },
+      "train_start": "2006Q4",
+      "train_end": "2021Q3",
+      "test_start": "2021Q4",
+      "test_end": "2021Q4",
+      "test_prediction": [
+        55567.66790375149
+      ],
+      "test_actual": [
+        55622.26771852875
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "credit",
+      "series_id": "bf7a51d9c15fa64b4d8910cfb041fa52ee5afe040d2d7b16bdb62f164e76c002",
+      "indicator": "Crédits à la consommation",
+      "category": "Crédits à la consommation",
+      "frequency": "quarterly",
+      "unit": "MDH",
+      "model": "ridge",
+      "horizon": 1,
+      "best_params": {
+        "lags": 8,
+        "alpha": 10.0
+      },
+      "validation_folds": 4,
+      "validation": {
+        "mae": 609.6011198160559,
+        "rmse": 609.6011198160559,
+        "mase": 0.1943355126585941
+      },
+      "test": {
+        "mae": 982.7947328948649,
+        "rmse": 982.7947328948649,
+        "mase": 0.32349865566808345
+      },
+      "train_start": "2006Q4",
+      "train_end": "2021Q3",
+      "test_start": "2021Q4",
+      "test_end": "2021Q4",
+      "test_prediction": [
+        56605.06245142361
+      ],
+      "test_actual": [
+        55622.26771852875
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "credit",
+      "series_id": "bf7a51d9c15fa64b4d8910cfb041fa52ee5afe040d2d7b16bdb62f164e76c002",
+      "indicator": "Crédits à la consommation",
+      "category": "Crédits à la consommation",
+      "frequency": "quarterly",
+      "unit": "MDH",
+      "model": "naive",
+      "horizon": 4,
+      "best_params": {},
+      "validation_folds": 4,
+      "validation": {
+        "mae": 1069.7685958355983,
+        "rmse": 1261.2334644699442,
+        "mase": 0.320646626638528
+      },
+      "test": {
+        "mae": 968.7442643859158,
+        "rmse": 1192.2927868717106,
+        "mase": 0.31887377569872977
+      },
+      "train_start": "2006Q4",
+      "train_end": "2021Q3",
+      "test_start": "2021Q4",
+      "test_end": "2022Q3",
+      "test_prediction": [
+        55705.7895836274,
+        55705.7895836274,
+        55705.7895836274,
+        55705.7895836274
+      ],
+      "test_actual": [
+        55622.26771852875,
+        56225.97935286868,
+        57171.0017477471,
+        57511.84284271143
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "credit",
+      "series_id": "bf7a51d9c15fa64b4d8910cfb041fa52ee5afe040d2d7b16bdb62f164e76c002",
+      "indicator": "Crédits à la consommation",
+      "category": "Crédits à la consommation",
+      "frequency": "quarterly",
+      "unit": "MDH",
+      "model": "seasonal_naive",
+      "horizon": 4,
+      "best_params": {},
+      "validation_folds": 4,
+      "validation": {
+        "mae": 2090.272204128457,
+        "rmse": 2166.6637277285517,
+        "mase": 0.6290186554841902
+      },
+      "test": {
+        "mae": 1568.0421523144523,
+        "rmse": 1581.2468416376535,
+        "mase": 0.5161398523275134
+      },
+      "train_start": "2006Q4",
+      "train_end": "2021Q3",
+      "test_start": "2021Q4",
+      "test_end": "2022Q3",
+      "test_prediction": [
+        54248.34903093826,
+        54868.35550519773,
+        55436.42893283475,
+        55705.7895836274
+      ],
+      "test_actual": [
+        55622.26771852875,
+        56225.97935286868,
+        57171.0017477471,
+        57511.84284271143
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "credit",
+      "series_id": "bf7a51d9c15fa64b4d8910cfb041fa52ee5afe040d2d7b16bdb62f164e76c002",
+      "indicator": "Crédits à la consommation",
+      "category": "Crédits à la consommation",
+      "frequency": "quarterly",
+      "unit": "MDH",
+      "model": "ets",
+      "horizon": 4,
+      "best_params": {
+        "trend": "add",
+        "damped": true
+      },
+      "validation_folds": 4,
+      "validation": {
+        "mae": 787.3498880409593,
+        "rmse": 981.2520269500951,
+        "mase": 0.23910209070153982
+      },
+      "test": {
+        "mae": 453.96746420111776,
+        "rmse": 544.3119633753581,
+        "mase": 0.1494288272725416
+      },
+      "train_start": "2006Q4",
+      "train_end": "2021Q3",
+      "test_start": "2021Q4",
+      "test_end": "2022Q3",
+      "test_prediction": [
+        55974.157793019316,
+        56236.125514509666,
+        56490.756055212056,
+        56738.254914573554
+      ],
+      "test_actual": [
+        55622.26771852875,
+        56225.97935286868,
+        57171.0017477471,
+        57511.84284271143
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "credit",
+      "series_id": "bf7a51d9c15fa64b4d8910cfb041fa52ee5afe040d2d7b16bdb62f164e76c002",
+      "indicator": "Crédits à la consommation",
+      "category": "Crédits à la consommation",
+      "frequency": "quarterly",
+      "unit": "MDH",
+      "model": "sarima",
+      "horizon": 4,
+      "best_params": {
+        "order": [
+          0,
+          1,
+          1
+        ],
+        "seasonal_order": [
+          0,
+          1,
+          1,
+          4
+        ]
+      },
+      "validation_folds": 4,
+      "validation": {
+        "mae": 768.9945556747462,
+        "rmse": 972.0422158010449,
+        "mase": 0.23391182806325947
+      },
+      "test": {
+        "mae": 514.2063382566812,
+        "rmse": 665.5724591741615,
+        "mase": 0.16925717405105287
+      },
+      "train_start": "2006Q4",
+      "train_end": "2021Q3",
+      "test_start": "2021Q4",
+      "test_end": "2022Q3",
+      "test_prediction": [
+        55567.66790375149,
+        56084.121373452865,
+        56145.01024273737,
+        56677.4667888875
+      ],
+      "test_actual": [
+        55622.26771852875,
+        56225.97935286868,
+        57171.0017477471,
+        57511.84284271143
+      ],
+      "validation_champion": true
+    },
+    {
+      "domain": "credit",
+      "series_id": "bf7a51d9c15fa64b4d8910cfb041fa52ee5afe040d2d7b16bdb62f164e76c002",
+      "indicator": "Crédits à la consommation",
+      "category": "Crédits à la consommation",
+      "frequency": "quarterly",
+      "unit": "MDH",
+      "model": "ridge",
+      "horizon": 4,
+      "best_params": {
+        "lags": 8,
+        "alpha": 0.1
+      },
+      "validation_folds": 4,
+      "validation": {
+        "mae": 975.0861167665216,
+        "rmse": 1146.0581010064102,
+        "mase": 0.2963136852686359
+      },
+      "test": {
+        "mae": 943.7481724927802,
+        "rmse": 984.9580856872876,
+        "mase": 0.3106460127145235
+      },
+      "train_start": "2006Q4",
+      "train_end": "2021Q3",
+      "test_start": "2021Q4",
+      "test_end": "2022Q3",
+      "test_prediction": [
+        56605.06239442378,
+        57615.263137874485,
+        57856.79449297717,
+        58228.964326551635
+      ],
+      "test_actual": [
+        55622.26771852875,
+        56225.97935286868,
+        57171.0017477471,
+        57511.84284271143
+      ],
+      "validation_champion": false
+    }
+  ]
+}
