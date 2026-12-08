@@ -110,6 +110,16 @@ def rolling_robust_score(values: np.ndarray, window: int) -> np.ndarray:
     return scores
 
 
+def rolling_z_score(values: np.ndarray, window: int) -> np.ndarray:
+    scores = np.full(len(values), np.nan, dtype=float)
+    for index in range(window, len(values)):
+        history = values[index - window:index]
+        deviation = float(np.std(history, ddof=1))
+        if deviation > 0:
+            scores[index] = (values[index] - float(np.mean(history))) / deviation
+    return scores
+
+
 def run_anomalies(workspace: Path, runner_commit: str) -> dict[str, object]:
     worktree = workspace / "work-ml-anomalies"
     sample = worktree / "data/ml/anomalies/pilot/sample.csv"
@@ -140,7 +150,7 @@ def run_anomalies(workspace: Path, runner_commit: str) -> dict[str, object]:
 
         mad_score = rolling_robust_score(target, window)
         mad_flags = np.where(np.abs(mad_score) >= 3.5)[0]
-        z_score = rolling_robust_score(target, window)
+        z_score = rolling_z_score(target, window)
         z_flags = np.where(np.abs(z_score) >= 3.0)[0]
 
         stl_flags: list[int] = []
@@ -238,12 +248,15 @@ def run_anomalies(workspace: Path, runner_commit: str) -> dict[str, object]:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--workspace-root", type=Path, required=True)
+    parser.add_argument("--only", choices=("all", "regions", "anomalies"), default="all")
     args = parser.parse_args()
     workspace = args.workspace_root.resolve()
     runner_root = Path(__file__).resolve().parents[2]
     runner_commit = git_value(runner_root, "rev-parse", "HEAD")
-    print(json.dumps(run_regions(workspace, runner_commit), ensure_ascii=False))
-    print(json.dumps(run_anomalies(workspace, runner_commit), ensure_ascii=False))
+    if args.only in {"all", "regions"}:
+        print(json.dumps(run_regions(workspace, runner_commit), ensure_ascii=False))
+    if args.only in {"all", "anomalies"}:
+        print(json.dumps(run_anomalies(workspace, runner_commit), ensure_ascii=False))
 
 
 if __name__ == "__main__":
