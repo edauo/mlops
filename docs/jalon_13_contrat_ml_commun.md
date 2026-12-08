@@ -54,4 +54,4 @@ Rapport JSON valide le schéma `docs/schemas/ml_evaluation_report.schema.json`; 
 
 ## Exécution et ressources
 
-Limite initiale : 2 entraînements simultanés machine 1, 3 machine 2. Mesurer RAM/VRAM/températures/durée et réduire ces limites en cas de saturation. Les tâches utilisent des répertoires distincts pour `work/`, caches, DVC, MLflow et artefacts. Arrêt en cas d'écart Gold, d'empreinte, de version DVC, de branche ou de contrat.
+Machine unique pour la campagne actuelle : 16 Go RAM, RTX 3050 4 Go. Les candidats retenus sont des modèles statistiques/classiques, exécutés CPU par défaut; ne mobiliser la VRAM que si un besoin démontré le justifie. Limite initiale : un seul entraînement actif. Après mesure RAM/VRAM/température/durée et stabilité, autoriser deux jobs actifs au maximum. Les sept tâches gardent des répertoires distincts pour `work/`, caches, DVC, MLflow et artefacts. Arrêt en cas d'écart Gold, d'empreinte, de version DVC, de branche ou de contrat.
