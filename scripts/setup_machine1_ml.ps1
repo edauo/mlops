@@ -58,7 +58,15 @@ foreach ($task in $tasks) {
     $siteCachePath = Join-Path $workRoot 'dvc-site-cache'
     $remoteCache = Join-Path $workRoot 'mlflow'
     $artifacts = Join-Path $workRoot 'artifacts'
-    New-Item -ItemType Directory -Path $cachePath,$siteCachePath,$remoteCache,$artifacts -Force | Out-Null
+    $prefectHome = Join-Path $workRoot 'prefect'
+    New-Item -ItemType Directory -Path $cachePath,$siteCachePath,$remoteCache,$artifacts,$prefectHome -Force | Out-Null
+    $sqlitePath = (Join-Path $remoteCache 'mlflow.db').Replace('\','/')
+    $activationScript = @"
+`$env:DVC_SITE_CACHE_DIR = `"$siteCachePath`"
+`$env:PREFECT_HOME = `"$prefectHome`"
+`$env:MLFLOW_TRACKING_URI = `"sqlite:///$sqlitePath`"
+"@
+    Set-Content -LiteralPath (Join-Path $workRoot 'activate_ml_environment.ps1') -Value $activationScript -Encoding utf8
     $previousDvcSiteCache = $env:DVC_SITE_CACHE_DIR
     Push-Location $task.Path
     try {
