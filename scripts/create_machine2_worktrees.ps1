@@ -18,7 +18,12 @@ if ($LASTEXITCODE -ne 0) { throw 'Branche de référence integration/j12-consoli
 foreach ($task in $tasks) {
     $path = Join-Path $InstallRoot $task.Name
     if (Test-Path $path) { throw "Worktree cible existe déjà : $path" }
-    git -C $repoPath worktree add $path -b $task.Branch $baseCommit
+    $branchExists = git -C $repoPath show-ref --verify --quiet "refs/heads/$($task.Branch)"
+    if ($LASTEXITCODE -eq 0) {
+        git -C $repoPath worktree add $path $task.Branch
+    } else {
+        git -C $repoPath worktree add $path -b $task.Branch $baseCommit
+    }
     if ($LASTEXITCODE -ne 0) { throw "Création échouée : $($task.Branch)" }
     New-Item -ItemType Directory -Path (Join-Path $path "work\$($task.Name)\mlflow") -Force | Out-Null
     New-Item -ItemType Directory -Path (Join-Path $path "work\$($task.Name)\artifacts") -Force | Out-Null

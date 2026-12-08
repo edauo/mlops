@@ -16,9 +16,14 @@ foreach ($name in @('work-ml-inflation','work-ml-unemployment','work-ml-credit',
     $root = Join-Path $InstallRoot $name
     $target = Join-Path $out $name
     New-Item -ItemType Directory -Path $target -Force | Out-Null
-    foreach ($folder in @('reports','models','work')) {
+    $domain = $name.Replace('work-ml-','')
+    foreach ($folder in @('reports','models',"data\ml\$domain")) {
         $source = Join-Path $root $folder
-        if (Test-Path $source) { Copy-Item $source (Join-Path $target $folder) -Recurse -Force }
+        if (Test-Path $source) {
+            $destination = Join-Path $target $folder
+            New-Item -ItemType Directory -Path (Split-Path -Parent $destination) -Force | Out-Null
+            Copy-Item $source $destination -Recurse -Force
+        }
     }
     $mlflow = Join-Path $root "work\$name\mlflow"
     if (Test-Path $mlflow) { Copy-Item $mlflow (Join-Path $target 'mlflow-export') -Recurse -Force }
