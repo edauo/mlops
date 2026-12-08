@@ -1,0 +1,2393 @@
+{
+  "domain": "unemployment",
+  "target": "unemployment_rate",
+  "experiment": "beyond-numbers/unemployment/unemployment_rate/quarterly/h1-4/feature-ml-unemployment",
+  "git_commit": "6a3429c5ff77afa28efbf2b3dab0c2588efac64e",
+  "runner_commit": "457935195827a9c83c72132d6a9f8afcfd55462d",
+  "branch": "feature/ml-unemployment",
+  "dvc_version": "f6cd444de62170ce2ce46568c93646fdd74bfe1e95a6356a90bfcbbff9ca23f3",
+  "gold_sha256": "3a535e20e15f95e037bf643b5f3b0051fadf4f7ba4f278f42c66006ef0c7ca24",
+  "dataset_sha256": "74c9242e1a810423ac32194d3ee1dac2d41b14499fa4c8b0330036a17a7dc802",
+  "machine_id": "MSI",
+  "protocol": "CPU, expanding-window rolling-origin validation; hyperparameters selected on validation folds; fixed final chronological holdout scored once; no random split.",
+  "no_final_promotion": "Pilot results do not establish a production champion; the held-out test is reported for diagnostic review only.",
+  "candidate_failures": [],
+  "results": [
+    {
+      "domain": "unemployment",
+      "series_id": "09e4debd9668e97c125b92b25fd5c4e62c5efa4aa9f4ed17a1eb7ceacdb496cb",
+      "indicator": "Taux de chômage selon les tranches d'âge et le milieu (Trimestriel)",
+      "category": "Ensemble | Rural",
+      "frequency": "quarterly",
+      "unit": "%",
+      "model": "naive",
+      "horizon": 1,
+      "best_params": {},
+      "validation_folds": 4,
+      "validation": {
+        "mae": 0.9749999999999996,
+        "rmse": 0.9749999999999996,
+        "mase": 1.6316613494032841
+      },
+      "test": {
+        "mae": 0.8999999999999995,
+        "rmse": 0.8999999999999995,
+        "mase": 1.4656488549618314
+      },
+      "train_start": "2006Q1",
+      "train_end": "2022Q4",
+      "test_start": "2023Q1",
+      "test_end": "2023Q1",
+      "test_prediction": [
+        6.6
+      ],
+      "test_actual": [
+        5.7
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "unemployment",
+      "series_id": "09e4debd9668e97c125b92b25fd5c4e62c5efa4aa9f4ed17a1eb7ceacdb496cb",
+      "indicator": "Taux de chômage selon les tranches d'âge et le milieu (Trimestriel)",
+      "category": "Ensemble | Rural",
+      "frequency": "quarterly",
+      "unit": "%",
+      "model": "seasonal_naive",
+      "horizon": 1,
+      "best_params": {},
+      "validation_folds": 4,
+      "validation": {
+        "mae": 0.7249999999999999,
+        "rmse": 0.7249999999999999,
+        "mase": 1.2215304856433886
+      },
+      "test": {
+        "mae": 0.6000000000000005,
+        "rmse": 0.6000000000000005,
+        "mase": 0.9770992366412223
+      },
+      "train_start": "2006Q1",
+      "train_end": "2022Q4",
+      "test_start": "2023Q1",
+      "test_end": "2023Q1",
+      "test_prediction": [
+        5.1
+      ],
+      "test_actual": [
+        5.7
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "unemployment",
+      "series_id": "09e4debd9668e97c125b92b25fd5c4e62c5efa4aa9f4ed17a1eb7ceacdb496cb",
+      "indicator": "Taux de chômage selon les tranches d'âge et le milieu (Trimestriel)",
+      "category": "Ensemble | Rural",
+      "frequency": "quarterly",
+      "unit": "%",
+      "model": "ets",
+      "horizon": 1,
+      "best_params": {
+        "trend": "add",
+        "damped": false
+      },
+      "validation_folds": 4,
+      "validation": {
+        "mae": 0.7130583532367454,
+        "rmse": 0.7130583532367454,
+        "mase": 1.1988780059482633
+      },
+      "test": {
+        "mae": 0.26955154426499917,
+        "rmse": 0.26955154426499917,
+        "mase": 0.4389643468946552
+      },
+      "train_start": "2006Q1",
+      "train_end": "2022Q4",
+      "test_start": "2023Q1",
+      "test_end": "2023Q1",
+      "test_prediction": [
+        5.430448455735001
+      ],
+      "test_actual": [
+        5.7
+      ],
+      "validation_champion": true
+    },
+    {
+      "domain": "unemployment",
+      "series_id": "09e4debd9668e97c125b92b25fd5c4e62c5efa4aa9f4ed17a1eb7ceacdb496cb",
+      "indicator": "Taux de chômage selon les tranches d'âge et le milieu (Trimestriel)",
+      "category": "Ensemble | Rural",
+      "frequency": "quarterly",
+      "unit": "%",
+      "model": "sarima",
+      "horizon": 1,
+      "best_params": {
+        "order": [
+          0,
+          1,
+          1
+        ],
+        "seasonal_order": [
+          0,
+          1,
+          1,
+          4
+        ]
+      },
+      "validation_folds": 4,
+      "validation": {
+        "mae": 0.8445543137662801,
+        "rmse": 0.8445543137662801,
+        "mase": 1.4179392191522342
+      },
+      "test": {
+        "mae": 0.013639903249396568,
+        "rmse": 0.013639903249396568,
+        "mase": 0.02221256508807584
+      },
+      "train_start": "2006Q1",
+      "train_end": "2022Q4",
+      "test_start": "2023Q1",
+      "test_end": "2023Q1",
+      "test_prediction": [
+        5.713639903249397
+      ],
+      "test_actual": [
+        5.7
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "unemployment",
+      "series_id": "09e4debd9668e97c125b92b25fd5c4e62c5efa4aa9f4ed17a1eb7ceacdb496cb",
+      "indicator": "Taux de chômage selon les tranches d'âge et le milieu (Trimestriel)",
+      "category": "Ensemble | Rural",
+      "frequency": "quarterly",
+      "unit": "%",
+      "model": "ridge",
+      "horizon": 1,
+      "best_params": {
+        "lags": 8,
+        "alpha": 10.0
+      },
+      "validation_folds": 4,
+      "validation": {
+        "mae": 1.2369541964143314,
+        "rmse": 1.2369541964143314,
+        "mase": 2.0679601221984676
+      },
+      "test": {
+        "mae": 0.2380565705714348,
+        "rmse": 0.2380565705714348,
+        "mase": 0.3876748223046267
+      },
+      "train_start": "2006Q1",
+      "train_end": "2022Q4",
+      "test_start": "2023Q1",
+      "test_end": "2023Q1",
+      "test_prediction": [
+        5.461943429428565
+      ],
+      "test_actual": [
+        5.7
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "unemployment",
+      "series_id": "09e4debd9668e97c125b92b25fd5c4e62c5efa4aa9f4ed17a1eb7ceacdb496cb",
+      "indicator": "Taux de chômage selon les tranches d'âge et le milieu (Trimestriel)",
+      "category": "Ensemble | Rural",
+      "frequency": "quarterly",
+      "unit": "%",
+      "model": "naive",
+      "horizon": 4,
+      "best_params": {},
+      "validation_folds": 3,
+      "validation": {
+        "mae": 1.2750000000000001,
+        "rmse": 1.4683693259772763,
+        "mase": 2.756121345145736
+      },
+      "test": {
+        "mae": 0.6499999999999999,
+        "rmse": 0.6964194138592058,
+        "mase": 1.0585241730279897
+      },
+      "train_start": "2006Q1",
+      "train_end": "2022Q4",
+      "test_start": "2023Q1",
+      "test_end": "2023Q4",
+      "test_prediction": [
+        6.6,
+        6.6,
+        6.6,
+        6.6
+      ],
+      "test_actual": [
+        5.7,
+        5.7,
+        7.0,
+        7.0
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "unemployment",
+      "series_id": "09e4debd9668e97c125b92b25fd5c4e62c5efa4aa9f4ed17a1eb7ceacdb496cb",
+      "indicator": "Taux de chômage selon les tranches d'âge et le milieu (Trimestriel)",
+      "category": "Ensemble | Rural",
+      "frequency": "quarterly",
+      "unit": "%",
+      "model": "seasonal_naive",
+      "horizon": 4,
+      "best_params": {},
+      "validation_folds": 3,
+      "validation": {
+        "mae": 1.5666666666666667,
+        "rmse": 1.8115966238755263,
+        "mase": 3.3940009561960784
+      },
+      "test": {
+        "mae": 1.0750000000000002,
+        "rmse": 1.2257650672131262,
+        "mase": 1.750636132315522
+      },
+      "train_start": "2006Q1",
+      "train_end": "2022Q4",
+      "test_start": "2023Q1",
+      "test_end": "2023Q4",
+      "test_prediction": [
+        5.1,
+        4.2,
+        5.2,
+        6.6
+      ],
+      "test_actual": [
+        5.7,
+        5.7,
+        7.0,
+        7.0
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "unemployment",
+      "series_id": "09e4debd9668e97c125b92b25fd5c4e62c5efa4aa9f4ed17a1eb7ceacdb496cb",
+      "indicator": "Taux de chômage selon les tranches d'âge et le milieu (Trimestriel)",
+      "category": "Ensemble | Rural",
+      "frequency": "quarterly",
+      "unit": "%",
+      "model": "ets",
+      "horizon": 4,
+      "best_params": {
+        "trend": "add",
+        "damped": true
+      },
+      "validation_folds": 3,
+      "validation": {
+        "mae": 1.1844831207782758,
+        "rmse": 1.4053736194551407,
+        "mase": 2.6289330318734883
+      },
+      "test": {
+        "mae": 0.8984759455674873,
+        "rmse": 1.0961723151365221,
+        "mase": 1.4631669342574858
+      },
+      "train_start": "2006Q1",
+      "train_end": "2022Q4",
+      "test_start": "2023Q1",
+      "test_end": "2023Q4",
+      "test_prediction": [
+        5.418263313499329,
+        5.440511207736015,
+        5.462647862501516,
+        5.484673833993191
+      ],
+      "test_actual": [
+        5.7,
+        5.7,
+        7.0,
+        7.0
+      ],
+      "validation_champion": true
+    },
+    {
+      "domain": "unemployment",
+      "series_id": "09e4debd9668e97c125b92b25fd5c4e62c5efa4aa9f4ed17a1eb7ceacdb496cb",
+      "indicator": "Taux de chômage selon les tranches d'âge et le milieu (Trimestriel)",
+      "category": "Ensemble | Rural",
+      "frequency": "quarterly",
+      "unit": "%",
+      "model": "sarima",
+      "horizon": 4,
+      "best_params": {
+        "order": [
+          0,
+          1,
+          1
+        ],
+        "seasonal_order": [
+          0,
+          1,
+          1,
+          4
+        ]
+      },
+      "validation_folds": 3,
+      "validation": {
+        "mae": 1.7640714707473102,
+        "rmse": 2.025899477487443,
+        "mase": 3.7692277739730002
+      },
+      "test": {
+        "mae": 0.5147812837084345,
+        "rmse": 0.653154143347662,
+        "mase": 0.8383206655811656
+      },
+      "train_start": "2006Q1",
+      "train_end": "2022Q4",
+      "test_start": "2023Q1",
+      "test_end": "2023Q4",
+      "test_prediction": [
+        5.713639903249397,
+        5.468948052789655,
+        6.151033760800556,
+        6.0345329548254485
+      ],
+      "test_actual": [
+        5.7,
+        5.7,
+        7.0,
+        7.0
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "unemployment",
+      "series_id": "09e4debd9668e97c125b92b25fd5c4e62c5efa4aa9f4ed17a1eb7ceacdb496cb",
+      "indicator": "Taux de chômage selon les tranches d'âge et le milieu (Trimestriel)",
+      "category": "Ensemble | Rural",
+      "frequency": "quarterly",
+      "unit": "%",
+      "model": "ridge",
+      "horizon": 4,
+      "best_params": {
+        "lags": 8,
+        "alpha": 10.0
+      },
+      "validation_folds": 3,
+      "validation": {
+        "mae": 1.5626752916015405,
+        "rmse": 1.8453314335439182,
+        "mase": 3.262491436758628
+      },
+      "test": {
+        "mae": 1.0573511782466256,
+        "rmse": 1.2611795565517363,
+        "mase": 1.7218950485441233
+      },
+      "train_start": "2006Q1",
+      "train_end": "2022Q4",
+      "test_start": "2023Q1",
+      "test_end": "2023Q4",
+      "test_prediction": [
+        5.461943429428565,
+        5.18270918694369,
+        5.304790084439853,
+        5.22115258620139
+      ],
+      "test_actual": [
+        5.7,
+        5.7,
+        7.0,
+        7.0
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "unemployment",
+      "series_id": "23f2080d1f0d94a0073bcf015c8450a7e1f703ec482a6a71113230fdc5a9c1ce",
+      "indicator": "Taux de chômage selon les tranches d'âge et le milieu (Trimestriel)",
+      "category": "Ensemble | Urbain",
+      "frequency": "quarterly",
+      "unit": "%",
+      "model": "naive",
+      "horizon": 1,
+      "best_params": {},
+      "validation_folds": 4,
+      "validation": {
+        "mae": 0.7750000000000004,
+        "rmse": 0.7750000000000004,
+        "mase": 0.7597861546597329
+      },
+      "test": {
+        "mae": 0.5,
+        "rmse": 0.5,
+        "mase": 0.49306625577812024
+      },
+      "train_start": "2006Q1",
+      "train_end": "2022Q4",
+      "test_start": "2023Q1",
+      "test_end": "2023Q1",
+      "test_prediction": [
+        16.6
+      ],
+      "test_actual": [
+        17.1
+      ],
+      "validation_champion": true
+    },
+    {
+      "domain": "unemployment",
+      "series_id": "23f2080d1f0d94a0073bcf015c8450a7e1f703ec482a6a71113230fdc5a9c1ce",
+      "indicator": "Taux de chômage selon les tranches d'âge et le milieu (Trimestriel)",
+      "category": "Ensemble | Urbain",
+      "frequency": "quarterly",
+      "unit": "%",
+      "model": "seasonal_naive",
+      "horizon": 1,
+      "best_params": {},
+      "validation_folds": 4,
+      "validation": {
+        "mae": 1.1500000000000004,
+        "rmse": 1.1500000000000004,
+        "mase": 1.1401524928263715
+      },
+      "test": {
+        "mae": 0.8000000000000007,
+        "rmse": 0.8000000000000007,
+        "mase": 0.7889060092449931
+      },
+      "train_start": "2006Q1",
+      "train_end": "2022Q4",
+      "test_start": "2023Q1",
+      "test_end": "2023Q1",
+      "test_prediction": [
+        16.3
+      ],
+      "test_actual": [
+        17.1
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "unemployment",
+      "series_id": "23f2080d1f0d94a0073bcf015c8450a7e1f703ec482a6a71113230fdc5a9c1ce",
+      "indicator": "Taux de chômage selon les tranches d'âge et le milieu (Trimestriel)",
+      "category": "Ensemble | Urbain",
+      "frequency": "quarterly",
+      "unit": "%",
+      "model": "ets",
+      "horizon": 1,
+      "best_params": {
+        "trend": "add",
+        "damped": true
+      },
+      "validation_folds": 4,
+      "validation": {
+        "mae": 0.8373146991622042,
+        "rmse": 0.8373146991622042,
+        "mase": 0.8218705804942024
+      },
+      "test": {
+        "mae": 1.0661410791927217,
+        "rmse": 1.0661410791927217,
+        "mase": 1.0513563800975994
+      },
+      "train_start": "2006Q1",
+      "train_end": "2022Q4",
+      "test_start": "2023Q1",
+      "test_end": "2023Q1",
+      "test_prediction": [
+        16.03385892080728
+      ],
+      "test_actual": [
+        17.1
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "unemployment",
+      "series_id": "23f2080d1f0d94a0073bcf015c8450a7e1f703ec482a6a71113230fdc5a9c1ce",
+      "indicator": "Taux de chômage selon les tranches d'âge et le milieu (Trimestriel)",
+      "category": "Ensemble | Urbain",
+      "frequency": "quarterly",
+      "unit": "%",
+      "model": "sarima",
+      "horizon": 1,
+      "best_params": {
+        "order": [
+          1,
+          0,
+          0
+        ],
+        "seasonal_order": [
+          1,
+          0,
+          0,
+          4
+        ]
+      },
+      "validation_folds": 4,
+      "validation": {
+        "mae": 0.8915428941300663,
+        "rmse": 0.8915428941300663,
+        "mase": 0.8771024870950725
+      },
+      "test": {
+        "mae": 0.6348685538190324,
+        "rmse": 0.6348685538190324,
+        "mase": 0.6260645214856406
+      },
+      "train_start": "2006Q1",
+      "train_end": "2022Q4",
+      "test_start": "2023Q1",
+      "test_end": "2023Q1",
+      "test_prediction": [
+        16.46513144618097
+      ],
+      "test_actual": [
+        17.1
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "unemployment",
+      "series_id": "23f2080d1f0d94a0073bcf015c8450a7e1f703ec482a6a71113230fdc5a9c1ce",
+      "indicator": "Taux de chômage selon les tranches d'âge et le milieu (Trimestriel)",
+      "category": "Ensemble | Urbain",
+      "frequency": "quarterly",
+      "unit": "%",
+      "model": "ridge",
+      "horizon": 1,
+      "best_params": {
+        "lags": 8,
+        "alpha": 10.0
+      },
+      "validation_folds": 4,
+      "validation": {
+        "mae": 0.9043839427792495,
+        "rmse": 0.9043839427792495,
+        "mase": 0.8854698009989843
+      },
+      "test": {
+        "mae": 1.8207080830517999,
+        "rmse": 1.8207080830517999,
+        "mase": 1.7954594347506194
+      },
+      "train_start": "2006Q1",
+      "train_end": "2022Q4",
+      "test_start": "2023Q1",
+      "test_end": "2023Q1",
+      "test_prediction": [
+        15.279291916948202
+      ],
+      "test_actual": [
+        17.1
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "unemployment",
+      "series_id": "23f2080d1f0d94a0073bcf015c8450a7e1f703ec482a6a71113230fdc5a9c1ce",
+      "indicator": "Taux de chômage selon les tranches d'âge et le milieu (Trimestriel)",
+      "category": "Ensemble | Urbain",
+      "frequency": "quarterly",
+      "unit": "%",
+      "model": "naive",
+      "horizon": 4,
+      "best_params": {},
+      "validation_folds": 3,
+      "validation": {
+        "mae": 1.0249999999999997,
+        "rmse": 1.2085983599196348,
+        "mase": 1.1298344114844183
+      },
+      "test": {
+        "mae": 0.3749999999999991,
+        "rmse": 0.3840572873934296,
+        "mase": 0.3697996918335893
+      },
+      "train_start": "2006Q1",
+      "train_end": "2022Q4",
+      "test_start": "2023Q1",
+      "test_end": "2023Q4",
+      "test_prediction": [
+        16.6,
+        16.6,
+        16.6,
+        16.6
+      ],
+      "test_actual": [
+        17.1,
+        16.3,
+        17.0,
+        16.9
+      ],
+      "validation_champion": true
+    },
+    {
+      "domain": "unemployment",
+      "series_id": "23f2080d1f0d94a0073bcf015c8450a7e1f703ec482a6a71113230fdc5a9c1ce",
+      "indicator": "Taux de chômage selon les tranches d'âge et le milieu (Trimestriel)",
+      "category": "Ensemble | Urbain",
+      "frequency": "quarterly",
+      "unit": "%",
+      "model": "seasonal_naive",
+      "horizon": 4,
+      "best_params": {},
+      "validation_folds": 3,
+      "validation": {
+        "mae": 1.7750000000000004,
+        "rmse": 2.0598283015245182,
+        "mase": 1.9641506949544751
+      },
+      "test": {
+        "mae": 0.9749999999999996,
+        "rmse": 1.1586630226256467,
+        "mase": 0.9614791987673341
+      },
+      "train_start": "2006Q1",
+      "train_end": "2022Q4",
+      "test_start": "2023Q1",
+      "test_end": "2023Q4",
+      "test_prediction": [
+        16.3,
+        15.5,
+        15.0,
+        16.6
+      ],
+      "test_actual": [
+        17.1,
+        16.3,
+        17.0,
+        16.9
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "unemployment",
+      "series_id": "23f2080d1f0d94a0073bcf015c8450a7e1f703ec482a6a71113230fdc5a9c1ce",
+      "indicator": "Taux de chômage selon les tranches d'âge et le milieu (Trimestriel)",
+      "category": "Ensemble | Urbain",
+      "frequency": "quarterly",
+      "unit": "%",
+      "model": "ets",
+      "horizon": 4,
+      "best_params": {
+        "trend": "add",
+        "damped": true
+      },
+      "validation_folds": 3,
+      "validation": {
+        "mae": 1.395726654093372,
+        "rmse": 1.5849096868149868,
+        "mase": 1.5511369986889723
+      },
+      "test": {
+        "mae": 0.7922315211416793,
+        "rmse": 0.8511850909931221,
+        "mase": 0.781245259677465
+      },
+      "train_start": "2006Q1",
+      "train_end": "2022Q4",
+      "test_start": "2023Q1",
+      "test_end": "2023Q4",
+      "test_prediction": [
+        16.03385892080728,
+        16.03310106840779,
+        16.032390283455424,
+        16.03172364276279
+      ],
+      "test_actual": [
+        17.1,
+        16.3,
+        17.0,
+        16.9
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "unemployment",
+      "series_id": "23f2080d1f0d94a0073bcf015c8450a7e1f703ec482a6a71113230fdc5a9c1ce",
+      "indicator": "Taux de chômage selon les tranches d'âge et le milieu (Trimestriel)",
+      "category": "Ensemble | Urbain",
+      "frequency": "quarterly",
+      "unit": "%",
+      "model": "sarima",
+      "horizon": 4,
+      "best_params": {
+        "order": [
+          1,
+          0,
+          0
+        ],
+        "seasonal_order": [
+          1,
+          0,
+          0,
+          4
+        ]
+      },
+      "validation_folds": 3,
+      "validation": {
+        "mae": 1.2436781294705919,
+        "rmse": 1.3673611337599982,
+        "mase": 1.3732543295309219
+      },
+      "test": {
+        "mae": 0.6194239005661011,
+        "rmse": 0.7088907456289186,
+        "mase": 0.6108340467832123
+      },
+      "train_start": "2006Q1",
+      "train_end": "2022Q4",
+      "test_start": "2023Q1",
+      "test_end": "2023Q4",
+      "test_prediction": [
+        16.46513144618097,
+        16.09835282049435,
+        15.848012260606854,
+        16.410807870453425
+      ],
+      "test_actual": [
+        17.1,
+        16.3,
+        17.0,
+        16.9
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "unemployment",
+      "series_id": "23f2080d1f0d94a0073bcf015c8450a7e1f703ec482a6a71113230fdc5a9c1ce",
+      "indicator": "Taux de chômage selon les tranches d'âge et le milieu (Trimestriel)",
+      "category": "Ensemble | Urbain",
+      "frequency": "quarterly",
+      "unit": "%",
+      "model": "ridge",
+      "horizon": 4,
+      "best_params": {
+        "lags": 8,
+        "alpha": 0.1
+      },
+      "validation_folds": 3,
+      "validation": {
+        "mae": 1.8014228856845793,
+        "rmse": 2.02428677314513,
+        "mase": 1.9308744469886852
+      },
+      "test": {
+        "mae": 1.1801967681793006,
+        "rmse": 1.284653663660657,
+        "mase": 1.1638304031352118
+      },
+      "train_start": "2006Q1",
+      "train_end": "2022Q4",
+      "test_start": "2023Q1",
+      "test_end": "2023Q4",
+      "test_prediction": [
+        15.490024053299045,
+        15.861151867913042,
+        15.312566664392165,
+        15.915470341678546
+      ],
+      "test_actual": [
+        17.1,
+        16.3,
+        17.0,
+        16.9
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "unemployment",
+      "series_id": "a862718a4ed329b4714f40133c108e74164c0123630af0e0ff921f5658067844",
+      "indicator": "Taux de chômage selon les tranches d'âge et le sexe (Trimestriel)",
+      "category": "Ensemble | Masculin",
+      "frequency": "quarterly",
+      "unit": "%",
+      "model": "naive",
+      "horizon": 1,
+      "best_params": {},
+      "validation_folds": 4,
+      "validation": {
+        "mae": 0.6999999999999997,
+        "rmse": 0.6999999999999997,
+        "mase": 0.9501026419730532
+      },
+      "test": {
+        "mae": 0.3000000000000007,
+        "rmse": 0.3000000000000007,
+        "mase": 0.40336134453781614
+      },
+      "train_start": "2006Q1",
+      "train_end": "2022Q4",
+      "test_start": "2023Q1",
+      "test_end": "2023Q1",
+      "test_prediction": [
+        11.2
+      ],
+      "test_actual": [
+        11.5
+      ],
+      "validation_champion": true
+    },
+    {
+      "domain": "unemployment",
+      "series_id": "a862718a4ed329b4714f40133c108e74164c0123630af0e0ff921f5658067844",
+      "indicator": "Taux de chômage selon les tranches d'âge et le sexe (Trimestriel)",
+      "category": "Ensemble | Masculin",
+      "frequency": "quarterly",
+      "unit": "%",
+      "model": "seasonal_naive",
+      "horizon": 1,
+      "best_params": {},
+      "validation_folds": 4,
+      "validation": {
+        "mae": 1.025,
+        "rmse": 1.025,
+        "mase": 1.4058441923865372
+      },
+      "test": {
+        "mae": 1.0,
+        "rmse": 1.0,
+        "mase": 1.3445378151260505
+      },
+      "train_start": "2006Q1",
+      "train_end": "2022Q4",
+      "test_start": "2023Q1",
+      "test_end": "2023Q1",
+      "test_prediction": [
+        10.5
+      ],
+      "test_actual": [
+        11.5
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "unemployment",
+      "series_id": "a862718a4ed329b4714f40133c108e74164c0123630af0e0ff921f5658067844",
+      "indicator": "Taux de chômage selon les tranches d'âge et le sexe (Trimestriel)",
+      "category": "Ensemble | Masculin",
+      "frequency": "quarterly",
+      "unit": "%",
+      "model": "ets",
+      "horizon": 1,
+      "best_params": {
+        "trend": null,
+        "damped": false
+      },
+      "validation_folds": 4,
+      "validation": {
+        "mae": 0.723895114644912,
+        "rmse": 0.723895114644912,
+        "mase": 0.9838303834666431
+      },
+      "test": {
+        "mae": 0.9820228199402816,
+        "rmse": 0.9820228199402816,
+        "mase": 1.3203668167264293
+      },
+      "train_start": "2006Q1",
+      "train_end": "2022Q4",
+      "test_start": "2023Q1",
+      "test_end": "2023Q1",
+      "test_prediction": [
+        10.517977180059718
+      ],
+      "test_actual": [
+        11.5
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "unemployment",
+      "series_id": "a862718a4ed329b4714f40133c108e74164c0123630af0e0ff921f5658067844",
+      "indicator": "Taux de chômage selon les tranches d'âge et le sexe (Trimestriel)",
+      "category": "Ensemble | Masculin",
+      "frequency": "quarterly",
+      "unit": "%",
+      "model": "sarima",
+      "horizon": 1,
+      "best_params": {
+        "order": [
+          1,
+          0,
+          0
+        ],
+        "seasonal_order": [
+          1,
+          0,
+          0,
+          4
+        ]
+      },
+      "validation_folds": 4,
+      "validation": {
+        "mae": 0.7806423424039255,
+        "rmse": 0.7806423424039255,
+        "mase": 1.0624254427426005
+      },
+      "test": {
+        "mae": 0.3141411910512293,
+        "rmse": 0.3141411910512293,
+        "mase": 0.42237471065711507
+      },
+      "train_start": "2006Q1",
+      "train_end": "2022Q4",
+      "test_start": "2023Q1",
+      "test_end": "2023Q1",
+      "test_prediction": [
+        11.18585880894877
+      ],
+      "test_actual": [
+        11.5
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "unemployment",
+      "series_id": "a862718a4ed329b4714f40133c108e74164c0123630af0e0ff921f5658067844",
+      "indicator": "Taux de chômage selon les tranches d'âge et le sexe (Trimestriel)",
+      "category": "Ensemble | Masculin",
+      "frequency": "quarterly",
+      "unit": "%",
+      "model": "ridge",
+      "horizon": 1,
+      "best_params": {
+        "lags": 8,
+        "alpha": 10.0
+      },
+      "validation_folds": 4,
+      "validation": {
+        "mae": 0.9344908577112321,
+        "rmse": 0.9344908577112321,
+        "mase": 1.2698139345916952
+      },
+      "test": {
+        "mae": 1.7483683753268018,
+        "rmse": 1.7483683753268018,
+        "mase": 2.3507473953973808
+      },
+      "train_start": "2006Q1",
+      "train_end": "2022Q4",
+      "test_start": "2023Q1",
+      "test_end": "2023Q1",
+      "test_prediction": [
+        9.751631624673198
+      ],
+      "test_actual": [
+        11.5
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "unemployment",
+      "series_id": "a862718a4ed329b4714f40133c108e74164c0123630af0e0ff921f5658067844",
+      "indicator": "Taux de chômage selon les tranches d'âge et le sexe (Trimestriel)",
+      "category": "Ensemble | Masculin",
+      "frequency": "quarterly",
+      "unit": "%",
+      "model": "naive",
+      "horizon": 4,
+      "best_params": {},
+      "validation_folds": 3,
+      "validation": {
+        "mae": 1.0833333333333333,
+        "rmse": 1.2096040606762302,
+        "mase": 1.8112899995995038
+      },
+      "test": {
+        "mae": 0.42500000000000027,
+        "rmse": 0.46636895265444117,
+        "mase": 0.5714285714285718
+      },
+      "train_start": "2006Q1",
+      "train_end": "2022Q4",
+      "test_start": "2023Q1",
+      "test_end": "2023Q4",
+      "test_prediction": [
+        11.2,
+        11.2,
+        11.2,
+        11.2
+      ],
+      "test_actual": [
+        11.5,
+        11.0,
+        11.7,
+        11.9
+      ],
+      "validation_champion": true
+    },
+    {
+      "domain": "unemployment",
+      "series_id": "a862718a4ed329b4714f40133c108e74164c0123630af0e0ff921f5658067844",
+      "indicator": "Taux de chômage selon les tranches d'âge et le sexe (Trimestriel)",
+      "category": "Ensemble | Masculin",
+      "frequency": "quarterly",
+      "unit": "%",
+      "model": "seasonal_naive",
+      "horizon": 4,
+      "best_params": {},
+      "validation_folds": 3,
+      "validation": {
+        "mae": 1.575,
+        "rmse": 1.7253074862729587,
+        "mase": 2.585753334134327
+      },
+      "test": {
+        "mae": 1.25,
+        "rmse": 1.3729530217745978,
+        "mase": 1.6806722689075633
+      },
+      "train_start": "2006Q1",
+      "train_end": "2022Q4",
+      "test_start": "2023Q1",
+      "test_end": "2023Q4",
+      "test_prediction": [
+        10.5,
+        9.9,
+        9.5,
+        11.2
+      ],
+      "test_actual": [
+        11.5,
+        11.0,
+        11.7,
+        11.9
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "unemployment",
+      "series_id": "a862718a4ed329b4714f40133c108e74164c0123630af0e0ff921f5658067844",
+      "indicator": "Taux de chômage selon les tranches d'âge et le sexe (Trimestriel)",
+      "category": "Ensemble | Masculin",
+      "frequency": "quarterly",
+      "unit": "%",
+      "model": "ets",
+      "horizon": 4,
+      "best_params": {
+        "trend": null,
+        "damped": false
+      },
+      "validation_folds": 3,
+      "validation": {
+        "mae": 1.242691398691342,
+        "rmse": 1.3682363903758876,
+        "mase": 2.0895988632455604
+      },
+      "test": {
+        "mae": 1.0070228199402815,
+        "rmse": 1.0611173167376342,
+        "mase": 1.3539802621045804
+      },
+      "train_start": "2006Q1",
+      "train_end": "2022Q4",
+      "test_start": "2023Q1",
+      "test_end": "2023Q4",
+      "test_prediction": [
+        10.517977180059718,
+        10.517977180059718,
+        10.517977180059718,
+        10.517977180059718
+      ],
+      "test_actual": [
+        11.5,
+        11.0,
+        11.7,
+        11.9
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "unemployment",
+      "series_id": "a862718a4ed329b4714f40133c108e74164c0123630af0e0ff921f5658067844",
+      "indicator": "Taux de chômage selon les tranches d'âge et le sexe (Trimestriel)",
+      "category": "Ensemble | Masculin",
+      "frequency": "quarterly",
+      "unit": "%",
+      "model": "sarima",
+      "horizon": 4,
+      "best_params": {
+        "order": [
+          1,
+          0,
+          0
+        ],
+        "seasonal_order": [
+          1,
+          0,
+          0,
+          4
+        ]
+      },
+      "validation_folds": 3,
+      "validation": {
+        "mae": 1.2148573506922802,
+        "rmse": 1.3872523851497804,
+        "mase": 2.010732834557191
+      },
+      "test": {
+        "mae": 0.5132424552677928,
+        "rmse": 0.6181770441916397,
+        "mase": 0.6900738894356878
+      },
+      "train_start": "2006Q1",
+      "train_end": "2022Q4",
+      "test_start": "2023Q1",
+      "test_end": "2023Q4",
+      "test_prediction": [
+        11.18585880894877,
+        10.884719561716942,
+        10.66614168694112,
+        11.310310121321995
+      ],
+      "test_actual": [
+        11.5,
+        11.0,
+        11.7,
+        11.9
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "unemployment",
+      "series_id": "a862718a4ed329b4714f40133c108e74164c0123630af0e0ff921f5658067844",
+      "indicator": "Taux de chômage selon les tranches d'âge et le sexe (Trimestriel)",
+      "category": "Ensemble | Masculin",
+      "frequency": "quarterly",
+      "unit": "%",
+      "model": "ridge",
+      "horizon": 4,
+      "best_params": {
+        "lags": 8,
+        "alpha": 10.0
+      },
+      "validation_folds": 3,
+      "validation": {
+        "mae": 1.702423751455461,
+        "rmse": 1.8766100960489533,
+        "mase": 2.6942745195162523
+      },
+      "test": {
+        "mae": 1.7553099731094597,
+        "rmse": 1.8069174263235992,
+        "mase": 2.3600806361135596
+      },
+      "train_start": "2006Q1",
+      "train_end": "2022Q4",
+      "test_start": "2023Q1",
+      "test_end": "2023Q4",
+      "test_prediction": [
+        9.751631624673198,
+        9.941515969259076,
+        9.560472215970456,
+        9.82514029765943
+      ],
+      "test_actual": [
+        11.5,
+        11.0,
+        11.7,
+        11.9
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "unemployment",
+      "series_id": "bbc4502afedefc020fb387825f39ee02411843093957612df9c36f36f93b5bcd",
+      "indicator": "Taux de chômage selon les tranches d'âge et le sexe (Trimestriel)",
+      "category": "Ensemble | Total",
+      "frequency": "quarterly",
+      "unit": "%",
+      "model": "naive",
+      "horizon": 1,
+      "best_params": {},
+      "validation_folds": 4,
+      "validation": {
+        "mae": 0.7000000000000002,
+        "rmse": 0.7000000000000002,
+        "mase": 0.96230857029345
+      },
+      "test": {
+        "mae": 0.0,
+        "rmse": 0.0,
+        "mase": 0.0
+      },
+      "train_start": "2006Q1",
+      "train_end": "2022Q4",
+      "test_start": "2023Q1",
+      "test_end": "2023Q1",
+      "test_prediction": [
+        12.9
+      ],
+      "test_actual": [
+        12.9
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "unemployment",
+      "series_id": "bbc4502afedefc020fb387825f39ee02411843093957612df9c36f36f93b5bcd",
+      "indicator": "Taux de chômage selon les tranches d'âge et le sexe (Trimestriel)",
+      "category": "Ensemble | Total",
+      "frequency": "quarterly",
+      "unit": "%",
+      "model": "seasonal_naive",
+      "horizon": 1,
+      "best_params": {},
+      "validation_folds": 4,
+      "validation": {
+        "mae": 0.8500000000000005,
+        "rmse": 0.8500000000000005,
+        "mase": 1.170516350073066
+      },
+      "test": {
+        "mae": 0.8000000000000007,
+        "rmse": 0.8000000000000007,
+        "mase": 1.0893617021276605
+      },
+      "train_start": "2006Q1",
+      "train_end": "2022Q4",
+      "test_start": "2023Q1",
+      "test_end": "2023Q1",
+      "test_prediction": [
+        12.1
+      ],
+      "test_actual": [
+        12.9
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "unemployment",
+      "series_id": "bbc4502afedefc020fb387825f39ee02411843093957612df9c36f36f93b5bcd",
+      "indicator": "Taux de chômage selon les tranches d'âge et le sexe (Trimestriel)",
+      "category": "Ensemble | Total",
+      "frequency": "quarterly",
+      "unit": "%",
+      "model": "ets",
+      "horizon": 1,
+      "best_params": {
+        "trend": null,
+        "damped": false
+      },
+      "validation_folds": 4,
+      "validation": {
+        "mae": 0.6378957356197321,
+        "rmse": 0.6378957356197321,
+        "mase": 0.8767463034776759
+      },
+      "test": {
+        "mae": 0.7309295498639781,
+        "rmse": 0.7309295498639781,
+        "mase": 0.995308323219034
+      },
+      "train_start": "2006Q1",
+      "train_end": "2022Q4",
+      "test_start": "2023Q1",
+      "test_end": "2023Q1",
+      "test_prediction": [
+        12.169070450136022
+      ],
+      "test_actual": [
+        12.9
+      ],
+      "validation_champion": true
+    },
+    {
+      "domain": "unemployment",
+      "series_id": "bbc4502afedefc020fb387825f39ee02411843093957612df9c36f36f93b5bcd",
+      "indicator": "Taux de chômage selon les tranches d'âge et le sexe (Trimestriel)",
+      "category": "Ensemble | Total",
+      "frequency": "quarterly",
+      "unit": "%",
+      "model": "sarima",
+      "horizon": 1,
+      "best_params": {
+        "order": [
+          0,
+          1,
+          1
+        ],
+        "seasonal_order": [
+          0,
+          1,
+          1,
+          4
+        ]
+      },
+      "validation_folds": 4,
+      "validation": {
+        "mae": 0.7089309014285599,
+        "rmse": 0.7089309014285599,
+        "mase": 0.9729525326884436
+      },
+      "test": {
+        "mae": 0.14912758321082897,
+        "rmse": 0.14912758321082897,
+        "mase": 0.20306734735091606
+      },
+      "train_start": "2006Q1",
+      "train_end": "2022Q4",
+      "test_start": "2023Q1",
+      "test_end": "2023Q1",
+      "test_prediction": [
+        12.750872416789171
+      ],
+      "test_actual": [
+        12.9
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "unemployment",
+      "series_id": "bbc4502afedefc020fb387825f39ee02411843093957612df9c36f36f93b5bcd",
+      "indicator": "Taux de chômage selon les tranches d'âge et le sexe (Trimestriel)",
+      "category": "Ensemble | Total",
+      "frequency": "quarterly",
+      "unit": "%",
+      "model": "ridge",
+      "horizon": 1,
+      "best_params": {
+        "lags": 8,
+        "alpha": 10.0
+      },
+      "validation_folds": 4,
+      "validation": {
+        "mae": 0.8411575145315049,
+        "rmse": 0.8411575145315049,
+        "mase": 1.1571477380354094
+      },
+      "test": {
+        "mae": 0.6067728909067682,
+        "rmse": 0.6067728909067682,
+        "mase": 0.8262439365538972
+      },
+      "train_start": "2006Q1",
+      "train_end": "2022Q4",
+      "test_start": "2023Q1",
+      "test_end": "2023Q1",
+      "test_prediction": [
+        12.293227109093232
+      ],
+      "test_actual": [
+        12.9
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "unemployment",
+      "series_id": "bbc4502afedefc020fb387825f39ee02411843093957612df9c36f36f93b5bcd",
+      "indicator": "Taux de chômage selon les tranches d'âge et le sexe (Trimestriel)",
+      "category": "Ensemble | Total",
+      "frequency": "quarterly",
+      "unit": "%",
+      "model": "naive",
+      "horizon": 4,
+      "best_params": {},
+      "validation_folds": 3,
+      "validation": {
+        "mae": 0.9083333333333335,
+        "rmse": 1.0018998844801692,
+        "mase": 1.4933983434807627
+      },
+      "test": {
+        "mae": 0.375,
+        "rmse": 0.43874821936960606,
+        "mase": 0.5106382978723404
+      },
+      "train_start": "2006Q1",
+      "train_end": "2022Q4",
+      "test_start": "2023Q1",
+      "test_end": "2023Q4",
+      "test_prediction": [
+        12.9,
+        12.9,
+        12.9,
+        12.9
+      ],
+      "test_actual": [
+        12.9,
+        12.4,
+        13.5,
+        13.3
+      ],
+      "validation_champion": true
+    },
+    {
+      "domain": "unemployment",
+      "series_id": "bbc4502afedefc020fb387825f39ee02411843093957612df9c36f36f93b5bcd",
+      "indicator": "Taux de chômage selon les tranches d'âge et le sexe (Trimestriel)",
+      "category": "Ensemble | Total",
+      "frequency": "quarterly",
+      "unit": "%",
+      "model": "seasonal_naive",
+      "horizon": 4,
+      "best_params": {},
+      "validation_folds": 3,
+      "validation": {
+        "mae": 1.5,
+        "rmse": 1.6853252413252788,
+        "mase": 2.4513924270763376
+      },
+      "test": {
+        "mae": 1.1250000000000004,
+        "rmse": 1.2893796958227628,
+        "mase": 1.531914893617022
+      },
+      "train_start": "2006Q1",
+      "train_end": "2022Q4",
+      "test_start": "2023Q1",
+      "test_end": "2023Q4",
+      "test_prediction": [
+        12.1,
+        11.2,
+        11.4,
+        12.9
+      ],
+      "test_actual": [
+        12.9,
+        12.4,
+        13.5,
+        13.3
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "unemployment",
+      "series_id": "bbc4502afedefc020fb387825f39ee02411843093957612df9c36f36f93b5bcd",
+      "indicator": "Taux de chômage selon les tranches d'âge et le sexe (Trimestriel)",
+      "category": "Ensemble | Total",
+      "frequency": "quarterly",
+      "unit": "%",
+      "model": "ets",
+      "horizon": 4,
+      "best_params": {
+        "trend": "add",
+        "damped": false
+      },
+      "validation_folds": 3,
+      "validation": {
+        "mae": 1.1598317433103955,
+        "rmse": 1.248339638652,
+        "mase": 1.935053333399195
+      },
+      "test": {
+        "mae": 0.7085857525699497,
+        "rmse": 0.810112637278259,
+        "mase": 0.9648827269037613
+      },
+      "train_start": "2006Q1",
+      "train_end": "2022Q4",
+      "test_start": "2023Q1",
+      "test_end": "2023Q4",
+      "test_prediction": [
+        12.251038440587697,
+        12.294622311815933,
+        12.338206183044168,
+        12.381790054272404
+      ],
+      "test_actual": [
+        12.9,
+        12.4,
+        13.5,
+        13.3
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "unemployment",
+      "series_id": "bbc4502afedefc020fb387825f39ee02411843093957612df9c36f36f93b5bcd",
+      "indicator": "Taux de chômage selon les tranches d'âge et le sexe (Trimestriel)",
+      "category": "Ensemble | Total",
+      "frequency": "quarterly",
+      "unit": "%",
+      "model": "sarima",
+      "horizon": 4,
+      "best_params": {
+        "order": [
+          1,
+          0,
+          0
+        ],
+        "seasonal_order": [
+          1,
+          0,
+          0,
+          4
+        ]
+      },
+      "validation_folds": 3,
+      "validation": {
+        "mae": 1.164801868842687,
+        "rmse": 1.3591221668989582,
+        "mase": 1.8927143322531477
+      },
+      "test": {
+        "mae": 0.29161710049939193,
+        "rmse": 0.4725988357587282,
+        "mase": 0.39709562621193795
+      },
+      "train_start": "2006Q1",
+      "train_end": "2022Q4",
+      "test_start": "2023Q1",
+      "test_end": "2023Q4",
+      "test_prediction": [
+        12.959680458804828,
+        12.504931474490537,
+        12.564924282182805,
+        13.233219249114992
+      ],
+      "test_actual": [
+        12.9,
+        12.4,
+        13.5,
+        13.3
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "unemployment",
+      "series_id": "bbc4502afedefc020fb387825f39ee02411843093957612df9c36f36f93b5bcd",
+      "indicator": "Taux de chômage selon les tranches d'âge et le sexe (Trimestriel)",
+      "category": "Ensemble | Total",
+      "frequency": "quarterly",
+      "unit": "%",
+      "model": "ridge",
+      "horizon": 4,
+      "best_params": {
+        "lags": 8,
+        "alpha": 1.0
+      },
+      "validation_folds": 3,
+      "validation": {
+        "mae": 1.6878743383152723,
+        "rmse": 1.8361435003661812,
+        "mase": 2.6443114627763538
+      },
+      "test": {
+        "mae": 0.4150735830144905,
+        "rmse": 0.4408303716244451,
+        "mase": 0.5652065811261147
+      },
+      "train_start": "2006Q1",
+      "train_end": "2022Q4",
+      "test_start": "2023Q1",
+      "test_end": "2023Q4",
+      "test_prediction": [
+        12.562093181053779,
+        13.025963664469563,
+        13.27181109468126,
+        13.768234943323439
+      ],
+      "test_actual": [
+        12.9,
+        12.4,
+        13.5,
+        13.3
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "unemployment",
+      "series_id": "d30b603ec3c847882ab04bc49194df65159df8547e893249d67da4452d91328a",
+      "indicator": "Taux de chômage selon les tranches d'âge et le milieu (Trimestriel)",
+      "category": "Ensemble | National",
+      "frequency": "quarterly",
+      "unit": "%",
+      "model": "naive",
+      "horizon": 1,
+      "best_params": {},
+      "validation_folds": 4,
+      "validation": {
+        "mae": 0.7000000000000002,
+        "rmse": 0.7000000000000002,
+        "mase": 0.96230857029345
+      },
+      "test": {
+        "mae": 0.0,
+        "rmse": 0.0,
+        "mase": 0.0
+      },
+      "train_start": "2006Q1",
+      "train_end": "2022Q4",
+      "test_start": "2023Q1",
+      "test_end": "2023Q1",
+      "test_prediction": [
+        12.9
+      ],
+      "test_actual": [
+        12.9
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "unemployment",
+      "series_id": "d30b603ec3c847882ab04bc49194df65159df8547e893249d67da4452d91328a",
+      "indicator": "Taux de chômage selon les tranches d'âge et le milieu (Trimestriel)",
+      "category": "Ensemble | National",
+      "frequency": "quarterly",
+      "unit": "%",
+      "model": "seasonal_naive",
+      "horizon": 1,
+      "best_params": {},
+      "validation_folds": 4,
+      "validation": {
+        "mae": 0.8500000000000005,
+        "rmse": 0.8500000000000005,
+        "mase": 1.170516350073066
+      },
+      "test": {
+        "mae": 0.8000000000000007,
+        "rmse": 0.8000000000000007,
+        "mase": 1.0893617021276605
+      },
+      "train_start": "2006Q1",
+      "train_end": "2022Q4",
+      "test_start": "2023Q1",
+      "test_end": "2023Q1",
+      "test_prediction": [
+        12.1
+      ],
+      "test_actual": [
+        12.9
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "unemployment",
+      "series_id": "d30b603ec3c847882ab04bc49194df65159df8547e893249d67da4452d91328a",
+      "indicator": "Taux de chômage selon les tranches d'âge et le milieu (Trimestriel)",
+      "category": "Ensemble | National",
+      "frequency": "quarterly",
+      "unit": "%",
+      "model": "ets",
+      "horizon": 1,
+      "best_params": {
+        "trend": null,
+        "damped": false
+      },
+      "validation_folds": 4,
+      "validation": {
+        "mae": 0.6378957356197321,
+        "rmse": 0.6378957356197321,
+        "mase": 0.8767463034776759
+      },
+      "test": {
+        "mae": 0.7309295498639781,
+        "rmse": 0.7309295498639781,
+        "mase": 0.995308323219034
+      },
+      "train_start": "2006Q1",
+      "train_end": "2022Q4",
+      "test_start": "2023Q1",
+      "test_end": "2023Q1",
+      "test_prediction": [
+        12.169070450136022
+      ],
+      "test_actual": [
+        12.9
+      ],
+      "validation_champion": true
+    },
+    {
+      "domain": "unemployment",
+      "series_id": "d30b603ec3c847882ab04bc49194df65159df8547e893249d67da4452d91328a",
+      "indicator": "Taux de chômage selon les tranches d'âge et le milieu (Trimestriel)",
+      "category": "Ensemble | National",
+      "frequency": "quarterly",
+      "unit": "%",
+      "model": "sarima",
+      "horizon": 1,
+      "best_params": {
+        "order": [
+          0,
+          1,
+          1
+        ],
+        "seasonal_order": [
+          0,
+          1,
+          1,
+          4
+        ]
+      },
+      "validation_folds": 4,
+      "validation": {
+        "mae": 0.7089309014285599,
+        "rmse": 0.7089309014285599,
+        "mase": 0.9729525326884436
+      },
+      "test": {
+        "mae": 0.14912758321082897,
+        "rmse": 0.14912758321082897,
+        "mase": 0.20306734735091606
+      },
+      "train_start": "2006Q1",
+      "train_end": "2022Q4",
+      "test_start": "2023Q1",
+      "test_end": "2023Q1",
+      "test_prediction": [
+        12.750872416789171
+      ],
+      "test_actual": [
+        12.9
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "unemployment",
+      "series_id": "d30b603ec3c847882ab04bc49194df65159df8547e893249d67da4452d91328a",
+      "indicator": "Taux de chômage selon les tranches d'âge et le milieu (Trimestriel)",
+      "category": "Ensemble | National",
+      "frequency": "quarterly",
+      "unit": "%",
+      "model": "ridge",
+      "horizon": 1,
+      "best_params": {
+        "lags": 8,
+        "alpha": 10.0
+      },
+      "validation_folds": 4,
+      "validation": {
+        "mae": 0.8411575145315049,
+        "rmse": 0.8411575145315049,
+        "mase": 1.1571477380354094
+      },
+      "test": {
+        "mae": 0.6067728909067682,
+        "rmse": 0.6067728909067682,
+        "mase": 0.8262439365538972
+      },
+      "train_start": "2006Q1",
+      "train_end": "2022Q4",
+      "test_start": "2023Q1",
+      "test_end": "2023Q1",
+      "test_prediction": [
+        12.293227109093232
+      ],
+      "test_actual": [
+        12.9
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "unemployment",
+      "series_id": "d30b603ec3c847882ab04bc49194df65159df8547e893249d67da4452d91328a",
+      "indicator": "Taux de chômage selon les tranches d'âge et le milieu (Trimestriel)",
+      "category": "Ensemble | National",
+      "frequency": "quarterly",
+      "unit": "%",
+      "model": "naive",
+      "horizon": 4,
+      "best_params": {},
+      "validation_folds": 3,
+      "validation": {
+        "mae": 0.9083333333333335,
+        "rmse": 1.0018998844801692,
+        "mase": 1.4933983434807627
+      },
+      "test": {
+        "mae": 0.375,
+        "rmse": 0.43874821936960606,
+        "mase": 0.5106382978723404
+      },
+      "train_start": "2006Q1",
+      "train_end": "2022Q4",
+      "test_start": "2023Q1",
+      "test_end": "2023Q4",
+      "test_prediction": [
+        12.9,
+        12.9,
+        12.9,
+        12.9
+      ],
+      "test_actual": [
+        12.9,
+        12.4,
+        13.5,
+        13.3
+      ],
+      "validation_champion": true
+    },
+    {
+      "domain": "unemployment",
+      "series_id": "d30b603ec3c847882ab04bc49194df65159df8547e893249d67da4452d91328a",
+      "indicator": "Taux de chômage selon les tranches d'âge et le milieu (Trimestriel)",
+      "category": "Ensemble | National",
+      "frequency": "quarterly",
+      "unit": "%",
+      "model": "seasonal_naive",
+      "horizon": 4,
+      "best_params": {},
+      "validation_folds": 3,
+      "validation": {
+        "mae": 1.5,
+        "rmse": 1.6853252413252788,
+        "mase": 2.4513924270763376
+      },
+      "test": {
+        "mae": 1.1250000000000004,
+        "rmse": 1.2893796958227628,
+        "mase": 1.531914893617022
+      },
+      "train_start": "2006Q1",
+      "train_end": "2022Q4",
+      "test_start": "2023Q1",
+      "test_end": "2023Q4",
+      "test_prediction": [
+        12.1,
+        11.2,
+        11.4,
+        12.9
+      ],
+      "test_actual": [
+        12.9,
+        12.4,
+        13.5,
+        13.3
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "unemployment",
+      "series_id": "d30b603ec3c847882ab04bc49194df65159df8547e893249d67da4452d91328a",
+      "indicator": "Taux de chômage selon les tranches d'âge et le milieu (Trimestriel)",
+      "category": "Ensemble | National",
+      "frequency": "quarterly",
+      "unit": "%",
+      "model": "ets",
+      "horizon": 4,
+      "best_params": {
+        "trend": "add",
+        "damped": false
+      },
+      "validation_folds": 3,
+      "validation": {
+        "mae": 1.1598317433103955,
+        "rmse": 1.248339638652,
+        "mase": 1.935053333399195
+      },
+      "test": {
+        "mae": 0.7085857525699497,
+        "rmse": 0.810112637278259,
+        "mase": 0.9648827269037613
+      },
+      "train_start": "2006Q1",
+      "train_end": "2022Q4",
+      "test_start": "2023Q1",
+      "test_end": "2023Q4",
+      "test_prediction": [
+        12.251038440587697,
+        12.294622311815933,
+        12.338206183044168,
+        12.381790054272404
+      ],
+      "test_actual": [
+        12.9,
+        12.4,
+        13.5,
+        13.3
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "unemployment",
+      "series_id": "d30b603ec3c847882ab04bc49194df65159df8547e893249d67da4452d91328a",
+      "indicator": "Taux de chômage selon les tranches d'âge et le milieu (Trimestriel)",
+      "category": "Ensemble | National",
+      "frequency": "quarterly",
+      "unit": "%",
+      "model": "sarima",
+      "horizon": 4,
+      "best_params": {
+        "order": [
+          1,
+          0,
+          0
+        ],
+        "seasonal_order": [
+          1,
+          0,
+          0,
+          4
+        ]
+      },
+      "validation_folds": 3,
+      "validation": {
+        "mae": 1.164801868842687,
+        "rmse": 1.3591221668989582,
+        "mase": 1.8927143322531477
+      },
+      "test": {
+        "mae": 0.29161710049939193,
+        "rmse": 0.4725988357587282,
+        "mase": 0.39709562621193795
+      },
+      "train_start": "2006Q1",
+      "train_end": "2022Q4",
+      "test_start": "2023Q1",
+      "test_end": "2023Q4",
+      "test_prediction": [
+        12.959680458804828,
+        12.504931474490537,
+        12.564924282182805,
+        13.233219249114992
+      ],
+      "test_actual": [
+        12.9,
+        12.4,
+        13.5,
+        13.3
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "unemployment",
+      "series_id": "d30b603ec3c847882ab04bc49194df65159df8547e893249d67da4452d91328a",
+      "indicator": "Taux de chômage selon les tranches d'âge et le milieu (Trimestriel)",
+      "category": "Ensemble | National",
+      "frequency": "quarterly",
+      "unit": "%",
+      "model": "ridge",
+      "horizon": 4,
+      "best_params": {
+        "lags": 8,
+        "alpha": 1.0
+      },
+      "validation_folds": 3,
+      "validation": {
+        "mae": 1.6878743383152723,
+        "rmse": 1.8361435003661812,
+        "mase": 2.6443114627763538
+      },
+      "test": {
+        "mae": 0.4150735830144905,
+        "rmse": 0.4408303716244451,
+        "mase": 0.5652065811261147
+      },
+      "train_start": "2006Q1",
+      "train_end": "2022Q4",
+      "test_start": "2023Q1",
+      "test_end": "2023Q4",
+      "test_prediction": [
+        12.562093181053779,
+        13.025963664469563,
+        13.27181109468126,
+        13.768234943323439
+      ],
+      "test_actual": [
+        12.9,
+        12.4,
+        13.5,
+        13.3
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "unemployment",
+      "series_id": "d9044ac782e865bdc6885fbb7fe094c6fd778e8f8f951139723ae99773414ac0",
+      "indicator": "Taux de chômage selon les tranches d'âge et le sexe (Trimestriel)",
+      "category": "Ensemble | Féminin",
+      "frequency": "quarterly",
+      "unit": "%",
+      "model": "naive",
+      "horizon": 1,
+      "best_params": {},
+      "validation_folds": 4,
+      "validation": {
+        "mae": 1.4750000000000005,
+        "rmse": 1.4750000000000005,
+        "mase": 1.3847890938768188
+      },
+      "test": {
+        "mae": 0.6999999999999993,
+        "rmse": 0.6999999999999993,
+        "mase": 0.652110625909752
+      },
+      "train_start": "2006Q1",
+      "train_end": "2022Q4",
+      "test_start": "2023Q1",
+      "test_end": "2023Q1",
+      "test_prediction": [
+        18.8
+      ],
+      "test_actual": [
+        18.1
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "unemployment",
+      "series_id": "d9044ac782e865bdc6885fbb7fe094c6fd778e8f8f951139723ae99773414ac0",
+      "indicator": "Taux de chômage selon les tranches d'âge et le sexe (Trimestriel)",
+      "category": "Ensemble | Féminin",
+      "frequency": "quarterly",
+      "unit": "%",
+      "model": "seasonal_naive",
+      "horizon": 1,
+      "best_params": {},
+      "validation_folds": 4,
+      "validation": {
+        "mae": 0.9500000000000002,
+        "rmse": 0.9500000000000002,
+        "mase": 0.8909577679296463
+      },
+      "test": {
+        "mae": 0.8000000000000007,
+        "rmse": 0.8000000000000007,
+        "mase": 0.7452692867540037
+      },
+      "train_start": "2006Q1",
+      "train_end": "2022Q4",
+      "test_start": "2023Q1",
+      "test_end": "2023Q1",
+      "test_prediction": [
+        17.3
+      ],
+      "test_actual": [
+        18.1
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "unemployment",
+      "series_id": "d9044ac782e865bdc6885fbb7fe094c6fd778e8f8f951139723ae99773414ac0",
+      "indicator": "Taux de chômage selon les tranches d'âge et le sexe (Trimestriel)",
+      "category": "Ensemble | Féminin",
+      "frequency": "quarterly",
+      "unit": "%",
+      "model": "ets",
+      "horizon": 1,
+      "best_params": {
+        "trend": "add",
+        "damped": false
+      },
+      "validation_folds": 4,
+      "validation": {
+        "mae": 1.318887604541183,
+        "rmse": 1.318887604541183,
+        "mase": 1.2367911643988703
+      },
+      "test": {
+        "mae": 0.1477097628141415,
+        "rmse": 0.1477097628141415,
+        "mase": 0.13760443697387276
+      },
+      "train_start": "2006Q1",
+      "train_end": "2022Q4",
+      "test_start": "2023Q1",
+      "test_end": "2023Q1",
+      "test_prediction": [
+        17.95229023718586
+      ],
+      "test_actual": [
+        18.1
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "unemployment",
+      "series_id": "d9044ac782e865bdc6885fbb7fe094c6fd778e8f8f951139723ae99773414ac0",
+      "indicator": "Taux de chômage selon les tranches d'âge et le sexe (Trimestriel)",
+      "category": "Ensemble | Féminin",
+      "frequency": "quarterly",
+      "unit": "%",
+      "model": "sarima",
+      "horizon": 1,
+      "best_params": {
+        "order": [
+          0,
+          1,
+          1
+        ],
+        "seasonal_order": [
+          0,
+          1,
+          1,
+          4
+        ]
+      },
+      "validation_folds": 4,
+      "validation": {
+        "mae": 0.7442991590012986,
+        "rmse": 0.7442991590012986,
+        "mase": 0.6980872844117323
+      },
+      "test": {
+        "mae": 0.5214770725103435,
+        "rmse": 0.5214770725103435,
+        "mase": 0.4858010573604365
+      },
+      "train_start": "2006Q1",
+      "train_end": "2022Q4",
+      "test_start": "2023Q1",
+      "test_end": "2023Q1",
+      "test_prediction": [
+        18.621477072510345
+      ],
+      "test_actual": [
+        18.1
+      ],
+      "validation_champion": true
+    },
+    {
+      "domain": "unemployment",
+      "series_id": "d9044ac782e865bdc6885fbb7fe094c6fd778e8f8f951139723ae99773414ac0",
+      "indicator": "Taux de chômage selon les tranches d'âge et le sexe (Trimestriel)",
+      "category": "Ensemble | Féminin",
+      "frequency": "quarterly",
+      "unit": "%",
+      "model": "ridge",
+      "horizon": 1,
+      "best_params": {
+        "lags": 8,
+        "alpha": 0.1
+      },
+      "validation_folds": 4,
+      "validation": {
+        "mae": 0.9122568161541076,
+        "rmse": 0.9122568161541076,
+        "mase": 0.8532196318830255
+      },
+      "test": {
+        "mae": 0.6471028196627806,
+        "rmse": 0.6471028196627806,
+        "mase": 0.6028323210832309
+      },
+      "train_start": "2006Q1",
+      "train_end": "2022Q4",
+      "test_start": "2023Q1",
+      "test_end": "2023Q1",
+      "test_prediction": [
+        18.747102819662782
+      ],
+      "test_actual": [
+        18.1
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "unemployment",
+      "series_id": "d9044ac782e865bdc6885fbb7fe094c6fd778e8f8f951139723ae99773414ac0",
+      "indicator": "Taux de chômage selon les tranches d'âge et le sexe (Trimestriel)",
+      "category": "Ensemble | Féminin",
+      "frequency": "quarterly",
+      "unit": "%",
+      "model": "naive",
+      "horizon": 4,
+      "best_params": {},
+      "validation_folds": 3,
+      "validation": {
+        "mae": 1.1499999999999997,
+        "rmse": 1.4004276530505224,
+        "mase": 1.141232258741924
+      },
+      "test": {
+        "mae": 0.9249999999999998,
+        "rmse": 1.0920164833920778,
+        "mase": 0.8617176128093158
+      },
+      "train_start": "2006Q1",
+      "train_end": "2022Q4",
+      "test_start": "2023Q1",
+      "test_end": "2023Q4",
+      "test_prediction": [
+        18.8,
+        18.8,
+        18.8,
+        18.8
+      ],
+      "test_actual": [
+        18.1,
+        17.0,
+        19.8,
+        18.6
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "unemployment",
+      "series_id": "d9044ac782e865bdc6885fbb7fe094c6fd778e8f8f951139723ae99773414ac0",
+      "indicator": "Taux de chômage selon les tranches d'âge et le sexe (Trimestriel)",
+      "category": "Ensemble | Féminin",
+      "frequency": "quarterly",
+      "unit": "%",
+      "model": "seasonal_naive",
+      "horizon": 4,
+      "best_params": {},
+      "validation_folds": 3,
+      "validation": {
+        "mae": 1.6916666666666667,
+        "rmse": 1.989115242950951,
+        "mase": 1.7119105335244973
+      },
+      "test": {
+        "mae": 1.225,
+        "rmse": 1.4396180048887972,
+        "mase": 1.1411935953420673
+      },
+      "train_start": "2006Q1",
+      "train_end": "2022Q4",
+      "test_start": "2023Q1",
+      "test_end": "2023Q4",
+      "test_prediction": [
+        17.3,
+        15.1,
+        17.8,
+        18.8
+      ],
+      "test_actual": [
+        18.1,
+        17.0,
+        19.8,
+        18.6
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "unemployment",
+      "series_id": "d9044ac782e865bdc6885fbb7fe094c6fd778e8f8f951139723ae99773414ac0",
+      "indicator": "Taux de chômage selon les tranches d'âge et le sexe (Trimestriel)",
+      "category": "Ensemble | Féminin",
+      "frequency": "quarterly",
+      "unit": "%",
+      "model": "ets",
+      "horizon": 4,
+      "best_params": {
+        "trend": "add",
+        "damped": false
+      },
+      "validation_folds": 3,
+      "validation": {
+        "mae": 1.2077247772995354,
+        "rmse": 1.4803659535889642,
+        "mase": 1.216290103380379
+      },
+      "test": {
+        "mae": 0.7651945645215878,
+        "rmse": 0.9694859057594721,
+        "mase": 0.7128450091613047
+      },
+      "train_start": "2006Q1",
+      "train_end": "2022Q4",
+      "test_start": "2023Q1",
+      "test_end": "2023Q4",
+      "test_prediction": [
+        17.95229023718586,
+        18.085950554071346,
+        18.219610870956828,
+        18.35327118784231
+      ],
+      "test_actual": [
+        18.1,
+        17.0,
+        19.8,
+        18.6
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "unemployment",
+      "series_id": "d9044ac782e865bdc6885fbb7fe094c6fd778e8f8f951139723ae99773414ac0",
+      "indicator": "Taux de chômage selon les tranches d'âge et le sexe (Trimestriel)",
+      "category": "Ensemble | Féminin",
+      "frequency": "quarterly",
+      "unit": "%",
+      "model": "sarima",
+      "horizon": 4,
+      "best_params": {
+        "order": [
+          0,
+          1,
+          1
+        ],
+        "seasonal_order": [
+          0,
+          1,
+          1,
+          4
+        ]
+      },
+      "validation_folds": 3,
+      "validation": {
+        "mae": 1.1512170905318853,
+        "rmse": 1.2797950567070682,
+        "mase": 1.166553667312494
+      },
+      "test": {
+        "mae": 0.5634748181592197,
+        "rmse": 0.6233863256479999,
+        "mase": 0.5249255947917041
+      },
+      "train_start": "2006Q1",
+      "train_end": "2022Q4",
+      "test_start": "2023Q1",
+      "test_end": "2023Q4",
+      "test_prediction": [
+        18.621477072510345,
+        17.19594969854391,
+        18.853251076764316,
+        19.189723578346943
+      ],
+      "test_actual": [
+        18.1,
+        17.0,
+        19.8,
+        18.6
+      ],
+      "validation_champion": false
+    },
+    {
+      "domain": "unemployment",
+      "series_id": "d9044ac782e865bdc6885fbb7fe094c6fd778e8f8f951139723ae99773414ac0",
+      "indicator": "Taux de chômage selon les tranches d'âge et le sexe (Trimestriel)",
+      "category": "Ensemble | Féminin",
+      "frequency": "quarterly",
+      "unit": "%",
+      "model": "ridge",
+      "horizon": 4,
+      "best_params": {
+        "lags": 8,
+        "alpha": 1.0
+      },
+      "validation_folds": 3,
+      "validation": {
+        "mae": 1.0562864733957193,
+        "rmse": 1.228960193772295,
+        "mase": 1.0655012109433655
+      },
+      "test": {
+        "mae": 0.8404338999111074,
+        "rmse": 0.9628253946095786,
+        "mase": 0.7829369664382952
+      },
+      "train_start": "2006Q1",
+      "train_end": "2022Q4",
+      "test_start": "2023Q1",
+      "test_end": "2023Q4",
+      "test_prediction": [
+        18.743583663794368,
+        18.057222832787147,
+        19.9992481984281,
+        20.06168090463482
+      ],
+      "test_actual": [
+        18.1,
+        17.0,
+        19.8,
+        18.6
+      ],
+      "validation_champion": true
+    }
+  ]
+}
