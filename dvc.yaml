@@ -1,4 +1,11 @@
 stages:
+  tp1_tp4_gold_ledger:
+    cmd: .\.venv\Scripts\python.exe scripts\ml_campaign\write_tp1_tp4_gold_ledger.py
+    deps:
+      - scripts/ml_campaign/write_tp1_tp4_gold_ledger.py
+      - data/mlops/gold_snapshot
+    outs:
+      - reports/mlops/tp1_tp4_gold_ledger.json
   ml_feasibility:
     cmd: .\.venv\Scripts\python.exe -m app.mlops.cli --input data/mlops/observations.csv --output outputs/mlops/assessment.json --policy configs/jalon_07_ml.json
     deps:

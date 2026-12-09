@@ -7,8 +7,10 @@ import json
 import os
 from pathlib import Path
 import platform
+import subprocess
 
 import mlflow
+from mlflow.tracking import MlflowClient
 from prefect import flow, get_run_logger, task
 
 from app.mlops.assessment import assess_records
@@ -18,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_POLICY = ROOT / "configs" / "jalon_07_ml.json"
 
 
-@task(name="Vérifier le snapshot officiel")
+@task(name="Vérifier le snapshot officiel", retries=2, retry_delay_seconds=2)
 def read_and_validate(snapshot: Path, policy_path: Path) -> tuple[list[dict], dict]:
     with snapshot.open(encoding="utf-8-sig", newline="") as stream:
         records = list(csv.DictReader(stream))
@@ -37,13 +39,22 @@ def write_report(report: dict, output: Path) -> Path:
     return output
 
 
-@task(name="Tracer l'expérience de faisabilité MLflow")
+@task(name="Tracer l'expérience de faisabilité MLflow", retries=2, retry_delay_seconds=2)
 def track_assessment(report: dict, report_path: Path, snapshot: Path, policy_path: Path) -> str:
     tracking_uri = os.environ.get("MLFLOW_TRACKING_URI")
     if not tracking_uri:
-        tracking_uri = "sqlite:///work/mei-mlflow.sqlite3"
+        database = (ROOT / "work" / "mlops" / "mlflow" / "mlflow.db").resolve().as_posix()
+        tracking_uri = f"sqlite:///{database}"
     mlflow.set_tracking_uri(tracking_uri)
-    mlflow.set_experiment("Beyond Numbers - Jalon 7 - Faisabilite ML")
+    experiment_name = "beyond-numbers/feasibility/quality-gate/feature-mlops-infrastructure"
+    client = MlflowClient(tracking_uri=tracking_uri)
+    experiment = client.get_experiment_by_name(experiment_name)
+    if experiment is None:
+        artifact_location = (ROOT / "work" / "mlops" / "artifacts" / "feasibility").resolve().as_uri()
+        experiment_id = client.create_experiment(experiment_name, artifact_location=artifact_location)
+    else:
+        experiment_id = experiment.experiment_id
+    mlflow.set_experiment(experiment_id=experiment_id)
     code_hashes = {
         module: hashlib.sha256((ROOT / "app" / "mlops" / module).read_bytes()).hexdigest()
         for module in ("assessment.py", "workflow.py", "snapshot.py", "cli.py")
@@ -52,6 +63,18 @@ def track_assessment(report: dict, report_path: Path, snapshot: Path, policy_pat
     snapshot_hash = hashlib.sha256(snapshot.read_bytes()).hexdigest()
     lock_path = ROOT / "requirements-win-py314.lock"
     lock_hash = hashlib.sha256(lock_path.read_bytes()).hexdigest() if lock_path.exists() else "not_available"
+    try:
+        git_commit = subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True, stderr=subprocess.DEVNULL
+        ).strip()
+        git_branch = subprocess.check_output(
+            ["git", "branch", "--show-current"], cwd=ROOT, text=True, stderr=subprocess.DEVNULL
+        ).strip()
+    except (OSError, subprocess.CalledProcessError):
+        git_commit, git_branch = "unknown", "unknown"
+    machine_id = hashlib.sha256(
+        f"{platform.node()}|{platform.machine()}".encode("utf-8")
+    ).hexdigest()[:16]
     with mlflow.start_run(run_name="gate-no-go" if report["decision"] == "NO_GO_MODEL_TRAINING" else "gate-candidate") as run:
         mlflow.log_param("decision", report["decision"])
         mlflow.log_param("indicator_count", report["data"]["indicator_count"])
@@ -62,7 +85,15 @@ def track_assessment(report: dict, report_path: Path, snapshot: Path, policy_pat
             mlflow.log_param(f"sha256_{module}", digest)
         mlflow.log_param("policy_sha256", policy_hash)
         mlflow.log_param("snapshot_sha256", snapshot_hash)
+        mlflow.log_param("dataset_sha256", snapshot_hash)
+        mlflow.log_param("git_commit", git_commit)
+        mlflow.log_param("git_branch", git_branch)
+        mlflow.log_param("dvc_version", importlib.metadata.version("dvc"))
+        mlflow.log_param("train_periods", "not_applicable_assessment_only")
+        mlflow.log_param("test_periods", "not_applicable_assessment_only")
         mlflow.log_param("dependency_lock_sha256", lock_hash)
+        mlflow.log_param("machine_id", machine_id)
+        mlflow.log_param("cpu", platform.processor() or platform.machine())
         mlflow.log_param("python_version", platform.python_version())
         mlflow.log_param("mlflow_version", mlflow.__version__)
         mlflow.log_param("prefect_version", importlib.metadata.version("prefect"))
