@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beyond Numbers — démonstration MLOps TP1–TP11</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121d30;--line:#273851;--text:#e9f0fa;--muted:#a9b7ca;--green:#4ade80;--amber:#fbbf24;--red:#fb7185;--blue:#60a5fa;--purple:#c4b5fd}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#172c4a 0,transparent 36%),var(--bg);color:var(--text);font:15px/1.55 "Segoe UI",system-ui,sans-serif}
+main{max-width:1180px;margin:auto;padding:36px 22px 70px}h1{font-size:clamp(30px,5vw,52px);line-height:1.05;margin:12px 0}h2{font-size:23px;margin:0 0 16px}h3{font-size:17px;margin:0 0 7px}.muted{color:var(--muted)}.eyebrow{text-transform:uppercase;letter-spacing:.15em;color:var(--blue);font-weight:700;font-size:12px}
+.hero,.panel,.tp{background:linear-gradient(145deg,rgba(21,34,54,.96),rgba(16,27,44,.96));border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 30px #050a1280}.hero{padding:30px;margin-bottom:18px}.hero p{max-width:830px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}.stat{padding:16px;border:1px solid var(--line);border-radius:14px;background:#0d1829}.stat b{display:block;font-size:27px}.stat span{font-size:13px;color:var(--muted)}
+.track{display:flex;gap:5px;margin:20px 0 4px}.track i{height:8px;flex:1;border-radius:10px;background:#334155}.track .ok{background:var(--green)}.track .partial{background:var(--amber)}.track .blocked{background:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.tp{padding:17px;min-height:168px}.tp header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.badge{white-space:nowrap;border-radius:999px;padding:3px 9px;font-size:11px;font-weight:800;letter-spacing:.02em}.ok{color:var(--green)}.badge.ok{background:#123622}.badge.partial{background:#3b2c0e;color:var(--amber)}.badge.blocked{background:#3b1720;color:var(--red)}.badge.info{background:#172b48;color:#93c5fd}.tp p{font-size:13px;color:var(--muted);margin:6px 0}.panel{padding:20px;margin:18px 0}.columns{display:grid;grid-template-columns:1fr 1fr;gap:16px}.bar{display:grid;grid-template-columns:140px 1fr 65px;align-items:center;gap:10px;margin:12px 0;font-size:13px}.bartrack{height:13px;background:#26354a;border-radius:8px;overflow:hidden}.barfill{height:100%;border-radius:8px;background:linear-gradient(90deg,#60a5fa,#818cf8)}.barfill.base{background:var(--green)}.notice{border-left:4px solid var(--amber);padding:10px 13px;background:#2c230f;border-radius:7px;color:#f7dfaa}.evidence{font:12px/1.5 ui-monospace,Consolas,monospace;color:#bdcce0;overflow-wrap:anywhere}.tag{display:inline-block;border:1px solid var(--line);padding:4px 8px;border-radius:8px;margin:3px;color:var(--muted);font-size:12px}details{margin-top:12px}summary{cursor:pointer;color:#93c5fd}footer{color:var(--muted);font-size:12px;margin-top:22px}@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){main{padding:18px 12px}.grid,.columns{grid-template-columns:1fr}.bar{grid-template-columns:100px 1fr 55px}}
+</style>
+</head>
+<body><main>
+<section class="hero">
+  <div class="eyebrow">Beyond Numbers · démonstration de préparation MLOps</div>
+  <h1>Du Gold certifié<br>à l'inférence contrôlée</h1>
+  <p>Vue d'ensemble des TP1 à TP11. Les résultats affichés proviennent des artefacts et validations du projet. Le périmètre de travail actuel a réalisé TP1–TP4 et retesté TP9–TP11. TP5 est fonctionnel et est seulement rappelé ici, sans nouveau test.</p>
+  <div class="track" aria-label="Progression TP1 à TP11"><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="partial"></i><i class="ok"></i><i class="partial"></i><i class="blocked"></i><i class="partial"></i><i class="partial"></i></div>
+  <div class="stats"><div class="stat"><b>833 471</b><span>faits Gold recomptés et vérifiés</span></div><div class="stat"><b>10 / 10</b><span>tests ciblés API, UI et inférence réussis</span></div><div class="stat"><b>2</b><span>TP runtime bloqués par l'accès machine (TP9)</span></div><div class="stat"><b>0</b><span>modèle économique promu en production</span></div></div>
+</section>
+
+<section class="grid" aria-label="Carte des TP">
+<article class="tp"><header><h3>TP1 · Outils</h3><span class="badge ok">VALIDÉ</span></header><p>Git, environnement épinglé, DVC et MLflow reliés. Run d'audit enregistré avec empreinte du Gold et versions outils.</p><div class="evidence">MLflow : 3b1d0cbfa635404bbb810c056b4a6b5a</div></article>
+<article class="tp"><header><h3>TP2 · Pipeline</h3><span class="badge ok">VALIDÉ</span></header><p>Stage DVC déterministe : vérifie le snapshot et recompte les faits; ne touche ni PostgreSQL ni aux modèles.</p><div class="evidence">833 471 faits · stage tp1_tp4_gold_ledger</div></article>
+<article class="tp"><header><h3>TP3 · Registre</h3><span class="badge ok">VALIDÉ</span></header><p>Baseline dernière valeur empaquetée, avec signature, exemple et alias <code>candidate</code>. Aucun alias production.</p><div class="evidence">BeyondNumbersInflationNaiveBaseline · v1</div></article>
+<article class="tp"><header><h3>TP4 · DVC</h3><span class="badge ok">VALIDÉ</span></header><p>Gold et ledger versionnés; empreinte recalculée, expérience DVC exécutée et cache synchronisé vers <code>transfer</code>.</p><div class="evidence">SHA-256 Gold : 3a535e20…0c7ca24 · 17 fichiers</div></article>
+<article class="tp"><header><h3>TP5 · AutoML / low-code</h3><span class="badge ok">FONCTIONNEL</span></header><p>État validé antérieurement. Aucun nouveau test TP5 n'a été lancé dans cette session, conformément au périmètre demandé.</p><div class="evidence">Pilote existant conservé; baseline reste référence.</div></article>
+<article class="tp"><header><h3>TP6 · AutoML H2O</h3><span class="badge partial">PILOTE</span></header><p>Run suivi dans MLflow; candidat moins bon que la baseline sur le test chronologique. Aucun modèle promu.</p><div class="evidence">MAE 0.8165 · RMSE 0.9016</div></article>
+<article class="tp"><header><h3>TP7 · Orchestration</h3><span class="badge ok">EXÉCUTÉ</span></header><p>Flow Prefect contrôle les rapports et l'identité des données; décision automatique de garder la baseline.</p><div class="evidence">Run MLflow : ca7b37f15afb4a45b105b5dce607f722</div></article>
+<article class="tp"><header><h3>TP8 · XAI</h3><span class="badge partial">EXPLORATOIRE</span></header><p>Importance par permutation sur test chronologique. Résultats descriptifs; petit échantillon et lags corrélés limitent la stabilité.</p><div class="evidence">20 répétitions · seed 20261208</div></article>
+<article class="tp"><header><h3>TP9 · Docker / Kubernetes</h3><span class="badge blocked">BLOQUÉ RUNTIME</span></header><p>Manifeste Kubernetes syntaxiquement valide (2 objets). Docker refuse le pipe; aucun contexte Kubernetes actif. Build et déploiement non validés.</p><div class="evidence">Docker : permission denied · kubectl : aucun current-context</div></article>
+<article class="tp"><header><h3>TP10 · API sécurisée</h3><span class="badge partial">TESTS PASSÉS</span></header><p>10 tests passent, incluant auth et validation avec modèle factice. Le service refuse la readiness sans modèle approuvé.</p><div class="evidence">401 sans clé · 422 entrée invalide · 200 scénario simulé</div></article>
+<article class="tp"><header><h3>TP11 · Application</h3><span class="badge partial">TESTS PASSÉS</span></header><p>Parcours Streamlit validé avec modèle factice. Aucune prévision économique réelle n'est publiée.</p><div class="evidence">Client API · affichage conditionné par readiness</div></article>
+</section>
+
+<section class="panel">
+<h2>Comparaison hors échantillon · même test chronologique</h2>
+<p class="muted">Erreur MAE, IPC mensuel. Plus bas est préférable. Mesures issues des runs antérieurs, non recalculées ici.</p>
+<div class="bar"><span>Naïve lag 1</span><div class="bartrack"><div class="barfill base" style="width:61%"></div></div><strong>0,5002</strong></div>
+<div class="bar"><span>FLAML Random Forest</span><div class="bartrack"><div class="barfill" style="width:67%"></div></div><strong>0,5467</strong></div>
+<div class="bar"><span>H2O GLM</span><div class="bartrack"><div class="barfill" style="width:100%"></div></div><strong>0,8165</strong></div>
+<p class="notice">Décision documentée : la baseline naïve reste la référence; le petit test ne justifie pas une promotion ni une affirmation de robustesse.</p>
+</section>
+
+<section class="columns">
+<section class="panel"><h2>Traçabilité du Gold</h2><p>Snapshot certifié conservé. Le ledger TP1–TP4 confirme la cohérence entre le registre de construction et les lignes du fichier des faits.</p><span class="tag">DVC · 179edad9…1464.dir</span><span class="tag">833 471 lignes</span><span class="tag">909 260 165 octets</span><span class="tag">data.gov.ma</span></section>
+<section class="panel"><h2>Retests de cette session</h2><p>API, UI et inférence : 10 tests passés. Compose valide avec variables temporaires en mémoire. YAML Kubernetes : 2 documents analysés.</p><p class="muted">Avertissement de compatibilité Starlette/httpx sans échec de test. Docker daemon et cluster restent indisponibles.</p></section>
+</section>
+
+<section class="panel"><h2>Éléments de preuve et limites</h2><div class="evidence">Branche : feature/mlops-infrastructure<br>Ledger : reports/mlops/tp1_tp4_gold_ledger.json<br>Audit MLflow TP1–TP4 : work/mlops/tp1-tp4-demo/mlflow_audit.json<br>Registre MLflow : work/mlops/tp1-tp4-demo/tp3_registry_result.json<br>Rapport détaillé : docs/jalon_13_tp1_tp4_execution.md<br>Carte des statuts : docs/jalon_13_tp1_tp11.md</div><details><summary>Afficher les limites de la démonstration</summary><p class="muted">Les tests HTTP/UI couvrent un modèle factice. Le modèle du registre est une baseline déterministe candidate, non promue. TP5 n'a pas été retesté. TP9 nécessite que Docker Desktop donne accès au pipe et qu'un contexte Kubernetes soit configuré. Aucun entraînement de modèles économiques n'a été effectué pendant TP1–TP4.</p></details></section>
+<footer>Beyond Numbers · état préparé le 9 décembre 2026 · démonstration locale autonome, sans données ou secrets supplémentaires.</footer>
+</main></body></html>

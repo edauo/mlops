@@ -1,11 +1,19 @@
-# Mission Work — Infrastructure MLOps TP1–TP11
+# Beyond Numbers — Laboratoire MLOps TP1–TP11
 
-Travaille exclusivement dans `work-mlops`, branche `feature/mlops-infrastructure`. Lis le contrat et la préparation. Commence par inventorier les composants existants (`app/mlops`, DVC, MLflow, Prefect, tests, infrastructure) puis formule l'écart sans modifier le Gold canonique, les chantiers modèles, PostgreSQL ou l'assistant. Cette branche possède seule le droit de modifier l'infrastructure partagée; les interfaces du contrat restent compatibles.
+## Périmètre consolidé
 
-Depuis la racine du worktree, active son profil avec `. .\work\mlops\activate_ml_environment.ps1` pour isoler DVC, Prefect et MLflow avant d'exécuter les workflows.
+Le worktree candidat est `work-unified`, branche `integration/beyond-numbers-unified`. L'application métier reste le service principal. Les expériences, modèles candidats, outils pédagogiques et preuves TP1–TP11 résident dans le laboratoire MLOps et ne sont pas requis au démarrage de l'application.
 
-Construis une cartographie explicite TP1→TP11 et implémente/valide un parcours démontrable : (1) préparation/schéma et expérience reproductible; (2) suivi MLflow + registry/signature; (3) versionnement DVC des données dérivées, modèles et rapports; (4) pipeline de bout en bout; (5) AutoML et outil low-code sur une tâche de démonstration séparée, résultats comparés à une baseline et aucune pollution des données certifiées; (6) orchestration Prefect et retries/paramètres; (7) XAI appropriée et limites; (8) API FastAPI d'inférence avec schémas, auth, limites d'entrée, erreurs, secrets par variables et health/readiness; (9) Docker reproductible; (10) déploiement Kubernetes local ou manifestes testés; (11) consommation par application cliente et surveillance qualité/drift. Vérifie les intitulés exacts des TP dans les documents de cours disponibles; n'invente pas une correspondance si le contenu manque.
+Activer le profil isolé depuis la racine du worktree avec `.\scripts\activate_mlops_environment.ps1`. Ce profil isole DVC, Prefect et MLflow sous `work/mlops/` et désactive les traces réseau facultatives. L'ancien chemin de travail `work-mlops` et son script d'activation sont conservés comme provenance historique; ils ne sont pas le répertoire de travail de cette consolidation.
 
-Prévoir isolation de chaque machine/worktree, URI SQLite et artefacts MLflow distincts, caches DVC distincts, chemins relatifs, budgets ressources, logs sans secrets et export/import traçable. Ne fusionne jamais les bases MLflow : exporte les expériences/runs/artefacts au format décrit par le contrat et documente leur import contrôlé. Aucun entraînement de modèle métier dans ce chantier.
+## Parcours de démonstration
 
-Réalise les tests ciblés demandés : contrat, reproductibilité, sécurité API, sérialisation/signature, DVC local et scénarios de déploiement adaptés à l'outillage présent. Si Docker/Kubernetes/AutoML ne peuvent être exécutés localement, consigne commandes et preuve limitée, n'affirme pas un test passé. Outputs sous `work/mlops/`. Commite seulement les fichiers autorisés. Fournis matrice TP, commandes, résultats réels, limites et procédure de retour.
+Cartographier TP1→TP11 à partir des documents de cours disponibles et ne pas inventer d'intitulés absents. Couvrir la préparation et les schémas, le suivi MLflow et le registre, DVC, les pipelines, AutoML et l'outil low-code sur données de démonstration séparées, l'orchestration Prefect, l'explicabilité, l'API d'inférence, Docker, Kubernetes et la consommation/monitoring. Toute prévision demeure expérimentale tant qu'un modèle n'a pas été explicitement approuvé.
+
+Préserver l'isolation des bases SQLite, artefacts, caches DVC, worktrees, budgets mémoire et journaux sans secrets. Les bases historiques restent séparées; le catalogue commun pointe vers les sauvegardes sans fusion physique. Les URI historiques sont des références de provenance et ne sont pas garanties accessibles après archivage des anciens worktrees.
+
+Aucun entraînement de modèle métier, changement du Gold canonique, promotion de modèle ou dépendance entre l'application métier et le démarrage du laboratoire dans ce jalon.
+
+## Vérification et retour arrière
+
+Exécuter seulement les tests non entraînants appropriés au changement. Si Docker, Kubernetes, Orange ou un outil AutoML ne peut pas être lancé sur la machine, enregistrer la commande et la preuve du blocage sans déclarer le test réussi. Les artefacts de travail sont placés dans `work/mlops/`. Chaque lot est commité séparément; pour revenir sur un lot, créer un revert du commit correspondant plutôt que réécrire l'historique.
