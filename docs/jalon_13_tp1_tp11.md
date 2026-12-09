@@ -10,17 +10,17 @@ Les intitulés exacts ci-dessous ont été vérifiés dans les supports TP1–TP
 
 | TP | Concepts à démontrer | Composants Beyond Numbers | État vérifiable |
 |---|---|---|---|
-| 1 | Découvrir la boîte à outils MLOps | MLflow, DVC, Git, environnement épinglé et scripts reproductibles | Bases séparées et verrou de dépendances présents; démonstration économique complète encore à assembler |
-| 2 | Mettre en œuvre un pipeline MLOps simple | Pipeline paramétré, gate qualité, artefacts contrôlés | CLI/DVC/Prefect de faisabilité présents; gate sans entraînement par conception |
-| 3 | Enregistrer modèles et artefacts dans MLflow | Signature, environnement, artefacts d'évaluation, registre/alias | Tracking faisabilité déjà présent; packaging de champion approuvé préparé, aucun champion économique promu |
-| 4 | Versionner données et expérimentations avec DVC | Datasets dérivés, pipeline et expériences | Snapshot certifié DVC; versions de jeux dérivés produites par les worktrees |
-| 5 | Explorer les plateformes AutoML et low-code | Runner FLAML borné plus exports train/validation/test réutilisables par Orange/KNIME | Runner préparé (1 job, 60 s, arbres sklearn); FLAML, Orange et KNIME absents, aucune comparaison exécutée |
-| 6 | Créer et déployer un modèle via une plateforme AutoML | Runner borné H2O AutoML, MLflow, évaluation test tenue à l'écart | Runner préparé (1 thread, 3 Go RAM, 5 modèles max., 90 s); H2O absent, aucun entraînement exécuté |
-| 7 | Automatiser les workflows MLOps | Planification, contrôle qualité, alerte panne; Prefect dans le projet | Gate Prefect existant avec retries bornés; orchestration de campagne et scénario de panne à démontrer |
-| 8 | Appliquer des techniques XAI | `app/mlops/explainability.py`: coefficients Ridge et importance par permutation sur fold chronologique tenu à l'écart | Helpers et tests reproductibles présents; PDP/ICE, SHAP/LIME et contrefactuels restent à faire uniquement si les features et modèles rendent ces outils valides |
-| 9 | Conteneuriser un modèle avec Docker et le déployer sur Kubernetes | Image locale, limites, probes, service interne | Dockerfile et manifeste ajoutés; exécution réelle du daemon/cluster pas encore prouvée |
-| 10 | Construire, déployer et sécuriser l'API REST du modèle | Schéma, authentification, limites, erreurs, readiness | Service isolé ajouté; logique de sécurité et validation unitaire passent; contrat HTTP end-to-end reste à valider |
-| 11 | Applications web et mobile pour le modèle | Client applicatif, consommation API, latence/erreurs | L'interface actuelle affiche l'état de faisabilité; intégration du client de prévision et mesure en service à finir après promotion |
+| 1 | Découvrir la boîte à outils MLOps | MLflow, DVC, Git, environnement épinglé et scripts reproductibles | Validé : chaîne réelle vérifiée et run MLflow TP1-TP4 enregistré. |
+| 2 | Mettre en œuvre un pipeline MLOps simple | Pipeline paramétré, gate qualité, artefacts contrôlés | Validé : stage DVC reproductible, compte Gold contrôlé, expérience DVC exécutée. |
+| 3 | Enregistrer modèles et artefacts dans MLflow | Signature, environnement, artefacts d'évaluation, registre/alias | Validé : baseline enregistrée avec signature et exemple, alias candidate; aucun déploiement production. |
+| 4 | Versionner données et expérimentations avec DVC | Datasets dérivés, pipeline et expériences | Validé : snapshot Gold et ledger versionnés; expérience DVC et remote transfer synchronisés. |
+| 5 | Explorer les plateformes AutoML et low-code | Runner FLAML borné plus exports train/validation/test réutilisables par Orange/KNIME | Déjà validé précédemment; non réexécuté dans cette demande. |
+| 6 | Créer et déployer un modèle via une plateforme AutoML | Runner borné H2O AutoML, MLflow, évaluation test tenue à l'écart | Pilote H2O suivi dans MLflow; inférieur à la baseline, aucun modèle promu. |
+| 7 | Automatiser les workflows MLOps | Planification, contrôle qualité, alerte panne; Prefect dans le projet | Flow Prefect exécuté; rapports comparés, baseline conservée, run MLflow terminé. |
+| 8 | Appliquer des techniques XAI | `app/mlops/explainability.py`: coefficients Ridge et importance par permutation sur fold chronologique tenu à l'écart | Importance par permutation calculée; analyse descriptive, stabilité limitée par le petit test. |
+| 9 | Conteneuriser un modèle avec Docker et le déployer sur Kubernetes | Image locale, limites, probes, service interne | Bloqué au runtime : Docker pipe inaccessible et aucun contexte Kubernetes actif. |
+| 10 | Construire, déployer et sécuriser l'API REST du modèle | Schéma, authentification, limites, erreurs, readiness | Tests API réussis avec modèle factice; service réel reste fermé sans paquet approuvé. |
+| 11 | Applications web et mobile pour le modèle | Client applicatif, consommation API, latence/erreurs | Parcours Streamlit testé avec modèle factice; aucune prévision économique réelle publiée. |
 
 ## Contrat d'inférence
 

@@ -18,6 +18,7 @@ from mlflow.tracking import MlflowClient
 ROOT = Path(__file__).resolve().parents[2]
 EXPERIMENT_NAME = "beyond-numbers/mlops/tp1-tp4/toolchain-audit"
 EXISTING_MODEL_RUN = "549cded377ba40b89b3dda8c77655ba5"
+REGISTRY_RESULT = ROOT / "work" / "mlops" / "tp1-tp4-demo" / "tp3_registry_result.json"
 
 
 def _git(*args: str) -> str:
@@ -37,6 +38,12 @@ def run_demo(ledger_path: Path) -> dict:
     artifact_paths = {entry.path for entry in client.list_artifacts(EXISTING_MODEL_RUN)}
     if model_run.info.status != "FINISHED" or not {"evaluation", "models"}.issubset(artifact_paths):
         raise ValueError("The existing tracked model run is missing its evaluation/model artifacts")
+    registry_result = json.loads(REGISTRY_RESULT.read_text(encoding="utf-8"))
+    candidate_version = client.get_model_version_by_alias(
+        registry_result["registered_model"], registry_result["alias"]
+    )
+    if str(candidate_version.version) != str(registry_result["version"]):
+        raise ValueError("The MLflow candidate alias does not resolve to the expected model version")
 
     experiment = client.get_experiment_by_name(EXPERIMENT_NAME)
     if experiment is None:
@@ -59,6 +66,7 @@ def run_demo(ledger_path: Path) -> dict:
             "artifact_groups": sorted(artifact_paths),
             "production_promotion": False,
         },
+        "registered_candidate": registry_result,
         "dvc_experiment_name": "tp4-gold-version-ledger",
         "mlflow_experiment": EXPERIMENT_NAME,
     }
@@ -79,6 +87,9 @@ def run_demo(ledger_path: Path) -> dict:
             "gold_sha256": ledger["gold_sha256"],
             "dvc_experiment_name": "tp4-gold-version-ledger",
             "tracked_model_run_id": EXISTING_MODEL_RUN,
+            "registered_model_name": registry_result["registered_model"],
+            "registered_model_version": registry_result["version"],
+            "registered_model_alias": registry_result["alias"],
             "model_promotion": False,
         })
         mlflow.log_metric("verified_gold_facts", ledger["gold_fact_count_verified"])

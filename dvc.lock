@@ -99,5 +99,5 @@ stages:
     outs:
     - path: reports/mlops/tp1_tp4_gold_ledger.json
       hash: md5
-      md5: 296fdd7c0a1762c8c6d3f96cc9357497
+      md5: b47dd7ec723b0902fe66f423ddbad065
       size: 1495
