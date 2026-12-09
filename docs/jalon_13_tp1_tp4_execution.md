@@ -9,7 +9,7 @@ Entraînement effectué pour ce livrable : non
 - Environnement Python verrouillé : Python 3.14.6, MLflow 3.16.1, DVC 3.67.1 et Prefect 3.9.0.
 - Git fournit l'identité du code; DVC la référence des données; MLflow conserve runs, paramètres et artefacts.
 - Base MLflow isolée dans `work/mlops/mlflow/mlflow.db`; site-cache DVC et artefacts sous `work/mlops/`.
-- Une vérification exécutée a journalisé le manifeste Gold et l'état de la chaîne d'outils dans l'expérience MLflow `beyond-numbers/mlops/tp1-tp4/toolchain-audit`, run `fcc9b70d48eb4fbea54ef0ca4eb75633`.
+- Une vérification exécutée a journalisé le manifeste Gold et l'état de la chaîne d'outils dans l'expérience MLflow `beyond-numbers/mlops/tp1-tp4/toolchain-audit`, run `3b1d0cbfa635404bbb810c056b4a6b5a`.
 
 ## TP2 — Pipeline MLOps simple
 
