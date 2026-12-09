@@ -93,3 +93,19 @@ Une validation `--dry-run=client` vérifie la syntaxe côté client seulement; e
 - `pytest tests/test_ml_campaign_contract.py tests/test_mlops_inference.py -q` : tests unitaires du contrat, de l'API (logique de garde), et du PSI.
 - Les tests HTTP end-to-end, la construction Docker et le déploiement Kubernetes restent à exécuter sur un hôte disposant d'un runtime opérationnel. Aucun résultat de déploiement n'est présumé.
 - Aucun modèle de production n'est chargé par défaut. Tant qu'un champion justifié hors échantillon n'a pas un manifeste approuvé, la readiness reste fermée et aucune prévision n'est publiée.
+
+## Résultats réels des pilotes TP5 et TP6 (2026-12-09)
+
+Cette section met à jour les passages de préparation ci-dessus qui indiquaient que FLAML et H2O n'étaient pas encore installés ou exécutés. Les deux runners ont été exécutés après gel du contrat commun et installation de leurs dépendances. Aucun résultat n'est promu.
+
+Les deux expériences utilisent le même dataset mensuel certifié, empreinte `57de784357c5638054f60b11a145f72ee384837a8b320f6477398a46791c737f`, dérivé du Gold dont l'empreinte est `3a535e20e15f95e037bf643b5f3b0051fadf4f7ba4f278f42c66006ef0c7ca24`. Split chronologique : train 56 lignes (2019-01 à 2023-08), validation 18 (2023-09 à 2025-02), test 18 (2025-03 à 2026-08). La baseline est la dernière valeur (`lag_1`).
+
+| Run | Meilleur candidat | MAE test | RMSE test | Run MLflow |
+|---|---|---:|---:|---|
+| TP5 FLAML (`rf`) | Random Forest | 0.5467 | 0.6678 | `bc84e6381f434329a31c5745c9a37c86` |
+| TP6 H2O (`GLM_1_AutoML_1_20261209_22000`) | GLM | 0.8165 | 0.9016 | `07d5630f84994a849d34f598dc84fd1a` |
+| Baseline `lag_1` | Dernière valeur | **0.5002** | **0.6399** | comparaison de référence |
+
+Les deux candidats sont moins performants que la baseline sur le test; celle-ci reste donc le champion de référence. H2O a signalé que 56 observations d'entraînement ne suffisent pas aux paramètres par défaut de certains algorithmes (`min_rows=100` exigeant au moins 200 observations); son leader observé est un GLM. Ces pilotes valident l'installation, l'exécution chronologique et le tracking, pas la fiabilité statistique ni une capacité de généralisation robuste. Ils sont éducatifs et ne sont pas des modèles de production.
+
+Artefacts locaux non suivis par Git : `work/mlops/automl-demo/flaml-tp5/` et `work/mlops/automl-demo/h2o-tp6/`. Les runs se trouvent dans la base MLflow locale `work/mlops/mlflow/mlflow.db`. FLAML et H2O sont installés dans l'environnement isolé; Java 17 a été utilisé pour H2O. Le runner H2O convertit son chemin `ice_root` en chemin Windows 8.3 quand le chemin du projet contient des espaces.

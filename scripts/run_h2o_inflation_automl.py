@@ -1,6 +1,7 @@
 """Run one bounded H2O AutoML comparison on the DVC-tracked real CPI demo split."""
 
 import argparse
+import ctypes
 import hashlib
 import importlib.metadata
 import json
@@ -17,6 +18,21 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from app.ml_contract.core import sha256_file
+
+
+def h2o_ice_path(path: Path) -> str:
+    """Return a Java-safe H2O runtime path on Windows paths containing spaces."""
+    resolved = str(path.resolve())
+    if os.name != "nt" or " " not in resolved:
+        return resolved
+    buffer = ctypes.create_unicode_buffer(32768)
+    length = ctypes.windll.kernel32.GetShortPathNameW(resolved, buffer, len(buffer))
+    if length == 0 or length >= len(buffer) or " " in buffer.value:
+        raise RuntimeError(
+            "H2O needs a Windows 8.3 short path for its ice_root, but this volume "
+            "does not provide one. Choose an output directory whose path has no spaces."
+        )
+    return buffer.value
 
 
 def score(actual, predicted):
@@ -87,7 +103,10 @@ def run(split_dir: Path, output_dir: Path, *, max_runtime_secs: int = 90):
 
     ice_root = output_dir / "h2o-ice"
     ice_root.mkdir(parents=True, exist_ok=True)
-    h2o.init(nthreads=1, max_mem_size="3G", ice_root=str(ice_root), strict_version_check=True)
+    h2o.init(
+        nthreads=1, max_mem_size="3G", ice_root=h2o_ice_path(ice_root),
+        strict_version_check=True,
+    )
     try:
         train_frame = h2o.H2OFrame(train[[*features, target]])
         validation_frame = h2o.H2OFrame(validation[[*features, target]])
