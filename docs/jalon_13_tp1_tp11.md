@@ -38,18 +38,18 @@ Pour le TP8, les coefficients Ridge sont lus dans l'espace des features réellem
 
 ## Préparation AutoML TP5/TP6
 
-Le TP5 du cours compare FLAML et les interfaces low-code Orange/KNIME; le TP6 utilise H2O AutoML. Les supports emploient un jeu de fraude synthétique : celui-ci est exclu de Beyond Numbers. Le préparateur fourni accepte uniquement un CSV dérivé de Gold placé sous `data/ml/` et accompagné d'un manifeste contenant `source_provider=data.gov.ma`, `gold_sha256`, `dataset_sha256`, `period_column`, `target_column`, `feature_columns` et `frequency`. Les colonnes de feature doivent être numériques, le calendrier complet et le fichier ordonné. Les variables contenant `future`, `target_t+`, `label` ou `outcome_after` sont refusées.
+Le TP5 du cours compare FLAML et les interfaces low-code Orange/KNIME; le TP6 utilise H2O AutoML. Les supports emploient un jeu de fraude synthétique : celui-ci est exclu de Beyond Numbers. `scripts/build_tp5_tp6_inflation_dataset.py` construit à partir du snapshot certifié une table réelle de variation annuelle de l'IPC national mensuel avec lags 1, 3, 6 et 12. Les 92 lignes vont de 2019-01 à 2026-08 et sont suivies par DVC dans `data/ml/automl.dvc`. Aucun modèle n'a été ajusté. Le préparateur fourni accepte uniquement un CSV dérivé de Gold placé sous `data/ml/` et accompagné d'un manifeste contenant `source_provider=data.gov.ma`, `gold_sha256`, `dataset_sha256`, `period_column`, `target_column`, `feature_columns` et `frequency`. Les colonnes de feature doivent être numériques, le calendrier complet et le fichier ordonné. Les variables contenant `future`, `target_t+`, `label` ou `outcome_after` sont refusées.
 
 Une fois le dataset laggé validé et suivi par DVC, préparer les mêmes partitions pour chaque outil :
 
 ```powershell
 python scripts/prepare_ml_automl_splits.py `
-  --dataset data/ml/<dataset-reel>.csv `
-  --manifest data/ml/<dataset-reel>.manifest.json `
+  --dataset data/ml/automl/inflation_national_yoy.csv `
+  --manifest data/ml/automl/inflation_national_yoy.manifest.json `
   --output work/mlops/automl-demo/<dataset-id>
 ```
 
-Le programme écrit `train.csv`, `validation.csv`, `test.csv` et `split_manifest.json` dans cet ordre temporel. Il ne lance aucun entraînement. Les outils FLAML/H2O/Orange/KNIME ne sont pas présents dans l'environnement actuel; aucune comparaison ni performance n'est revendiquée. Les candidats AutoML doivent être réglés sur train/validation et évalués une seule fois sur test, en face de la baseline naïve du même jeu.
+Le programme écrit `train.csv`, `validation.csv`, `test.csv` et `split_manifest.json` dans cet ordre temporel. Pour l'instantané courant, les partitions sont 56 lignes (2019-01–2023-08), 18 (2023-09–2025-02) et 18 (2025-03–2026-08). Il ne lance aucun entraînement. FLAML, H2O, Orange et KNIME ne sont pas présents dans l'environnement actif; aucune comparaison ni performance n'est revendiquée. Les candidats AutoML doivent être réglés sur train/validation et évalués une seule fois sur test, en face de la baseline naïve du même jeu.
 
 ## Docker et Kubernetes
 

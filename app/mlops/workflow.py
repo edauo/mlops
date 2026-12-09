@@ -10,6 +10,7 @@ import platform
 import subprocess
 
 import mlflow
+from mlflow.tracking import MlflowClient
 from prefect import flow, get_run_logger, task
 
 from app.mlops.assessment import assess_records
@@ -42,9 +43,18 @@ def write_report(report: dict, output: Path) -> Path:
 def track_assessment(report: dict, report_path: Path, snapshot: Path, policy_path: Path) -> str:
     tracking_uri = os.environ.get("MLFLOW_TRACKING_URI")
     if not tracking_uri:
-        tracking_uri = "sqlite:///work/mei-mlflow.sqlite3"
+        database = (ROOT / "work" / "mlops" / "mlflow" / "mlflow.db").resolve().as_posix()
+        tracking_uri = f"sqlite:///{database}"
     mlflow.set_tracking_uri(tracking_uri)
-    mlflow.set_experiment("Beyond Numbers - Jalon 7 - Faisabilite ML")
+    experiment_name = "beyond-numbers/feasibility/quality-gate/feature-mlops-infrastructure"
+    client = MlflowClient(tracking_uri=tracking_uri)
+    experiment = client.get_experiment_by_name(experiment_name)
+    if experiment is None:
+        artifact_location = (ROOT / "work" / "mlops" / "artifacts" / "feasibility").resolve().as_uri()
+        experiment_id = client.create_experiment(experiment_name, artifact_location=artifact_location)
+    else:
+        experiment_id = experiment.experiment_id
+    mlflow.set_experiment(experiment_id=experiment_id)
     code_hashes = {
         module: hashlib.sha256((ROOT / "app" / "mlops" / module).read_bytes()).hexdigest()
         for module in ("assessment.py", "workflow.py", "snapshot.py", "cli.py")

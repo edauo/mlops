@@ -2,7 +2,7 @@
 
 Travaille exclusivement dans `work-mlops`, branche `feature/mlops-infrastructure`. Lis le contrat et la préparation. Commence par inventorier les composants existants (`app/mlops`, DVC, MLflow, Prefect, tests, infrastructure) puis formule l'écart sans modifier le Gold canonique, les chantiers modèles, PostgreSQL ou l'assistant. Cette branche possède seule le droit de modifier l'infrastructure partagée; les interfaces du contrat restent compatibles.
 
-Depuis la racine du worktree, active son profil avec `. .\work\mlops\activate_ml_environment.ps1` pour isoler DVC, Prefect et MLflow avant d'exécuter les workflows.
+Depuis la racine du worktree, active son profil portable avec `. .\scripts\activate_mlops_environment.ps1` pour isoler les caches DVC, l'état Prefect et la base/les artefacts MLflow sous `work/mlops/` avant d'exécuter les workflows.
 
 Construis une cartographie explicite TP1→TP11 et implémente/valide un parcours démontrable : (1) préparation/schéma et expérience reproductible; (2) suivi MLflow + registry/signature; (3) versionnement DVC des données dérivées, modèles et rapports; (4) pipeline de bout en bout; (5) AutoML et outil low-code sur une tâche de démonstration séparée, résultats comparés à une baseline et aucune pollution des données certifiées; (6) orchestration Prefect et retries/paramètres; (7) XAI appropriée et limites; (8) API FastAPI d'inférence avec schémas, auth, limites d'entrée, erreurs, secrets par variables et health/readiness; (9) Docker reproductible; (10) déploiement Kubernetes local ou manifestes testés; (11) consommation par application cliente et surveillance qualité/drift. Vérifie les intitulés exacts des TP dans les documents de cours disponibles; n'invente pas une correspondance si le contenu manque.
 

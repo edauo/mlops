@@ -1,0 +1,6 @@
+outs:
+- md5: ab720174f24f6d79adeb2cbccf609257.dir
+  size: 7894
+  nfiles: 2
+  hash: md5
+  path: automl
