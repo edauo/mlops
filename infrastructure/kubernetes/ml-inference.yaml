@@ -1,0 +1,93 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: beyond-numbers-ml-api
+  labels:
+    app.kubernetes.io/name: beyond-numbers-ml-api
+    app.kubernetes.io/part-of: beyond-numbers
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: beyond-numbers-ml-api
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: beyond-numbers-ml-api
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: api
+          image: beyond-numbers-ml-api:local
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8000
+          env:
+            - name: MEI_ML_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: beyond-numbers-ml-api
+                  key: MEI_ML_API_KEY
+            - name: MEI_ML_MODEL_DIR
+              value: /opt/beyond-numbers/outputs/mlops/production
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+            limits:
+              cpu: "2"
+              memory: 2Gi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          startupProbe:
+            httpGet:
+              path: /api/ml/ready
+              port: http
+            periodSeconds: 5
+            failureThreshold: 24
+          readinessProbe:
+            httpGet:
+              path: /api/ml/ready
+              port: http
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /openapi.json
+              port: http
+            periodSeconds: 20
+          volumeMounts:
+            - name: model-package
+              mountPath: /opt/beyond-numbers/outputs/mlops/production
+              readOnly: true
+            - name: temporary
+              mountPath: /tmp
+      volumes:
+        - name: model-package
+          persistentVolumeClaim:
+            claimName: beyond-numbers-ml-model
+        - name: temporary
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: beyond-numbers-ml-api
+  labels:
+    app.kubernetes.io/name: beyond-numbers-ml-api
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: beyond-numbers-ml-api
+  ports:
+    - name: http
+      port: 8000
+      targetPort: http

@@ -1,6 +1,8 @@
 import asyncio
+from contextlib import asynccontextmanager
 import logging
 import time
+from pathlib import Path
 from uuid import uuid4
 from collections.abc import Awaitable, Callable
 
@@ -13,6 +15,7 @@ from app.assistant.api import router as assistant_router
 from app.finance import router as finance_router
 from app.gold_api import router as gold_router
 from app.mlops.api import router as mlops_router
+from app.mlops.inference import load_verified_forecaster, router as inference_router
 from app.observatory import router as observatory_router
 
 logger = logging.getLogger("uvicorn.error")
@@ -29,13 +32,29 @@ async def check_database(settings: Settings) -> None:
 def create_app(
     probe: Callable[[Settings], Awaitable[None]] = check_database,
 ) -> FastAPI:
-    application = FastAPI(title="Beyond Numbers", version="0.2.0")
     settings = Settings()
+
+    @asynccontextmanager
+    async def lifespan(application: FastAPI):
+        model_dir = Path(settings.ml_model_dir)
+        if not model_dir.is_absolute():
+            model_dir = Path(__file__).resolve().parents[1] / model_dir
+        if model_dir.exists():
+            try:
+                application.state.forecaster = load_verified_forecaster(model_dir)
+                logger.info("verified forecast model loaded from configured model directory")
+            except Exception as error:
+                logger.error("forecast model load failed type=%s", type(error).__name__)
+        yield
+
+    application = FastAPI(title="Beyond Numbers", version="0.2.0", lifespan=lifespan)
     application.state.settings = settings
+    application.state.forecaster = None
     application.include_router(observatory_router)
     application.include_router(gold_router)
     application.include_router(finance_router)
     application.include_router(mlops_router)
+    application.include_router(inference_router)
     application.include_router(assistant_router)
 
     @application.middleware("http")

@@ -37,6 +37,22 @@ def api(path, params=None, body=None):
     st.stop()
 
 
+def api_optional(path):
+    """Read an optional capability endpoint without treating expected 503 as UI failure."""
+    request = Request(f"{BASE}/api/{path}", headers={"Accept": "application/json"})
+    try:
+        with urlopen(request, timeout=5) as response:
+            return response.status, json.load(response)
+    except HTTPError as error:
+        try:
+            detail = json.load(error).get("detail", "Service indisponible.")
+        except (ValueError, OSError):
+            detail = "Service indisponible."
+        return error.code, {"detail": detail}
+    except (URLError, OSError, ValueError):
+        return 0, {"detail": "API inaccessible."}
+
+
 def entities(dimension):
     return {row["code"]: row["label"] for row in api("regions" if dimension == "region" else "sectors")}
 
@@ -350,6 +366,7 @@ def financial_simulator():
 def ml_experimental_status():
     st.header("Machine Learning — état expérimental")
     status = api("ml/status")
+    inference_code, inference = api_optional("ml/ready")
     if status["model_available"]:
         st.success("Un modèle validé est disponible.")
     elif status["state"] == "assessment_not_run":
@@ -360,10 +377,14 @@ def ml_experimental_status():
     c1.metric("Observations auditées", status["rows"] if status["rows"] is not None else "—")
     c2.metric("Indicateurs", status["indicator_count"] if status["indicator_count"] is not None else "—")
     c3.metric("Périodes max. par série", status["max_periods_per_series"] if status["max_periods_per_series"] is not None else "—")
+    st.metric("API de prévision", "Prête" if inference_code == 200 else "Indisponible")
     st.caption(f"Décision de faisabilité : {status['decision']}")
     if status["recommendation"]:
         st.write(status["recommendation"])
-    st.info("Aucune valeur de prévision n'est affichée. Les observations CNSS 2022 sont un instantané agrégé, pas une série chronologique.")
+    if inference_code != 200:
+        st.info(f"Aucune prévision n'est publiée : {inference.get('detail', 'aucun champion validé n’est chargé')}.")
+    else:
+        st.success("Le service d’inférence est prêt. Les prévisions ne seront affichées qu’avec un modèle et un historique conformes au contrat.")
 
 
 def assistant_page():

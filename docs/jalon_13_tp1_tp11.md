@@ -1,0 +1,77 @@
+# Beyond Numbers — construction du parcours MLOps TP1–TP11
+
+## Périmètre
+
+Ce parcours appartient à `feature/mlops-infrastructure`. Les modèles économiques et leurs résultats sont produits dans les worktrees de domaine; cette branche fournit les contrats, le suivi, l'orchestration et le déploiement. Elle ne modifie ni le Gold canonique, ni PostgreSQL, ni l'assistant IA. Les seules sources économiques restent les instantanés Gold certifiés issus de `data.gov.ma`.
+
+Les intitulés exacts ci-dessous ont été vérifiés dans les supports TP1–TP11. Les exercices de cours portent parfois sur une classification de fraude synthétique; Beyond Numbers ne réutilise pas ces données comme résultat économique. Toute démonstration de ces outils doit s'appuyer sur un dataset dérivé du Gold certifié `data.gov.ma`, avec split temporel. Si le dataset réel ne permet pas le cas d'usage demandé, on documente le blocage au lieu de fabriquer une métrique.
+
+## Cartographie de construction
+
+| TP | Concepts à démontrer | Composants Beyond Numbers | État vérifiable |
+|---|---|---|---|
+| 1 | Découvrir la boîte à outils MLOps | MLflow, DVC, Git, environnement épinglé et scripts reproductibles | Bases séparées et verrou de dépendances présents; démonstration économique complète encore à assembler |
+| 2 | Mettre en œuvre un pipeline MLOps simple | Pipeline paramétré, gate qualité, artefacts contrôlés | CLI/DVC/Prefect de faisabilité présents; gate sans entraînement par conception |
+| 3 | Enregistrer modèles et artefacts dans MLflow | Signature, environnement, artefacts d'évaluation, registre/alias | Tracking faisabilité déjà présent; packaging de champion approuvé préparé, aucun champion économique promu |
+| 4 | Versionner données et expérimentations avec DVC | Datasets dérivés, pipeline et expériences | Snapshot certifié DVC; versions de jeux dérivés produites par les worktrees |
+| 5 | Explorer les plateformes AutoML et low-code | Préparateur anti-fuite `app/mlops/automl_data.py`; FLAML, Orange, KNIME visés sur les mêmes partitions | Préparation chronologique préparée et testée; exécution des outils différée car FLAML, Orange et KNIME ne sont pas installés dans l'environnement actif |
+| 6 | Créer et déployer un modèle via une plateforme AutoML | H2O AutoML, reproductibilité, registre MLflow, service et latence | À adapter à une cible réelle compatible; le serveur H2O et l'expérience complète ne sont pas encore raccordés |
+| 7 | Automatiser les workflows MLOps | Planification, contrôle qualité, alerte panne; Prefect dans le projet | Gate Prefect existant avec retries bornés; orchestration de campagne et scénario de panne à démontrer |
+| 8 | Appliquer des techniques XAI | `app/mlops/explainability.py`: coefficients Ridge et importance par permutation sur fold chronologique tenu à l'écart | Helpers et tests reproductibles présents; PDP/ICE, SHAP/LIME et contrefactuels restent à faire uniquement si les features et modèles rendent ces outils valides |
+| 9 | Conteneuriser un modèle avec Docker et le déployer sur Kubernetes | Image locale, limites, probes, service interne | Dockerfile et manifeste ajoutés; exécution réelle du daemon/cluster pas encore prouvée |
+| 10 | Construire, déployer et sécuriser l'API REST du modèle | Schéma, authentification, limites, erreurs, readiness | Service isolé ajouté; logique de sécurité et validation unitaire passent; contrat HTTP end-to-end reste à valider |
+| 11 | Applications web et mobile pour le modèle | Client applicatif, consommation API, latence/erreurs | L'interface actuelle affiche l'état de faisabilité; intégration du client de prévision et mesure en service à finir après promotion |
+
+## Contrat d'inférence
+
+Le service autonome n'importe pas PostgreSQL, les outils de pipeline de données ou les routes de l'assistant. Il lit uniquement un paquet modèle installé sous `MEI_ML_MODEL_DIR` (chemin relatif par défaut `outputs/mlops/production`). Le paquet comporte `model.joblib`, `signature.json`, `input_example.json`, `model_card.md`, `environment.txt` et `manifest.json`. Le manifeste doit déclarer `promotion_status: approved`, le SHA-256 exact de l'artefact, le commit Git, DVC, les empreintes du dataset/rapport, le run MLflow, les périodes train/test disjointes, la machine, les hyperparamètres et la preuve de promotion. La signature déclare la série, l'unité, la fréquence, les champs de la requête et la sortie `predictions`. Le modèle est chargé seulement depuis un paquet de provenance contrôlée : Joblib est basé sur pickle et n'est pas sûr pour un fichier arbitraire.
+
+La requête limite l'historique à 240 points, l'horizon à 12, refuse les valeurs non finies, les périodes dupliquées ou désordonnées, les calendriers discontinus, les périodes futures dans l'historique et les versions de modèle indisponibles. Les réponses ne contiennent que des prévisions calculées par le modèle réellement chargé. La route `/api/ml/ready` renvoie 503 tant que le modèle approuvé ou la clé API manque. La clé est `MEI_ML_API_KEY`; elle ne doit jamais être placée dans le dépôt ni dans la page Streamlit.
+
+Les retours 401/409/422/500 sont distincts. Les détails internes du modèle ne sont pas renvoyés. Le service autonome n'expose aucun endpoint de chargement de modèle ni d'upload d'artefact.
+
+## Contrôle de dérive
+
+`population_stability_index(reference, current)` produit des résumés numériques de deux fenêtres et un PSI avec seuil documenté (défaut 0,20). Il s'agit uniquement d'un indicateur de changement de distribution d'entrée. Sans observation ultérieure de la cible, il ne mesure ni erreur, ni précision, ni dégradation du modèle. Les anomalies ne reçoivent aucune métrique supervisée sans labels validés.
+
+Pour le TP8, les coefficients Ridge sont lus dans l'espace des features réellement ajustées et explicitement déclarés non causaux. L'importance par permutation calcule l'augmentation de MAE sur un fold chronologique hors échantillon avec seed et répétitions fixés. Les lags corrélés peuvent se partager l'importance. SHAP/LIME, PDP/ICE et contrefactuels ne sont pas ajoutés automatiquement : il faut vérifier leur validité pour une prévision temporelle, sinon un rapport explicatif descriptif est préféré.
+
+## Préparation AutoML TP5/TP6
+
+Le TP5 du cours compare FLAML et les interfaces low-code Orange/KNIME; le TP6 utilise H2O AutoML. Les supports emploient un jeu de fraude synthétique : celui-ci est exclu de Beyond Numbers. Le préparateur fourni accepte uniquement un CSV dérivé de Gold placé sous `data/ml/` et accompagné d'un manifeste contenant `source_provider=data.gov.ma`, `gold_sha256`, `dataset_sha256`, `period_column`, `target_column`, `feature_columns` et `frequency`. Les colonnes de feature doivent être numériques, le calendrier complet et le fichier ordonné. Les variables contenant `future`, `target_t+`, `label` ou `outcome_after` sont refusées.
+
+Une fois le dataset laggé validé et suivi par DVC, préparer les mêmes partitions pour chaque outil :
+
+```powershell
+python scripts/prepare_ml_automl_splits.py `
+  --dataset data/ml/<dataset-reel>.csv `
+  --manifest data/ml/<dataset-reel>.manifest.json `
+  --output work/mlops/automl-demo/<dataset-id>
+```
+
+Le programme écrit `train.csv`, `validation.csv`, `test.csv` et `split_manifest.json` dans cet ordre temporel. Il ne lance aucun entraînement. Les outils FLAML/H2O/Orange/KNIME ne sont pas présents dans l'environnement actuel; aucune comparaison ni performance n'est revendiquée. Les candidats AutoML doivent être réglés sur train/validation et évalués une seule fois sur test, en face de la baseline naïve du même jeu.
+
+## Docker et Kubernetes
+
+Construire l'image du service depuis la racine du dépôt :
+
+```powershell
+docker build -f Dockerfile.ml -t beyond-numbers-ml-api:local .
+```
+
+Le manifeste Kubernetes est un `Deployment` mono-réplique et un `Service` interne `ClusterIP`; il ne crée ni Ingress ni secret. Avant application, préparer dans le cluster un PVC nommé `beyond-numbers-ml-model` contenant le paquet approuvé en lecture seule et un Secret `beyond-numbers-ml-api` avec la clé `MEI_ML_API_KEY`. Le manifeste désactive le compte de service monté, impose un utilisateur non-root, limite les ressources et expose readiness/liveness séparément :
+
+```powershell
+kubectl apply --dry-run=client -f infrastructure/kubernetes/ml-inference.yaml
+kubectl apply -f infrastructure/kubernetes/ml-inference.yaml
+kubectl rollout status deployment/beyond-numbers-ml-api
+kubectl port-forward service/beyond-numbers-ml-api 8004:8000
+```
+
+Une validation `--dry-run=client` vérifie la syntaxe côté client seulement; elle ne prouve ni la disponibilité d'un cluster, ni la construction de l'image, ni le succès d'un déploiement. Les secrets et le modèle de production ne sont jamais créés par un manifeste générique.
+
+## Validation de cette étape
+
+- `pytest tests/test_ml_campaign_contract.py tests/test_mlops_inference.py -q` : tests unitaires du contrat, de l'API (logique de garde), et du PSI.
+- Les tests HTTP end-to-end, la construction Docker et le déploiement Kubernetes restent à exécuter sur un hôte disposant d'un runtime opérationnel. Aucun résultat de déploiement n'est présumé.
+- Aucun modèle de production n'est chargé par défaut. Tant qu'un champion justifié hors échantillon n'a pas un manifeste approuvé, la readiness reste fermée et aucune prévision n'est publiée.
