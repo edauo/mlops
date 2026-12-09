@@ -1,4 +1,4 @@
-[CmdletBinding()]
+﻿[CmdletBinding()]
 param(
     [Parameter(Mandatory)]
     [ValidateSet('App', 'Lab', 'Tool')]
@@ -27,7 +27,7 @@ function Start-LoggedProcess([string]$File, [string[]]$Arguments, [string]$LogNa
 }
 
 if ($Mode -eq 'App') {
-    $db = & $python -c 'from app.config import Settings; s=Settings(); print(f"{s.db_host}|{s.db_port}|{s.api_port}|{s.ui_port}")'
+    $db = & $python -c 'from app.config import Settings; s=Settings(); print(chr(124).join(map(str,(s.db_host,s.db_port,s.api_port,s.ui_port))))'
     if ($LASTEXITCODE -ne 0) { throw 'Lecture de la configuration de ports échouée.' }
     $dbHost, $dbPort, $apiPort, $uiPort = $db -split '\|'
     $tcp = [Net.Sockets.TcpClient]::new()
