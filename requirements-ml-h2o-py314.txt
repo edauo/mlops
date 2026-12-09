@@ -1,0 +1,3 @@
+# Isolated TP6 AutoML extension; install only after reviewing the target split.
+-r requirements-win-py314.lock
+h2o==3.46.0.12

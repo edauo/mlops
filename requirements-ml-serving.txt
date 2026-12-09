@@ -1,0 +1,7 @@
+# Runtime pins for the isolated statistical-model inference container.
+fastapi==0.143.1
+joblib==1.6.0
+pydantic-settings==2.15.0
+scikit-learn==1.9.1
+statsmodels==0.15.0
+uvicorn==0.54.0
