@@ -28,6 +28,8 @@ class Settings(BaseSettings):
         validation_alias=AliasChoices("MEI_LLM_API_KEY", "NVIDIA_API_KEY"),
     )
     rag_index_path: str = "outputs/rag/index.joblib"
+    ml_api_key: SecretStr = SecretStr('')
+    ml_model_dir: str = 'outputs/mlops/production'
 
     def database_parameters(self) -> dict:
         return {
@@ -60,3 +62,4 @@ class Settings(BaseSettings):
     def reader_role_password(self) -> str:
         return (self.db_reader_password if self.db_reader_password.get_secret_value()
                 else self.db_password).get_secret_value()
+
