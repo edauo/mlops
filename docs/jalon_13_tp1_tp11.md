@@ -14,8 +14,8 @@ Les intitulés exacts ci-dessous ont été vérifiés dans les supports TP1–TP
 | 2 | Mettre en œuvre un pipeline MLOps simple | Pipeline paramétré, gate qualité, artefacts contrôlés | CLI/DVC/Prefect de faisabilité présents; gate sans entraînement par conception |
 | 3 | Enregistrer modèles et artefacts dans MLflow | Signature, environnement, artefacts d'évaluation, registre/alias | Tracking faisabilité déjà présent; packaging de champion approuvé préparé, aucun champion économique promu |
 | 4 | Versionner données et expérimentations avec DVC | Datasets dérivés, pipeline et expériences | Snapshot certifié DVC; versions de jeux dérivés produites par les worktrees |
-| 5 | Explorer les plateformes AutoML et low-code | Préparateur anti-fuite `app/mlops/automl_data.py`; FLAML, Orange, KNIME visés sur les mêmes partitions | Préparation chronologique préparée et testée; exécution des outils différée car FLAML, Orange et KNIME ne sont pas installés dans l'environnement actif |
-| 6 | Créer et déployer un modèle via une plateforme AutoML | H2O AutoML, reproductibilité, registre MLflow, service et latence | À adapter à une cible réelle compatible; le serveur H2O et l'expérience complète ne sont pas encore raccordés |
+| 5 | Explorer les plateformes AutoML et low-code | Runner FLAML borné plus exports train/validation/test réutilisables par Orange/KNIME | Runner préparé (1 job, 60 s, arbres sklearn); FLAML, Orange et KNIME absents, aucune comparaison exécutée |
+| 6 | Créer et déployer un modèle via une plateforme AutoML | Runner borné H2O AutoML, MLflow, évaluation test tenue à l'écart | Runner préparé (1 thread, 3 Go RAM, 5 modèles max., 90 s); H2O absent, aucun entraînement exécuté |
 | 7 | Automatiser les workflows MLOps | Planification, contrôle qualité, alerte panne; Prefect dans le projet | Gate Prefect existant avec retries bornés; orchestration de campagne et scénario de panne à démontrer |
 | 8 | Appliquer des techniques XAI | `app/mlops/explainability.py`: coefficients Ridge et importance par permutation sur fold chronologique tenu à l'écart | Helpers et tests reproductibles présents; PDP/ICE, SHAP/LIME et contrefactuels restent à faire uniquement si les features et modèles rendent ces outils valides |
 | 9 | Conteneuriser un modèle avec Docker et le déployer sur Kubernetes | Image locale, limites, probes, service interne | Dockerfile et manifeste ajoutés; exécution réelle du daemon/cluster pas encore prouvée |
@@ -50,6 +50,24 @@ python scripts/prepare_ml_automl_splits.py `
 ```
 
 Le programme écrit `train.csv`, `validation.csv`, `test.csv` et `split_manifest.json` dans cet ordre temporel. Pour l'instantané courant, les partitions sont 56 lignes (2019-01–2023-08), 18 (2023-09–2025-02) et 18 (2025-03–2026-08). Il ne lance aucun entraînement. FLAML, H2O, Orange et KNIME ne sont pas présents dans l'environnement actif; aucune comparaison ni performance n'est revendiquée. Les candidats AutoML doivent être réglés sur train/validation et évalués une seule fois sur test, en face de la baseline naïve du même jeu.
+
+Le runner FLAML du TP5 est borné à 60 s et un job, avec `rf` et `extra_tree`; la validation fournie respecte l'ordre du calendrier, et le test n'est lu qu'après sélection. Les métriques AutoML portent sur un backtest roulant à horizon 1 mois : les retards d'un mois sont observés au fur et à mesure, jamais sur plusieurs mois d'un unique point d'origine. Après installation de l'extension épinglée :
+
+```powershell
+python -m pip install -r requirements-ml-flaml-py314.txt
+python scripts/run_flaml_inflation_automl.py --time-budget 60
+```
+
+Pour Orange ou KNIME, importer les mêmes fichiers `train.csv` et `validation.csv`, sélectionner `target_yoy_percent` comme cible de régression, régler le workflow avec la validation chronologique fournie et scorer une seule fois sur `test.csv`. Désactiver tout split aléatoire intégré. Enregistrer le workflow et son export séparément; comparer MAE/RMSE à `lag_1` avec le même test. FLAML/Orange/KNIME n'ont pas été installés ni exécutés ici.
+
+Le runner TP6 `scripts/run_h2o_inflation_automl.py` fixe `seed=20261208`, `nfolds=0` (pas de folds aléatoires), choisit le leader sur validation, puis ne consulte le test qu'une fois. Il limite H2O à un thread, 3 Go et cinq modèles maximum. Après installation de l'extension épinglée et vérification Java, l'exécution est :
+
+```powershell
+python -m pip install -r requirements-ml-h2o-py314.txt
+python scripts/run_h2o_inflation_automl.py --max-runtime-secs 90
+```
+
+Le rapport et le modèle réel vont dans `work/mlops/automl-demo/h2o-tp6/`; MLflow reçoit le rapport, le modèle et les paramètres. Le run est éducatif et ne promeut jamais son modèle. Pour versionner l'export DVC après inspection, copier le run sous `data/ml/automl_artifacts/h2o-tp6`, puis `dvc add data/ml/automl_artifacts` et committer le `.dvc` produit. Cette commande d'entraînement n'a pas été exécutée ici : H2O n'est pas installé.
 
 ## Docker et Kubernetes
 

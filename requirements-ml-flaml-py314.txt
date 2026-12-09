@@ -1,0 +1,3 @@
+# FLAML TP5 comparison extension. Estimators are constrained to local sklearn trees.
+-r requirements-win-py314.lock
+flaml==2.7.0
