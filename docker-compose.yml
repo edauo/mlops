@@ -49,6 +49,7 @@ services:
       MEI_LLM_BASE_URL: ${MEI_LLM_BASE_URL:-http://host.docker.internal:11434}
       MEI_LLM_MODEL: ${MEI_LLM_MODEL:-qwen2.5:7b}
       MEI_RAG_INDEX_PATH: outputs/rag/index.joblib
+      MEI_ML_API_KEY: ${MEI_ML_API_KEY:-}
     volumes:
       - ./data:/opt/mei/data:ro
       - ./outputs:/opt/mei/outputs:ro
@@ -78,6 +79,7 @@ services:
       MEI_LLM_BASE_URL: ${MEI_LLM_BASE_URL:-http://host.docker.internal:11434}
       MEI_LLM_MODEL: ${MEI_LLM_MODEL:-qwen2.5:7b}
       MEI_RAG_INDEX_PATH: outputs/rag/index.joblib
+      MEI_ML_API_KEY: ${MEI_ML_API_KEY:-}
       PYTHONPATH: /opt/mei
     volumes:
       - ./data:/opt/mei/data:ro

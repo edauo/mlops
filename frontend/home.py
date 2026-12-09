@@ -1,4 +1,5 @@
 import json
+import os
 import uuid
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
@@ -16,12 +17,14 @@ FREQUENCIES = {"year": "Annuelle", "quarter": "Trimestrielle", "month": "Mensuel
 BASE = Settings().backend_url.rstrip("/")
 
 
-def api(path, params=None, body=None):
+def api(path, params=None, body=None, headers=None):
     url = f"{BASE}/api/{path}"
     if params:
         url += "?" + urlencode(params, doseq=True)
+    request_headers = {"Content-Type": "application/json"}
+    request_headers.update(headers or {})
     request = Request(url, data=json.dumps(body).encode() if body is not None else None,
-                      headers={"Content-Type": "application/json"})
+                      headers=request_headers)
     try:
         with urlopen(request, timeout=10) as response:
             return json.load(response)
@@ -382,9 +385,49 @@ def ml_experimental_status():
     if status["recommendation"]:
         st.write(status["recommendation"])
     if inference_code != 200:
-        st.info(f"Aucune prévision n'est publiée : {inference.get('detail', 'aucun champion validé n’est chargé')}.")
+        readiness_detail = inference.get("detail", "aucun champion validé n'est chargé")
+        st.info(f"Aucune prévision n'est publiée : {readiness_detail}.")
     else:
-        st.success("Le service d’inférence est prêt. Les prévisions ne seront affichées qu’avec un modèle et un historique conformes au contrat.")
+        st.success("Le service d'inférence est prêt. Les prévisions ne seront affichées qu'avec un modèle et un historique conformes au contrat.")
+        api_key = os.environ.get("MEI_ML_API_KEY", "")
+        if not api_key:
+            st.warning("La clé d'accès ML n'est pas configurée côté serveur Streamlit.")
+            return
+        if not all(status.get(field) for field in ("series_id", "model_version", "frequency", "unit")):
+            st.warning("La signature du modèle chargé ne fournit pas les métadonnées nécessaires à la prévision.")
+            return
+        with st.form("ml-forecast-form"):
+            st.caption(
+                f"Modèle {status['model_version']} · série {status['series_id']} · "
+                f"fréquence {status['frequency']} · unité {status['unit']}"
+            )
+            forecast_origin = st.text_input("Origine de prévision (période après l'historique)")
+            horizon = st.number_input("Horizon", min_value=1, max_value=12, value=1, step=1)
+            history_json = st.text_area(
+                "Historique chronologique au format JSON",
+                value="",
+                placeholder='[{"period_key":"2025-01","value":0.0},{"period_key":"2025-02","value":0.0}]',
+            )
+            submitted = st.form_submit_button("Calculer la prévision")
+        if submitted:
+            try:
+                history = json.loads(history_json)
+                if not isinstance(history, list):
+                    raise ValueError("L'historique doit être une liste JSON de périodes/valeurs.")
+            except (json.JSONDecodeError, ValueError) as error:
+                st.error(str(error))
+                return
+            payload = {
+                "series_id": status["series_id"],
+                "forecast_origin": forecast_origin,
+                "horizon": int(horizon),
+                "frequency": status["frequency"],
+                "unit": status["unit"],
+                "model_version": status["model_version"],
+                "history": history,
+            }
+            result = api("ml/forecast", body=payload, headers={"X-API-Key": api_key})
+            st.dataframe(result["predictions"], hide_index=True, use_container_width=True)
 
 
 def assistant_page():

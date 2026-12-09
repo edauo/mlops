@@ -23,6 +23,9 @@ class MLStatus(BaseModel):
     max_periods_per_series: int | None = None
     recommendation: str | None = None
     model_version: str | None = None
+    series_id: str | None = None
+    frequency: str | None = None
+    unit: str | None = None
 
 
 @router.get("/status", response_model=MLStatus, summary="État expérimental du volet ML")
@@ -36,6 +39,9 @@ async def ml_status(request: Request):
             message=("Un paquet approuvé est chargé; cette information ne remplace pas le rapport de performance."
                      if forecaster else "L'audit automatisé de faisabilité ML n'a pas encore été exécuté."),
             model_version=getattr(forecaster, "model_version", None),
+            series_id=getattr(forecaster, "series_id", None),
+            frequency=getattr(forecaster, "frequency", None),
+            unit=getattr(forecaster, "unit", None),
         )
     report = json.loads(REPORT.read_text(encoding="utf-8"))
     data = report["data"]
@@ -48,4 +54,7 @@ async def ml_status(request: Request):
         rows=data["rows"], indicator_count=data["indicator_count"],
         max_periods_per_series=data["max_periods_per_series"], recommendation=report["recommendation"],
         model_version=getattr(forecaster, "model_version", None),
+        series_id=getattr(forecaster, "series_id", None),
+        frequency=getattr(forecaster, "frequency", None),
+        unit=getattr(forecaster, "unit", None),
     )
