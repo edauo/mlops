@@ -1,0 +1,671 @@
+{
+  "gold_sha256": "3a535e20e15f95e037bf643b5f3b0051fadf4f7ba4f278f42c66006ef0c7ca24",
+  "gold_reference_commit": "89e9ba294ccd5c15c5065270afea4639dc33b0de",
+  "selection_method": "Deterministic semantic allowlist; retain every observation of each selected series; no row sampling or imputation.",
+  "source_available_at": "not present in the certified Gold snapshot; no external predictors admitted",
+  "missions": {
+    "regions": {
+      "selection_rule": "CNSS 2022; indicateurs régionaux communs, sans agrégation supplémentaire; 3 indicateurs bruts seulement; clustering exploratoire, pas de conclusion robuste",
+      "rows": 36,
+      "series": 36,
+      "entities": 12,
+      "indicators": 3,
+      "frequencies": [
+        "annual"
+      ],
+      "period_min": "2022",
+      "period_max": "2022",
+      "series_manifest": [
+        {
+          "series_id": "0133428934720ae68be22e8c86789b3115bf8760b6e65dca98a281708a8a5dbe",
+          "indicator_key": "CNSS:entreprises_declarantes",
+          "category_label": "",
+          "unit": "entreprises",
+          "frequency": "annual",
+          "rows": 1,
+          "start": "2022",
+          "end": "2022",
+          "source_key_count": 1
+        },
+        {
+          "series_id": "08925786e86f5d81d074db445c1fe77f501c9f05b470cc44f7989fa58b341734",
+          "indicator_key": "CNSS:salaries_declares",
+          "category_label": "",
+          "unit": "entreprises",
+          "frequency": "annual",
+          "rows": 1,
+          "start": "2022",
+          "end": "2022",
+          "source_key_count": 1
+        },
+        {
+          "series_id": "09130563d01a42a9da92ab15be1b0c0c28a292131a5813abb3971cfbbb79f521",
+          "indicator_key": "CNSS:entreprises_declarantes",
+          "category_label": "",
+          "unit": "entreprises",
+          "frequency": "annual",
+          "rows": 1,
+          "start": "2022",
+          "end": "2022",
+          "source_key_count": 1
+        },
+        {
+          "series_id": "103761b2cf5827b9f1a40eefc820a2d4d142316b8bc06f31e684343ea24a68d4",
+          "indicator_key": "CNSS:salaries_declares",
+          "category_label": "",
+          "unit": "entreprises",
+          "frequency": "annual",
+          "rows": 1,
+          "start": "2022",
+          "end": "2022",
+          "source_key_count": 1
+        },
+        {
+          "series_id": "11cc4c589b47da3e70b44a5c01c5e1df849c0fe440d14748d87cec7569cea747",
+          "indicator_key": "CNSS:salaries_declares",
+          "category_label": "",
+          "unit": "entreprises",
+          "frequency": "annual",
+          "rows": 1,
+          "start": "2022",
+          "end": "2022",
+          "source_key_count": 1
+        },
+        {
+          "series_id": "3a027d828a53d15a67378f4804fd4d0d99ba0e51e4de67704d939d58f445fa4d",
+          "indicator_key": "CNSS:salaries_declares",
+          "category_label": "",
+          "unit": "entreprises",
+          "frequency": "annual",
+          "rows": 1,
+          "start": "2022",
+          "end": "2022",
+          "source_key_count": 1
+        },
+        {
+          "series_id": "3dd85fc9188dcbf2aab4f927db45043093708375b2f8a02c1ce9489db4c5ab8f",
+          "indicator_key": "CNSS:masse_salariale",
+          "category_label": "",
+          "unit": "entreprises",
+          "frequency": "annual",
+          "rows": 1,
+          "start": "2022",
+          "end": "2022",
+          "source_key_count": 1
+        },
+        {
+          "series_id": "40212378223f3174088d7ac79c0dc3a2c5866d23a109547890cd64a59bf8c61f",
+          "indicator_key": "CNSS:entreprises_declarantes",
+          "category_label": "",
+          "unit": "entreprises",
+          "frequency": "annual",
+          "rows": 1,
+          "start": "2022",
+          "end": "2022",
+          "source_key_count": 1
+        },
+        {
+          "series_id": "4b1aff49b57bdec596b8bc5ec45e93c21a9a779bd7d673e773cf8f3f52e43031",
+          "indicator_key": "CNSS:entreprises_declarantes",
+          "category_label": "",
+          "unit": "entreprises",
+          "frequency": "annual",
+          "rows": 1,
+          "start": "2022",
+          "end": "2022",
+          "source_key_count": 1
+        },
+        {
+          "series_id": "4c93c1c81c0d55901ffbaf74675ee5de5efa9c0023771bc9f148c7451856009d",
+          "indicator_key": "CNSS:salaries_declares",
+          "category_label": "",
+          "unit": "entreprises",
+          "frequency": "annual",
+          "rows": 1,
+          "start": "2022",
+          "end": "2022",
+          "source_key_count": 1
+        },
+        {
+          "series_id": "4ea4a668e9bcb26e9369666c684b786c583ddb93fe372d58260829d7ae66bd84",
+          "indicator_key": "CNSS:masse_salariale",
+          "category_label": "",
+          "unit": "entreprises",
+          "frequency": "annual",
+          "rows": 1,
+          "start": "2022",
+          "end": "2022",
+          "source_key_count": 1
+        },
+        {
+          "series_id": "4ffe608b2b01b8efd44a02a2fdefcd82a0d23d89790b6cbdd9bf2544ff8388d9",
+          "indicator_key": "CNSS:entreprises_declarantes",
+          "category_label": "",
+          "unit": "entreprises",
+          "frequency": "annual",
+          "rows": 1,
+          "start": "2022",
+          "end": "2022",
+          "source_key_count": 1
+        },
+        {
+          "series_id": "529a0df5f0ce1bf2d8aa71f2bd6dccc910895c7d3c2799481d24bb920083ddf8",
+          "indicator_key": "CNSS:masse_salariale",
+          "category_label": "",
+          "unit": "entreprises",
+          "frequency": "annual",
+          "rows": 1,
+          "start": "2022",
+          "end": "2022",
+          "source_key_count": 1
+        },
+        {
+          "series_id": "68f98bc0d4f36550f140c092576b3c85cbfa30c7da1b8f5f4ea47c4790448721",
+          "indicator_key": "CNSS:entreprises_declarantes",
+          "category_label": "",
+          "unit": "entreprises",
+          "frequency": "annual",
+          "rows": 1,
+          "start": "2022",
+          "end": "2022",
+          "source_key_count": 1
+        },
+        {
+          "series_id": "6fdb9a90437331239d49c90941895cf961b8374d4f2c3589dcee3808562d7d5e",
+          "indicator_key": "CNSS:entreprises_declarantes",
+          "category_label": "",
+          "unit": "entreprises",
+          "frequency": "annual",
+          "rows": 1,
+          "start": "2022",
+          "end": "2022",
+          "source_key_count": 1
+        },
+        {
+          "series_id": "73dbb04e8de288007b244d557b5072c7bcd510083d9bb3ed45ffd23617462416",
+          "indicator_key": "CNSS:entreprises_declarantes",
+          "category_label": "",
+          "unit": "entreprises",
+          "frequency": "annual",
+          "rows": 1,
+          "start": "2022",
+          "end": "2022",
+          "source_key_count": 1
+        },
+        {
+          "series_id": "7b3ac23d3f5142385e829c8a1df17ad7170295e7aeaa922cc8d1ae240f8930bb",
+          "indicator_key": "CNSS:salaries_declares",
+          "category_label": "",
+          "unit": "entreprises",
+          "frequency": "annual",
+          "rows": 1,
+          "start": "2022",
+          "end": "2022",
+          "source_key_count": 1
+        },
+        {
+          "series_id": "7b52985322c26d7a7c2093e7f55a5c78c3f1181aca6a96cce1fb3a4919354c7f",
+          "indicator_key": "CNSS:salaries_declares",
+          "category_label": "",
+          "unit": "entreprises",
+          "frequency": "annual",
+          "rows": 1,
+          "start": "2022",
+          "end": "2022",
+          "source_key_count": 1
+        },
+        {
+          "series_id": "8357c21a9af1bec9424f7bfe9bc0df502ff01dced6fe4616640eefc6a11dba48",
+          "indicator_key": "CNSS:masse_salariale",
+          "category_label": "",
+          "unit": "entreprises",
+          "frequency": "annual",
+          "rows": 1,
+          "start": "2022",
+          "end": "2022",
+          "source_key_count": 1
+        },
+        {
+          "series_id": "917602995757d68b704d0371e2d6a2cabba1f48a46b9539cc20f2cdf9782cf90",
+          "indicator_key": "CNSS:entreprises_declarantes",
+          "category_label": "",
+          "unit": "entreprises",
+          "frequency": "annual",
+          "rows": 1,
+          "start": "2022",
+          "end": "2022",
+          "source_key_count": 1
+        },
+        {
+          "series_id": "91bfc1f920a050e1c93bcd86c000fb9afab8cd9607f0894a842e2c049c128173",
+          "indicator_key": "CNSS:salaries_declares",
+          "category_label": "",
+          "unit": "entreprises",
+          "frequency": "annual",
+          "rows": 1,
+          "start": "2022",
+          "end": "2022",
+          "source_key_count": 1
+        },
+        {
+          "series_id": "923f2dd6b5543e834945882dc400d1e00388ddaa5d76082e77acf9cefadcb2c7",
+          "indicator_key": "CNSS:masse_salariale",
+          "category_label": "",
+          "unit": "entreprises",
+          "frequency": "annual",
+          "rows": 1,
+          "start": "2022",
+          "end": "2022",
+          "source_key_count": 1
+        },
+        {
+          "series_id": "9a3113aaecc17761b550a850c662a18afb0d5e112f6c119f66853aa949782703",
+          "indicator_key": "CNSS:salaries_declares",
+          "category_label": "",
+          "unit": "entreprises",
+          "frequency": "annual",
+          "rows": 1,
+          "start": "2022",
+          "end": "2022",
+          "source_key_count": 1
+        },
+        {
+          "series_id": "9dd3d0e89180c40ca10b6c6625aec3aa14a766812d18cd07cece4760d3b7a4f0",
+          "indicator_key": "CNSS:salaries_declares",
+          "category_label": "",
+          "unit": "entreprises",
+          "frequency": "annual",
+          "rows": 1,
+          "start": "2022",
+          "end": "2022",
+          "source_key_count": 1
+        },
+        {
+          "series_id": "a17a009463324136a5069b4553571b3245222a540c8392951205c000724dc80f",
+          "indicator_key": "CNSS:masse_salariale",
+          "category_label": "",
+          "unit": "entreprises",
+          "frequency": "annual",
+          "rows": 1,
+          "start": "2022",
+          "end": "2022",
+          "source_key_count": 1
+        },
+        {
+          "series_id": "a1d1b76f28e0fd4093ebb979a9ed316b4376fefc79a23c23334148b74a4010ac",
+          "indicator_key": "CNSS:masse_salariale",
+          "category_label": "",
+          "unit": "entreprises",
+          "frequency": "annual",
+          "rows": 1,
+          "start": "2022",
+          "end": "2022",
+          "source_key_count": 1
+        },
+        {
+          "series_id": "a7101b883d900b0dff9f4074486fb28e85bf627c0b71bdf749da7c6461d8199c",
+          "indicator_key": "CNSS:entreprises_declarantes",
+          "category_label": "",
+          "unit": "entreprises",
+          "frequency": "annual",
+          "rows": 1,
+          "start": "2022",
+          "end": "2022",
+          "source_key_count": 1
+        },
+        {
+          "series_id": "a768af22888f23abe3bf526a7debfad6c28441c337254e1f448e99ba3d60272b",
+          "indicator_key": "CNSS:salaries_declares",
+          "category_label": "",
+          "unit": "entreprises",
+          "frequency": "annual",
+          "rows": 1,
+          "start": "2022",
+          "end": "2022",
+          "source_key_count": 1
+        },
+        {
+          "series_id": "aaa1f6b904c6d9077b50e41506db592dc4950e050911b1399dbee3ed77def0ad",
+          "indicator_key": "CNSS:masse_salariale",
+          "category_label": "",
+          "unit": "entreprises",
+          "frequency": "annual",
+          "rows": 1,
+          "start": "2022",
+          "end": "2022",
+          "source_key_count": 1
+        },
+        {
+          "series_id": "b2cd13a27ab3ed7582dc27731d22f3b482659735da0ce0a28c0a1999317a7dca",
+          "indicator_key": "CNSS:masse_salariale",
+          "category_label": "",
+          "unit": "entreprises",
+          "frequency": "annual",
+          "rows": 1,
+          "start": "2022",
+          "end": "2022",
+          "source_key_count": 1
+        },
+        {
+          "series_id": "c55a0a596ef28edcafac38baca85baba616b5db312c444f7e50a269b84d8635d",
+          "indicator_key": "CNSS:entreprises_declarantes",
+          "category_label": "",
+          "unit": "entreprises",
+          "frequency": "annual",
+          "rows": 1,
+          "start": "2022",
+          "end": "2022",
+          "source_key_count": 1
+        },
+        {
+          "series_id": "e1150a36203b4d9ff01b6c781a14ddd99bb85fbb663489799853c8e4d8f51c73",
+          "indicator_key": "CNSS:masse_salariale",
+          "category_label": "",
+          "unit": "entreprises",
+          "frequency": "annual",
+          "rows": 1,
+          "start": "2022",
+          "end": "2022",
+          "source_key_count": 1
+        },
+        {
+          "series_id": "e52e609ecf13a7636211643bc2ac5771d82c40eb4cf8d65b0a023551f002ff3f",
+          "indicator_key": "CNSS:salaries_declares",
+          "category_label": "",
+          "unit": "entreprises",
+          "frequency": "annual",
+          "rows": 1,
+          "start": "2022",
+          "end": "2022",
+          "source_key_count": 1
+        },
+        {
+          "series_id": "ec5ceba4ab7b7925c82944290a0750bb8dcaa4d833423d48ce2b225db7bd4c26",
+          "indicator_key": "CNSS:masse_salariale",
+          "category_label": "",
+          "unit": "entreprises",
+          "frequency": "annual",
+          "rows": 1,
+          "start": "2022",
+          "end": "2022",
+          "source_key_count": 1
+        },
+        {
+          "series_id": "ec85e347404a6977f120d42020053286c970a5d9863623d66aa312c137c72eea",
+          "indicator_key": "CNSS:entreprises_declarantes",
+          "category_label": "",
+          "unit": "entreprises",
+          "frequency": "annual",
+          "rows": 1,
+          "start": "2022",
+          "end": "2022",
+          "source_key_count": 1
+        },
+        {
+          "series_id": "f12602e398d70bc2f5ba5d98a853f6d5242ba40f6c1f5fea38e0cda1f3d1f5a8",
+          "indicator_key": "CNSS:masse_salariale",
+          "category_label": "",
+          "unit": "entreprises",
+          "frequency": "annual",
+          "rows": 1,
+          "start": "2022",
+          "end": "2022",
+          "source_key_count": 1
+        }
+      ],
+      "dataset_sha256": "8a1c93031ed994e65955430f54bd36e4910cc37dc286f91237ec444b1160222a"
+    },
+    "unemployment": {
+      "selection_rule": "Deux tables trimestrielles séparées; ensemble/sexe (Total, Féminin, Masculin) et ensemble/milieu (National, Rural, Urbain)",
+      "rows": 480,
+      "series": 6,
+      "entities": 0,
+      "indicators": 2,
+      "frequencies": [
+        "quarterly"
+      ],
+      "period_min": "2006Q1",
+      "period_max": "2025Q4",
+      "series_manifest": [
+        {
+          "series_id": "09e4debd9668e97c125b92b25fd5c4e62c5efa4aa9f4ed17a1eb7ceacdb496cb",
+          "indicator_key": "HCP_Chomage:Taux de chômage selon les tranches d'âge et le milieu (Trimestriel)",
+          "category_label": "Ensemble | Rural",
+          "unit": "%",
+          "frequency": "quarterly",
+          "rows": 80,
+          "start": "2006Q1",
+          "end": "2025Q4",
+          "source_key_count": 1
+        },
+        {
+          "series_id": "23f2080d1f0d94a0073bcf015c8450a7e1f703ec482a6a71113230fdc5a9c1ce",
+          "indicator_key": "HCP_Chomage:Taux de chômage selon les tranches d'âge et le milieu (Trimestriel)",
+          "category_label": "Ensemble | Urbain",
+          "unit": "%",
+          "frequency": "quarterly",
+          "rows": 80,
+          "start": "2006Q1",
+          "end": "2025Q4",
+          "source_key_count": 1
+        },
+        {
+          "series_id": "a862718a4ed329b4714f40133c108e74164c0123630af0e0ff921f5658067844",
+          "indicator_key": "HCP_Chomage:Taux de chômage selon les tranches d'âge et le sexe (Trimestriel)",
+          "category_label": "Ensemble | Masculin",
+          "unit": "%",
+          "frequency": "quarterly",
+          "rows": 80,
+          "start": "2006Q1",
+          "end": "2025Q4",
+          "source_key_count": 1
+        },
+        {
+          "series_id": "bbc4502afedefc020fb387825f39ee02411843093957612df9c36f36f93b5bcd",
+          "indicator_key": "HCP_Chomage:Taux de chômage selon les tranches d'âge et le sexe (Trimestriel)",
+          "category_label": "Ensemble | Total",
+          "unit": "%",
+          "frequency": "quarterly",
+          "rows": 80,
+          "start": "2006Q1",
+          "end": "2025Q4",
+          "source_key_count": 1
+        },
+        {
+          "series_id": "d30b603ec3c847882ab04bc49194df65159df8547e893249d67da4452d91328a",
+          "indicator_key": "HCP_Chomage:Taux de chômage selon les tranches d'âge et le milieu (Trimestriel)",
+          "category_label": "Ensemble | National",
+          "unit": "%",
+          "frequency": "quarterly",
+          "rows": 80,
+          "start": "2006Q1",
+          "end": "2025Q4",
+          "source_key_count": 1
+        },
+        {
+          "series_id": "d9044ac782e865bdc6885fbb7fe094c6fd778e8f8f951139723ae99773414ac0",
+          "indicator_key": "HCP_Chomage:Taux de chômage selon les tranches d'âge et le sexe (Trimestriel)",
+          "category_label": "Ensemble | Féminin",
+          "unit": "%",
+          "frequency": "quarterly",
+          "rows": 80,
+          "start": "2006Q1",
+          "end": "2025Q4",
+          "source_key_count": 1
+        }
+      ],
+      "dataset_sha256": "74c9242e1a810423ac32194d3ee1dac2d41b14499fa4c8b0330036a17a7dc802"
+    },
+    "gdp": {
+      "selection_rule": "PIB national trimestriel CVS en volume chaîné Base 2014, catégorie Produit intérieur brut PIB",
+      "rows": 50,
+      "series": 1,
+      "entities": 0,
+      "indicators": 1,
+      "frequencies": [
+        "quarterly"
+      ],
+      "period_min": "2014Q1",
+      "period_max": "2026Q2",
+      "series_manifest": [
+        {
+          "series_id": "ee592a7ba8e34070152f7ab9e21f2d1af677c86700fe02b37321a27e3789e36a",
+          "indicator_key": "HCP_PIB:Décomposition du PIB (CVS) aux prix de l'année precedente chainés (Trimestrielle Base 2014)",
+          "category_label": "Produit intérieur brut PIB",
+          "unit": "En millions de dhs",
+          "frequency": "quarterly",
+          "rows": 50,
+          "start": "2014Q1",
+          "end": "2026Q2",
+          "source_key_count": 1
+        }
+      ],
+      "dataset_sha256": "2bd4bcad76d139c64eb22541594787605a6c8f234398a3e6b57ea321135ca345"
+    },
+    "inflation": {
+      "selection_rule": "CPI mensuel Base 2017, catégorie (GR) GENERAL; National, Casablanca, Marrakech, Rabat",
+      "rows": 464,
+      "series": 4,
+      "entities": 0,
+      "indicators": 1,
+      "frequencies": [
+        "monthly"
+      ],
+      "period_min": "2017-01",
+      "period_max": "2026-08",
+      "series_manifest": [
+        {
+          "series_id": "37defcf8fdc347382a94deb362a55eaea9ce0186dd5d332cc0a87f4f14a799b3",
+          "indicator_key": "HCP_Inflation:Indice des prix à la consommation (Mensuel) (Base 100 2017)",
+          "category_label": "Marrakech | (GR) GENERAL",
+          "unit": "Indice",
+          "frequency": "monthly",
+          "rows": 116,
+          "start": "2017-01",
+          "end": "2026-08",
+          "source_key_count": 1
+        },
+        {
+          "series_id": "5a8e0aa068f056bcc71cfdc30791f1d1f2398a4ffc92f3a8be7117a3bc55b79a",
+          "indicator_key": "HCP_Inflation:Indice des prix à la consommation (Mensuel) (Base 100 2017)",
+          "category_label": "Rabat | (GR) GENERAL",
+          "unit": "Indice",
+          "frequency": "monthly",
+          "rows": 116,
+          "start": "2017-01",
+          "end": "2026-08",
+          "source_key_count": 1
+        },
+        {
+          "series_id": "a73af9dfb6a3e506d2247f8c2484651f046dc150f088fedf21cba604453b70fd",
+          "indicator_key": "HCP_Inflation:Indice des prix à la consommation (Mensuel) (Base 100 2017)",
+          "category_label": "National | (GR) GENERAL",
+          "unit": "Indice",
+          "frequency": "monthly",
+          "rows": 116,
+          "start": "2017-01",
+          "end": "2026-08",
+          "source_key_count": 1
+        },
+        {
+          "series_id": "aa1fc62fe44983cccb2c2920801381a7d273d9f5760df7859b71ef44d47c0415",
+          "indicator_key": "HCP_Inflation:Indice des prix à la consommation (Mensuel) (Base 100 2017)",
+          "category_label": "Casablanca | (GR) GENERAL",
+          "unit": "Indice",
+          "frequency": "monthly",
+          "rows": 116,
+          "start": "2017-01",
+          "end": "2026-08",
+          "source_key_count": 1
+        }
+      ],
+      "dataset_sha256": "dd98bd96882fd4670df5339dae0c0c69b32f45d17ea9e20397b5cfb77957c9bb"
+    },
+    "credit": {
+      "selection_rule": "Encours immobiliers et de crédits à la consommation trimestriels; série bancaire mensuelle exclue car calendrier incomplet (257/262 mois, 5 absences)",
+      "rows": 136,
+      "series": 2,
+      "entities": 0,
+      "indicators": 2,
+      "frequencies": [
+        "quarterly"
+      ],
+      "period_min": "2006Q4",
+      "period_max": "2023Q3",
+      "series_manifest": [
+        {
+          "series_id": "9acdb4df6f6e3be3e2eaecc65177b8c67a0dae6732e2b4ca84bf0e7757e0f9c7",
+          "indicator_key": "Financement:credit_objet_terme:Crédits  immobiliers",
+          "category_label": "Crédits  immobiliers",
+          "unit": "MDH",
+          "frequency": "quarterly",
+          "rows": 68,
+          "start": "2006Q4",
+          "end": "2023Q3",
+          "source_key_count": 1
+        },
+        {
+          "series_id": "bf7a51d9c15fa64b4d8910cfb041fa52ee5afe040d2d7b16bdb62f164e76c002",
+          "indicator_key": "Financement:credit_objet_terme:Crédits à la consommation",
+          "category_label": "Crédits à la consommation",
+          "unit": "MDH",
+          "frequency": "quarterly",
+          "rows": 68,
+          "start": "2006Q4",
+          "end": "2023Q3",
+          "source_key_count": 1
+        }
+      ],
+      "dataset_sha256": "27ca13d3e047f2a9fb78635657aacaad10a4af43b17d6d7b6e9e116515f27740"
+    },
+    "anomalies": {
+      "selection_rule": "Trois historiques réutilisés sans labels: CPI national, chômage ensemble-total, encours immobilier trimestriel",
+      "rows": 264,
+      "series": 3,
+      "entities": 0,
+      "indicators": 3,
+      "frequencies": [
+        "monthly",
+        "quarterly"
+      ],
+      "period_min": "2006Q1",
+      "period_max": "2026-08",
+      "series_manifest": [
+        {
+          "series_id": "9acdb4df6f6e3be3e2eaecc65177b8c67a0dae6732e2b4ca84bf0e7757e0f9c7",
+          "indicator_key": "Financement:credit_objet_terme:Crédits  immobiliers",
+          "category_label": "Crédits  immobiliers",
+          "unit": "MDH",
+          "frequency": "quarterly",
+          "rows": 68,
+          "start": "2006Q4",
+          "end": "2023Q3",
+          "source_key_count": 1
+        },
+        {
+          "series_id": "a73af9dfb6a3e506d2247f8c2484651f046dc150f088fedf21cba604453b70fd",
+          "indicator_key": "HCP_Inflation:Indice des prix à la consommation (Mensuel) (Base 100 2017)",
+          "category_label": "National | (GR) GENERAL",
+          "unit": "Indice",
+          "frequency": "monthly",
+          "rows": 116,
+          "start": "2017-01",
+          "end": "2026-08",
+          "source_key_count": 1
+        },
+        {
+          "series_id": "bbc4502afedefc020fb387825f39ee02411843093957612df9c36f36f93b5bcd",
+          "indicator_key": "HCP_Chomage:Taux de chômage selon les tranches d'âge et le sexe (Trimestriel)",
+          "category_label": "Ensemble | Total",
+          "unit": "%",
+          "frequency": "quarterly",
+          "rows": 80,
+          "start": "2006Q1",
+          "end": "2025Q4",
+          "source_key_count": 1
+        }
+      ],
+      "dataset_sha256": "da9978af14a51835070c2b65a2814e278d6408cd548f3f9c145bd3f20bd26135"
+    }
+  }
+}
