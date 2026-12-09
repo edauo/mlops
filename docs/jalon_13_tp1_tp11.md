@@ -118,4 +118,19 @@ Le TP8 a généré une importance par permutation sur le test chronologique de 1
 
 Pour le TP10, `tests/test_mlops_http_api.py` vérifie la route HTTP d'inférence avec un modèle factice de test : readiness, refus sans clé (401), rejet du mauvais horizon (422) et réponse conforme (200). Ce test ne charge ni ne promeut un vrai modèle. Pour le TP11, Streamlit affiche le statut et n'ouvre le formulaire de prévision qu'après readiness; le client utilise la clé côté serveur et envoie l'historique à l'API authentifiée. Le test UI vérifie le parcours avec un modèle factice. Aucune prévision réelle n'est montrée tant que le champion n'a pas été approuvé. La variable `MEI_ML_API_KEY` reste vide dans `.env.example` et doit être configurée dans le `.env` local, sans être commitée.
 
+Le volet low-code TP5 est préparé avec Orange3 `3.41.0` et PyQt5 `5.15.11` dans `work/mlops/venvs/orange-py312/`, séparé du venv de campagne Python 3.14. Le lock reproductible est `requirements-ml-orange-py312.lock`. `scripts/ml_campaign/build_orange_tp5_workflow.py` produit deux tables Orange `.tab` dont le statut des colonnes a été validé par Orange : `period` en méta, quatre lags numériques en variables et `target_yoy_percent` en cible. Il génère le workflow `work/mlops/automl-demo/orange-tp5/inflation-validation.ows` (File train + File validation + Linear Regression + Test and Score); le jeu test reste hors du workflow. Le workflow est généré et relu par le registre Orange, mais le candidat Orange n'a pas encore été ajusté ni scoré dans l'interface graphique. Pour l'ouvrir :
+
+```powershell
+.\work\mlops\venvs\orange-py312\Scripts\orange-canvas.exe `
+  .\work\mlops\automl-demo\orange-tp5\inflation-validation.ows
+```
+
 Pour le TP9, `docker`, `kubectl` et `kind` sont présents, mais le moteur Docker renvoie `permission denied` sur `dockerDesktopLinuxEngine` et aucun contexte Kubernetes n'est configuré. La construction de l'image et le cluster local restent à valider lorsque Docker Desktop autorisera l'accès à cette session.
+
+## Actualisation des validations (2026-12-09)
+
+Le pilote Orange3 TP5 a été ajusté via l'API Orange sur les 56 lignes train (2019-01 à 2023-08), puis évalué uniquement sur les 18 lignes validation (2023-09 à 2025-02). Le test final (18 lignes, 2025-03 à 2026-08) n'a pas été lu. Orange Linear Regression obtient MAE `0.7682888` et RMSE `0.9693882`; la baseline `lag_1` obtient MAE `0.6529246` et RMSE `0.8243351`. Décision : `keep_naive_lag_1`; aucune promotion. Run MLflow `549cded377ba40b89b3dda8c77655ba5`, dataset SHA-256 `57de784357c5638054f60b11a145f72ee384837a8b320f6477398a46791c737f`, Gold SHA-256 `3a535e20e15f95e037bf643b5f3b0051fadf4f7ba4f278f42c66006ef0c7ca24`, modèle local SHA-256 `c068c896f38e437e41433c620390ba73e89457b324353fb81e2dc31befdbfbe9`. Cela valide le modèle Orange et son tracking MLflow, mais pas encore l'exécution du workflow `.ows` dans l'interface graphique.
+
+Le dataset dérivé `data/ml/automl/` a été poussé vers le remote DVC `transfer` (`3 files pushed`). Le contrôle ciblé du snapshot `data/mlops/gold_snapshot.dvc` confirme que son cache et le remote `transfer` sont synchronisés. Le statut DVC global du worktree comporte toujours des différences sur d'autres étapes et artefacts non liés au Gold.
+
+Le contrôle Docker/Kubernetes échoue encore : le processus ne peut pas accéder au pipe `dockerDesktopLinuxEngine` (`permission denied`), et `kubectl` n'a pas de contexte actif. Aucun build d'image ni déploiement n'est revendiqué.
