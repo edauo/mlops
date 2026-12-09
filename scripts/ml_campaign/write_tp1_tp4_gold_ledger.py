@@ -6,6 +6,7 @@ import argparse
 import csv
 import hashlib
 import json
+import os
 import re
 import subprocess
 from pathlib import Path
@@ -53,13 +54,15 @@ def build_ledger(root: Path = ROOT) -> dict:
     if published_facts != 833_471:
         raise ValueError(f"Unexpected certified fact count: {published_facts}")
 
+    branch = _git_value(root, "branch", "--show-current")
+    experiment_name = os.environ.get("DVC_EXP_NAME", "")
     return {
         "schema_version": "1.0",
         "task": "TP1-TP4 reproducible toolchain and Gold ledger",
         "source_provider": "data.gov.ma",
         "training_performed": False,
         "git_commit": _git_value(root, "rev-parse", "HEAD"),
-        "git_branch": _git_value(root, "branch", "--show-current"),
+        "git_branch": branch or (f"dvc-experiment:{experiment_name}" if experiment_name else "detached-dvc-workspace"),
         "gold_commit": GOLD_COMMIT,
         "gold_sha256": GOLD_FACT_SHA256,
         "gold_dvc_md5": md5.group(1),
@@ -70,8 +73,8 @@ def build_ledger(root: Path = ROOT) -> dict:
         "certification_register_sha256": hashlib.sha256(register_path.read_bytes()).hexdigest(),
         "mlflow_model_artifact_reference": {
             "run_id": "549cded377ba40b89b3dda8c77655ba5",
-            "purpose": "TP3 artifact-tracking evidence; existing pilot only, no TP5 rerun",
-            "artifact_paths": ["evaluation/orange_tp5_validation_report.json", "models/orange_linear_model.joblib"],
+            "purpose": "TP3 artifact-tracking evidence; existing Gold-derived model artifact, not reevaluated",
+            "artifact_paths": ["evaluation/", "models/"],
             "production_promotion": False,
         },
         "tp1_tooling": ["Git", "DVC", "MLflow", "pinned Python dependencies"],

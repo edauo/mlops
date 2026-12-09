@@ -4,6 +4,8 @@
 !/.env.example
 /work/
 /outputs/
+/reports/mlops/tp1_tp4_gold_ledger.json
+/work/mlops/tp1-tp4-demo/
 __pycache__/
 .pytest_cache/
 .ruff_cache/
