@@ -18,7 +18,7 @@ Code = Annotated[str, Field(min_length=1, max_length=256)]
 async def connect(request: Request):
     settings: Settings = request.app.state.settings
     try:
-        db = await asyncpg.connect(**settings.database_parameters(), timeout=3, command_timeout=8)
+        db = await asyncpg.connect(**settings.database_parameters(), timeout=5, command_timeout=60)
         try:
             yield db
         finally:
@@ -163,3 +163,4 @@ async def quality(request: Request):
             FROM gold.stg_silver_inventory""")
     return {"domains": [dict(row) for row in rows], "silver_inventory": dict(staged),
             "publication_filter": "gold.v_observation expose CANDIDATE only"}
+
