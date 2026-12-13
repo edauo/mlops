@@ -99,8 +99,8 @@ stages:
     outs:
     - path: reports/mlops/tp1_tp4_gold_ledger.json
       hash: md5
-      md5: b47dd7ec723b0902fe66f423ddbad065
-      size: 1495
+      md5: 7f583c9791d7823dc02c072d7aa06a02
+      size: 1491
   unemployment_vertical_audit:
     cmd: .\.venv\Scripts\python.exe
       scripts/ml_campaign/audit_unemployment_vertical.py

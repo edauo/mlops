@@ -458,15 +458,56 @@ def assistant_page():
 def main():
     st.set_page_config(page_title="Beyond Numbers", layout="wide")
     st.title("Beyond Numbers")
-    pages = ["Accueil", "Observatoire", "Comparateur", "Simulateur financier", "Assistant IA", "Machine Learning", "Sources et méthodologie"]
+    pages = ["Accueil", "Observatoire", "Comparateur", "Simulateur financier", "Sources et méthodologie"]
     requested_page = st.query_params.get("page")
     default_index = pages.index(requested_page) if requested_page in pages else 0
     page = st.sidebar.radio("Navigation", pages, index=default_index, key="main_navigation")
-    if page == "Assistant IA":
-        assistant_page()
+    if page == "Simulateur financier":
+        financial_simulator()
         return
-    if page == "Machine Learning":
-        ml_experimental_status()
+    if page == "Observatoire" and st.sidebar.checkbox("Pilote chômage Gold", value=False):
+        items = api("gold/indicators", {"domain": "HCP_Chomage", "limit": 500})["items"]
+        indicators = {row["indicator_key"]: row["indicator"] for row in items}
+        if not indicators:
+            st.info("Aucun indicateur chômage Gold disponible.")
+            return
+        indicator = st.selectbox("Indicateur chômage", list(indicators), format_func=indicators.__getitem__)
+        rows = []
+        offset = 0
+        while True:
+            batch = api("gold/observations", {"domain": "HCP_Chomage", "indicator": indicator, "limit": 500, "offset": offset})
+            rows.extend(batch["items"])
+            if not batch.get("has_more"):
+                break
+            offset += 500
+        if not rows:
+            st.info("Aucune observation disponible.")
+            return
+        frame = pd.DataFrame(rows)
+        for column, label in (
+            ("category", "Population et milieu"),
+            ("frequency", "Fréquence"),
+            ("geography", "Territoire"),
+            ("sector", "Secteur"),
+            ("unit", "Unité"),
+        ):
+            if column not in frame:
+                continue
+            values = frame[column].fillna("")
+            options = sorted(values.unique())
+            if len(options) > 1:
+                selected = st.selectbox(label, options, format_func=lambda value: value or "Sans ventilation")
+                frame = frame.loc[values.eq(selected)]
+        frame = frame.assign(
+            starts_on=pd.to_datetime(frame["starts_on"]),
+            value=pd.to_numeric(frame["value"]),
+        ).sort_values("starts_on")
+        if frame["starts_on"].is_unique:
+            st.line_chart(frame, x="starts_on", y="value")
+        else:
+            st.scatter_chart(frame, x="starts_on", y="value")
+        st.dataframe(frame)
+        st.caption("Observations Gold issues de data.gov.ma.")
         return
     with st.spinner("Lecture du catalogue…"):
         catalog = api("indicators")
@@ -485,12 +526,6 @@ def main():
         observatory(catalog)
     elif page == "Comparateur":
         comparator(catalog)
-    elif page == "Simulateur financier":
-        financial_simulator()
-    elif page == "Machine Learning":
-        ml_experimental_status()
-    elif page == "Assistant IA":
-        assistant_page()
     else:
         st.header("Sources et méthodologie")
         for row in catalog:
