@@ -29,3 +29,16 @@ $env:PREFECT_HOME = (Resolve-Path work/mlops/prefect).Path
 ```
 
 Pour Kubernetes, construire `beyond-numbers-ml-api:demo-v1` depuis `Dockerfile.ml` et vérifier sa présence côté nœud kind. Appliquer `infrastructure/kubernetes/unemployment-experimental.yaml` au contexte `docker-desktop` vérifié. Contrôler le rollout et exposer temporairement le service par port-forward. Tester la route sur ce port, puis supprimer un seul Pod expérimental et constater son remplacement. Effectuer une mise à jour avec une deuxième version d'image effectivement disponible sur le nœud, observer le rollout et vérifier le retour à la révision précédente.
+
+## Restaurer H2O sous Windows
+
+Le processus utilise le Java 17 déjà installé, un thread et 1 Go de mémoire. H2O rejette le chemin temporaire de cette session ainsi que le chemin du projet contenant des espaces. La commande utilise un répertoire de travail sans espaces et conserve la session ouverte pendant la démonstration.
+
+```powershell
+$env:JAVA_HOME = 'C:/Program Files/Java/jdk-17'
+$env:PATH = "$env:JAVA_HOME/bin;$env:PATH"
+New-Item -ItemType Directory -Force C:/workspace/beyond-numbers-h2o-runtime | Out-Null
+..venvScriptspython.exe -i -c 'from pathlib import Path; import h2o; h2o.init(port=54321, nthreads=1, max_mem_size="1G", ice_root="C:/workspace/beyond-numbers-h2o-runtime", bind_to_localhost=True); print([h2o.upload_model(str(p.resolve())).model_id for p in sorted(Path("work/mlops/h2o_models/chomage").iterdir())])'
+```
+
+Dans http://localhost:54321, afficher la liste des modèles et ouvrir le GLM pour montrer ses paramètres et ses métriques.
