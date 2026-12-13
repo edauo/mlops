@@ -14,11 +14,10 @@ Voir aussi [la matrice et les preuves de reprise](reprise_validation_tp1_tp11.md
 Les commandes suivantes supposent les environnements existants et un moteur Docker opérationnel. Avant de démarrer Compose, identifier le projet et le fichier de configuration des conteneurs existants grâce à leurs labels. Réutiliser leurs secrets via le fichier local autorisé et confirmer le volume Gold. Utiliser `docker compose config --quiet` pour contrôler la configuration sans afficher les valeurs.
 
 ```powershell
-.\.venv-orange\Scripts\python.exe scripts/ml_campaign/build_orange_unemployment_workflow.py
 .\.venv-orange\Scripts\python.exe -m Orange.canvas --no-welcome reports/ml/unemployment/vertical/chomage_beyond_numbers.ows
 ```
 
-Les données Orange dérivent du stage DVC `unemployment_vertical_audit`. Restaurer ses sorties s'il manque le CSV avant de régénérer le workflow.
+Les données Orange dérivent du stage DVC `unemployment_vertical_audit`. Restaurer ses sorties si le CSV manque. Le workflow corrigé est déjà versionné.
 
 ```powershell
 $env:MLFLOW_DISABLE_TELEMETRY = '1'
@@ -40,7 +39,7 @@ Le processus utilise le Java 17 déjà installé, un thread et 1 Go de mémoire.
 $env:JAVA_HOME = 'C:/Program Files/Java/jdk-17'
 $env:PATH = "$env:JAVA_HOME/bin;$env:PATH"
 New-Item -ItemType Directory -Force C:/workspace/beyond-numbers-h2o-runtime | Out-Null
-..venvScriptspython.exe -i -c 'from pathlib import Path; import h2o; h2o.init(port=54321, nthreads=1, max_mem_size="1G", ice_root="C:/workspace/beyond-numbers-h2o-runtime", bind_to_localhost=True); print([h2o.upload_model(str(p.resolve())).model_id for p in sorted(Path("work/mlops/h2o_models/chomage").iterdir())])'
+.\.venv\Scripts\python.exe -i -c 'from pathlib import Path; import h2o; h2o.init(port=54321, nthreads=1, max_mem_size="1G", ice_root="C:/workspace/beyond-numbers-h2o-runtime", bind_to_localhost=True); print([h2o.upload_model(str(p.resolve())).model_id for p in sorted(Path("work/mlops/h2o_models/chomage").iterdir())])'
 ```
 
 Dans http://localhost:54321, afficher la liste des modèles et ouvrir le GLM pour montrer ses paramètres et ses métriques.
