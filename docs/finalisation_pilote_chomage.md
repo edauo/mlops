@@ -6,7 +6,7 @@ Orange a rouvert le workflow. Le chargement avec Orange confirme 6 746 lignes Go
 
 Deux applications Python exposent `POST /api/ml/chomage/predict`. Les vérifications TestClient couvrent la réponse, le changement d'année, le rejet du mauvais calendrier et d'un taux hors limites, ainsi que le schéma OpenAPI. Douze tests de régression MLOps sont passés. La prévision reprend le dernier taux fourni à l'horizon d'un trimestre et indique son caractère expérimental. La version du jeu et le run MLflow identifient le benchmark de référence.
 
-Le snapshot local contient 833 471 observations dont 6 746 pour le chômage. Le stage DVC `unemployment_vertical_benchmark` est à jour. Le pointeur `data/mlops/gold_snapshot.dvc` est synchronisé avec le remote `transfer`. La base MLflow contient trois runs temporels, six runs H2O et un run FLAML terminés. Le modèle FLAML a été restauré en RandomForestRegressor. Les fichiers d'importance par permutation sont présents. Le flow Prefect recherche désormais un run terminé correspondant au dataset, au verrou DVC et aux paramètres avant d'en créer un. Cette réutilisation reste à confirmer sur deux exécutions réelles.
+Le snapshot local contient 833 471 observations dont 6 746 pour le chômage. Le stage DVC `unemployment_vertical_benchmark` est à jour. Le pointeur `data/mlops/gold_snapshot.dvc` est synchronisé avec le remote `transfer`. La base MLflow contient trois runs temporels, six runs H2O et un run FLAML terminés. Le modèle FLAML restauré reproduit une MAE de validation de 1,408863. Les six modèles H2O ont été rechargés par upload local sur H2O 3.46.0.12. Les fichiers d'importance par permutation sont présents. Le flow Prefect recherche désormais un run terminé correspondant au dataset, aux paramètres et aux scores avant d'en créer un. Deux appels directs à la tâche ont réutilisé les trois identifiants existants. Le rejeu orchestré reste à confirmer.
 
 ## Architecture
 
@@ -31,8 +31,8 @@ La cartographie des objectifs et des supports est reprise de [jalon_13_tp1_tp11.
 | 2 | Pipeline simple | Stage de benchmark DVC à jour. Reproduction complète non rejouée. |
 | 3 | Modèles et artefacts MLflow | Runs terminés confirmés. Signature et alias candidat documentés historiquement. |
 | 4 | Versionnement des données | Pointeur Gold synchronisé avec le remote. |
-| 5 | AutoML et low-code | Orange rouvert avec données vérifiées. Run et paquet FLAML présents. |
-| 6 | AutoML H2O | Six runs et fichiers modèles présents. Restauration dépendante de H2O Flow. |
+| 5 | AutoML et low-code | Orange rouvert avec données vérifiées. MAE FLAML reproduite après restauration. |
+| 6 | AutoML H2O | Six runs terminés et six modèles restaurés avec Java 17. |
 | 7 | Orchestration et qualité | Flow et base Prefect présents. Rejeu après correction à vérifier. |
 | 8 | XAI | CSV et graphique de permutation présents. Importance descriptive. |
 | 9 | Docker et Kubernetes | Manifeste préparé. Moteur Docker inaccessible et API Kubernetes sans réponse dans la session de commande. |
@@ -41,4 +41,4 @@ La cartographie des objectifs et des supports est reprise de [jalon_13_tp1_tp11.
 
 ## Limites
 
-Les ports 8003 et 8503 étaient occupés et la session de commande n'a pas pu vérifier leur réponse HTTP. MLflow a annoncé son démarrage sur 5003 et Prefect sur 4200. Le navigateur a expiré sur MLflow. Le serveur H2O a démarré avec Java 17 et un répertoire de travail sans espaces, et son contrôle de santé a répondu. Le chargement des modèles H2O et la démo visuelle des tableaux de bord restent à confirmer. Compose a accepté la configuration avec le fichier d'environnement existant de work-mlops, sans confirmer son lien avec les conteneurs actifs. Les labels des conteneurs et la persistance PostgreSQL restent à contrôler dès que le moteur Docker répond. Le contexte docker-desktop existe mais son endpoint n'a pas répondu. Aucune réinitialisation ni suppression n'a été effectuée.
+Les ports 8003 et 8503 étaient occupés et la session de commande n'a pas pu vérifier leur réponse HTTP. MLflow a annoncé son démarrage sur 5003 et Prefect sur 4200. Le navigateur a expiré sur MLflow. Le serveur H2O a démarré avec Java 17 et un répertoire de travail sans espaces, et son contrôle de santé a répondu. Le chargement des six modèles H2O a réussi. La démo visuelle des tableaux de bord reste à confirmer. Compose a accepté la configuration avec le fichier d'environnement existant de work-mlops, sans confirmer son lien avec les conteneurs actifs. Les labels des conteneurs et la persistance PostgreSQL restent à contrôler dès que le moteur Docker répond. Le contexte docker-desktop existe mais son endpoint n'a pas répondu. Aucune réinitialisation ni suppression n'a été effectuée.

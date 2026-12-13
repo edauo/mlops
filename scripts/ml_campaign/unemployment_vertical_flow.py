@@ -23,15 +23,20 @@ def record():
     lock_hash = hashlib.sha256((ROOT / 'dvc.lock').read_bytes()).hexdigest()
     finished = client.search_runs(
         [experiment.experiment_id],
-        f"attributes.status = 'FINISHED' and params.dataset_sha256 = '{dataset_hash}' "
-        f"and params.dvc_lock_sha256 = '{lock_hash}'",
+        f"attributes.status = 'FINISHED' and params.dataset_sha256 = '{dataset_hash}'",
     )
     runs=[]
     for result in report['results']:
         parameters = json.dumps(result['params'])
+        scores = {
+            **result['test'],
+            'validation_mae': result['validation_mae'],
+            'validation_std': result['validation_std'],
+        }
         existing = next(
             (run for run in finished if run.data.params.get('model') == result['model']
-             and run.data.params.get('parameters') == parameters),
+             and run.data.params.get('parameters') == parameters
+             and all(run.data.metrics.get(key) == value for key, value in scores.items())),
             None,
         )
         if existing is not None:
@@ -48,7 +53,7 @@ def record():
                 'dataset_sha256': dataset_hash,
                 'dvc_lock_sha256': lock_hash,
             })
-            mlflow.log_metrics({**result['test'],'validation_mae':result['validation_mae'],'validation_std':result['validation_std'],'evaluation_seconds':result['seconds']})
+            mlflow.log_metrics({**scores, 'evaluation_seconds': result['seconds']})
             mlflow.set_tags({'promotion':'not_approved','source':'certified_csv_snapshot','postgresql_extraction':'BLOCKED'})
             for name in ['predictions.png','residuals.png','predictions.csv','benchmark.json','eda.json']:mlflow.log_artifact(str(out/name))
             runs.append(run.info.run_id)
