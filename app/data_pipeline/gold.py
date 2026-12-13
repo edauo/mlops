@@ -99,6 +99,11 @@ def build_financement_silver() -> tuple[list[dict], dict]:
         raw_path = Path(meta["File"])
         if not raw_path.is_absolute():
             raw_path = ROOT / meta["File"].replace("\\", "/")
+        elif not raw_path.is_relative_to(ROOT):
+            local_path = ROOT / "data" / "raw" / "Financement" / raw_path.name
+            if local_path.is_file() and sha(local_path).lower() == meta["SHA256"].lower():
+                raw_path = local_path
+        source_file = raw_path.relative_to(ROOT).as_posix() if raw_path.is_relative_to(ROOT) else raw_path.as_posix()
         digest = sha(raw_path)
         if digest.lower() != meta["SHA256"].lower():
             raise ValueError(f"Hash brut différent du manifeste: {resource_id}")
@@ -158,7 +163,7 @@ def build_financement_silver() -> tuple[list[dict], dict]:
                                              monthrange(period_date.year, period_date.month)[1])
                 output.append({
                     "dataset_id": meta["DatasetID"], "resource_id": resource_id,
-                    "source_url": meta["SourceURL"], "source_file": raw_path.relative_to(ROOT).as_posix(),
+                    "source_url": meta["SourceURL"], "source_file": source_file,
                     "source_sheet": sheet_name, "sha256": digest,
                     "source_row": row_no, "source_column": col,
                     "source_cell": f"{openpyxl.utils.get_column_letter(col)}{row_no}",
@@ -173,7 +178,7 @@ def build_financement_silver() -> tuple[list[dict], dict]:
                 })
                 count += 1
         file_summaries[resource_id] = {
-            "title": title, "file": raw_path.relative_to(ROOT).as_posix(), "sheet": sheet_name,
+            "title": title, "file": source_file, "sheet": sheet_name,
             "rows": count, "date_count": len(dates),
             "first_date": min(d[0] for d in dates.values()).isoformat(),
             "last_date": max(d[0] for d in dates.values()).isoformat(),
