@@ -7,6 +7,7 @@ from pathlib import Path
 from fastapi import FastAPI
 
 from app.config import Settings
+from app.mlops.api import router as experimental_router
 from app.mlops.inference import load_verified_forecaster, router
 
 
@@ -32,6 +33,7 @@ app = FastAPI(title="Beyond Numbers - ML inference", version="0.1.0", lifespan=l
 app.state.settings = settings
 app.state.forecaster = None
 app.include_router(router)
+app.include_router(experimental_router)
 
 
 @app.get("/health", include_in_schema=False)

@@ -101,3 +101,70 @@ stages:
       hash: md5
       md5: b47dd7ec723b0902fe66f423ddbad065
       size: 1495
+  unemployment_vertical_audit:
+    cmd: .\.venv\Scripts\python.exe
+      scripts/ml_campaign/audit_unemployment_vertical.py
+    deps:
+    - path: app/ml_contract/core.py
+      hash: md5
+      md5: 1d79c61f99ad57ad170ae076757339f3
+      size: 7706
+    - path: data/mlops/gold_snapshot
+      hash: md5
+      md5: 179edad9d1eb67091c624cf3aa2f1464.dir
+      size: 909260165
+      nfiles: 17
+    - path: scripts/ml_campaign/audit_unemployment_vertical.py
+      hash: md5
+      md5: 3378d1320a1ec6da9712b21a35453af3
+      size: 3298
+    outs:
+    - path: reports/ml/unemployment/vertical/benchmark_series.csv
+      hash: md5
+      md5: fb9094a15579035ced5810c06d443d19
+      size: 10484
+    - path: reports/ml/unemployment/vertical/eda.json
+      hash: md5
+      md5: bfabf23030c8620b3ee7bf385be98e3f
+      size: 5507
+    - path: reports/ml/unemployment/vertical/gold_chomage.csv
+      hash: md5
+      md5: 2bf2c966053d2ec46f789a97a860be23
+      size: 4487713
+    - path: reports/ml/unemployment/vertical/series.csv
+      hash: md5
+      md5: ba2188a264ddcfdcf4faab935d7c51c3
+      size: 27035
+  unemployment_vertical_benchmark:
+    cmd: .\.venv\Scripts\python.exe
+      scripts/ml_campaign/benchmark_unemployment_vertical.py
+    deps:
+    - path: reports/ml/unemployment/vertical/gold_chomage.csv
+      hash: md5
+      md5: 2bf2c966053d2ec46f789a97a860be23
+      size: 4487713
+    - path: scripts/ml_campaign/benchmark_unemployment_vertical.py
+      hash: md5
+      md5: 1ef07b4bbe87dc5039ff14cd9dbe60e1
+      size: 2729
+    - path: scripts/ml_campaign/run_forecast_pilot.py
+      hash: md5
+      md5: 5e00a88565eb51cc301a42edb2b3530e
+      size: 16100
+    outs:
+    - path: reports/ml/unemployment/vertical/benchmark.json
+      hash: md5
+      md5: 619e7955aca02fb883e7c71ab1ae0478
+      size: 1446
+    - path: reports/ml/unemployment/vertical/predictions.csv
+      hash: md5
+      md5: 3af088d7aab1b62d589ee23cde36c871
+      size: 2048
+    - path: reports/ml/unemployment/vertical/predictions.png
+      hash: md5
+      md5: bca5801279ba8a7fa2767540e95baeb1
+      size: 71046
+    - path: reports/ml/unemployment/vertical/residuals.png
+      hash: md5
+      md5: bf0ba8116790b3f027aa3cfb7214bd6d
+      size: 65803

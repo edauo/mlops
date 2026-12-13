@@ -1,0 +1,60 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: beyond-numbers
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: unemployment-experimental
+  namespace: beyond-numbers
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: unemployment-experimental
+  template:
+    metadata:
+      labels:
+        app: unemployment-experimental
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: api
+          image: beyond-numbers-ml-api:demo-v1
+          imagePullPolicy: Never
+          securityContext:
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          ports:
+            - name: http
+              containerPort: 8000
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: unemployment-experimental
+  namespace: beyond-numbers
+spec:
+  selector:
+    app: unemployment-experimental
+  ports:
+    - port: 8000
+      targetPort: http

@@ -36,3 +36,27 @@ stages:
       - requirements-win-py314.lock
     outs:
       - outputs/rag/index.joblib
+  unemployment_vertical_audit:
+    cmd: .\.venv\Scripts\python.exe scripts/ml_campaign/audit_unemployment_vertical.py
+    deps:
+      - scripts/ml_campaign/audit_unemployment_vertical.py
+      - app/ml_contract/core.py
+      - data/mlops/gold_snapshot
+    outs:
+      - reports/ml/unemployment/vertical/gold_chomage.csv
+      - reports/ml/unemployment/vertical/series.csv
+      - reports/ml/unemployment/vertical/benchmark_series.csv
+      - reports/ml/unemployment/vertical/eda.json
+  unemployment_vertical_benchmark:
+    cmd: .\.venv\Scripts\python.exe scripts/ml_campaign/benchmark_unemployment_vertical.py
+    deps:
+      - scripts/ml_campaign/benchmark_unemployment_vertical.py
+      - scripts/ml_campaign/run_forecast_pilot.py
+      - reports/ml/unemployment/vertical/gold_chomage.csv
+    metrics:
+      - reports/ml/unemployment/vertical/benchmark.json:
+          cache: true
+    outs:
+      - reports/ml/unemployment/vertical/predictions.csv
+      - reports/ml/unemployment/vertical/predictions.png
+      - reports/ml/unemployment/vertical/residuals.png
