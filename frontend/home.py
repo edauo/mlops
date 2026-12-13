@@ -512,7 +512,15 @@ def main():
     with st.spinner("Lecture du catalogue…"):
         catalog = api("indicators")
     if not catalog:
-        st.info("Aucun indicateur publié dans PostgreSQL.")
+        if page == "Accueil":
+            domains = pd.DataFrame(api("gold/domains")["items"])
+            if not domains.empty:
+                st.header("Couverture des données Gold")
+                st.metric("Observations publiées", format_number(domains["observations"].sum()))
+                st.bar_chart(domains, x="domain", y="observations", horizontal=True)
+                st.dataframe(domains, hide_index=True)
+                return
+        st.info("Aucun indicateur disponible dans le catalogue de l’Observatoire.")
         return
     if page == "Accueil":
         st.header("Explorer l’économie marocaine")
