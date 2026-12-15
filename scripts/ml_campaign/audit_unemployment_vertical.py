@@ -1,15 +1,18 @@
 """Audit read-only du domaine chômage dans le snapshot certifié."""
 import csv
 import json
+import os
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
-from app.ml_contract.core import GoldSnapshot
+from app.ml_contract.core import GOLD_FACT_SHA256, GoldSnapshot
 
 root=Path(__file__).resolve().parents[2]
-gold=GoldSnapshot(root/'data/mlops/gold_snapshot')
+# CI points these at the tests/fixtures/gold_sample snapshot; defaults are the DVC stage paths.
+snapshot=Path(os.environ.get('MEI_GOLD_SNAPSHOT_DIR') or root/'data/mlops/gold_snapshot')
+gold=GoldSnapshot(snapshot,os.environ.get('MEI_GOLD_SNAPSHOT_SHA256') or GOLD_FACT_SHA256)
 build=gold.root/'build'
 def dim(name,key):
     with (build/(name+'.csv')).open(encoding='utf-8-sig',newline='') as f:
@@ -27,7 +30,7 @@ profile=[]
 for k,v in series.items():
     dates=sorted(r['starts_on'] for r in v)
     profile.append(dict(indicator=k[0],frequency=k[1],unit=k[2],geography=v[0]['geography'],category=v[0]['category'],rows=len(v),distinct_periods=len(set(dates)),start=dates[0],end=dates[-1]))
-out=root/'reports/ml/unemployment/vertical'
+out=Path(os.environ.get('MEI_UNEMPLOYMENT_VERTICAL_DIR') or root/'reports/ml/unemployment/vertical')
 out.mkdir(parents=True,exist_ok=True)
 with (out/'series.csv').open('w',encoding='utf-8',newline='') as f:
     w=csv.DictWriter(f,fieldnames=list(profile[0]))

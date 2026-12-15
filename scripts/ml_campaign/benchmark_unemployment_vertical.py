@@ -1,5 +1,6 @@
 import csv
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -14,7 +15,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 from run_forecast_pilot import forecast, grid, metrics
 
 root=Path(__file__).resolve().parents[2]
-out=root/'reports/ml/unemployment/vertical'
+out=Path(os.environ.get('MEI_UNEMPLOYMENT_VERTICAL_DIR') or root/'reports/ml/unemployment/vertical')
 rows=list(csv.DictReader((out/'gold_chomage.csv').open(encoding='utf-8')))
 a=[r for r in rows if r['category']=='Ensemble | National' and r['frequency']=='quarterly' and "tranches" in r['indicator_key']]
 a.sort(key=lambda r:r['starts_on'])
