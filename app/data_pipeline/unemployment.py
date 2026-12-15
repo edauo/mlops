@@ -10,16 +10,15 @@ import csv
 import hashlib
 import io
 import json
+import unicodedata
 from collections import Counter
 from datetime import UTC, datetime
 from pathlib import Path
-import unicodedata
 from urllib.parse import urlsplit
 
 from openpyxl import load_workbook
 
 from app.data_pipeline.source import atomic_write, official_url, write_json
-
 
 VERSION = "hcp-unemployment-long-v1"
 CATALOG_URL = "https://www.data.gov.ma/data/fr/dataset/data_i3287"

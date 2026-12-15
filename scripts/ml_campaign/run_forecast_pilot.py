@@ -11,15 +11,14 @@ import subprocess
 import warnings
 from pathlib import Path
 
-import mlflow
 import dvc
+import mlflow
 import numpy as np
 from mlflow.tracking import MlflowClient
 from sklearn.linear_model import Ridge
+from statsmodels.tools.sm_exceptions import ConvergenceWarning
 from statsmodels.tsa.holtwinters import ExponentialSmoothing
 from statsmodels.tsa.statespace.sarimax import SARIMAX
-from statsmodels.tools.sm_exceptions import ConvergenceWarning
-
 
 TASKS = {
     "inflation": {"worktree": "work-ml-inflation", "sample": "data/ml/inflation/pilot/sample.csv", "horizons": [1, 3, 6], "season": 12, "holdout": 12, "initial": 56, "models": ["naive", "seasonal_naive", "ets", "sarima", "ridge"], "target": "cpi_yoy"},

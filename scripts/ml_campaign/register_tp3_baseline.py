@@ -14,9 +14,8 @@ from pathlib import Path
 import mlflow
 import pandas as pd
 from mlflow.models import ModelSignature
-from mlflow.types import ColSpec, Schema
 from mlflow.tracking import MlflowClient
-
+from mlflow.types import ColSpec, Schema
 
 ROOT = Path(__file__).resolve().parents[2]
 DATASET = ROOT / "work" / "mlops" / "automl-demo" / "inflation-national" / "train.csv"

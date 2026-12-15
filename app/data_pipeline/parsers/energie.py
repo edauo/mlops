@@ -1,7 +1,7 @@
 """Parser for explicitly annual energy production and infrastructure indicators."""
 
-from pathlib import Path
 import re
+from pathlib import Path
 
 from app.data_pipeline.parsers._common import observation, run, text, year
 

@@ -1,7 +1,6 @@
 from pathlib import Path
 
-from app.data_pipeline.gold import build_records, period, silver_inventory
-from app.data_pipeline.gold import build_financement_silver
+from app.data_pipeline.gold import build_financement_silver, build_records, period, silver_inventory
 
 
 def test_candidate_facts_have_unique_grain_and_source_lineage():

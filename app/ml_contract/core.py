@@ -8,7 +8,7 @@ import json
 import math
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Iterable, Iterator, Mapping, Sequence
+from typing import Iterator, Mapping, Sequence
 
 GOLD_FACT_SHA256 = "3a535e20e15f95e037bf643b5f3b0051fadf4f7ba4f278f42c66006ef0c7ca24"
 GOLD_KEYS_SHA256 = "155ecd6a9c21cd84831128372f435a0d8d023215c5aab3a6bbfe60e3d885d638"

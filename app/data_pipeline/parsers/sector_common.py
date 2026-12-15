@@ -14,7 +14,6 @@ import xlrd
 from openpyxl import load_workbook
 from openpyxl.utils import get_column_letter
 
-
 ROOT = Path(__file__).resolve().parents[3]
 MANIFEST = ROOT / "data/raw/download_manifest.csv"
 OUT = ROOT / "data/processed/sector_integration"

@@ -5,7 +5,6 @@ from __future__ import annotations
 import argparse
 import csv
 import gzip
-import hashlib
 import json
 import re
 from collections import Counter, defaultdict
@@ -102,8 +101,6 @@ def _source_coverage(catalog: dict, silver: list[dict], excluded_files: list[dic
     by_resource = defaultdict(list)
     for row in silver:
         by_resource[row["resource_id"]].append(row)
-    summaries = {item["resource_id"]: item for item in material_summaries + indicator_summaries
-                 if item.get("resource_id") and item.get("source_file")}
     exclusions_by_resource = defaultdict(list)
     for item in excluded_files:
         exclusions_by_resource[item["resource_id"]].append(item)

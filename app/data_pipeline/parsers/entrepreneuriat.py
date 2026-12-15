@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import json
 import math
-import re
 import warnings
 from collections import defaultdict
 from datetime import date, datetime
@@ -14,7 +13,12 @@ from typing import Any
 from openpyxl import load_workbook
 
 from app.data_pipeline.parsers._market_io import (
-    base_row, get_source, read_manifest, sha256, workbook_inventory, write_outputs,
+    base_row,
+    get_source,
+    read_manifest,
+    sha256,
+    workbook_inventory,
+    write_outputs,
 )
 
 DOMAIN = "Entrepreneuriat"
@@ -85,8 +89,11 @@ def parse() -> dict[str, Any]:
     if len(insurance_sorted) > 1:
         snapshots = []
         for meta in insurance_sorted:
-            path = get_source(DOMAIN, meta); book = _workbook(path); sheet = book[book.sheetnames[0]]
-            matrix = list(sheet.iter_rows(values_only=True)); book.close()
+            path = get_source(DOMAIN, meta)
+            book = _workbook(path)
+            sheet = book[book.sheetnames[0]]
+            matrix = list(sheet.iter_rows(values_only=True))
+            book.close()
             dates = {value.date().isoformat() if isinstance(value, datetime) else value.isoformat(): i
                      for i, value in enumerate(matrix[2]) if isinstance(value, (date, datetime))}
             lines = {str(row[0]).strip(): row for row in matrix[3:] if row and row[0] is not None}
@@ -112,8 +119,10 @@ def parse() -> dict[str, Any]:
             continue
         date_cols: dict[int, str] = {}
         for col, value in enumerate(matrix[2], 1):
-            if isinstance(value, datetime): date_cols[col] = value.date().isoformat()
-            elif isinstance(value, date): date_cols[col] = value.isoformat()
+            if isinstance(value, datetime):
+                date_cols[col] = value.date().isoformat()
+            elif isinstance(value, date):
+                date_cols[col] = value.isoformat()
         if not date_cols:
             _exclude(exclusions, meta, path, "No date cells in the period header row.", sheet.title)
             continue
@@ -137,10 +146,12 @@ def parse() -> dict[str, Any]:
     placements = next((m for m in manifest.values() if "évolution des placements des entreprises d'assurance" in m["Dataset"].casefold()), None)
     if placements:
         path = get_source(DOMAIN, placements)
-        book = _workbook(path); sheet = book[book.sheetnames[0]]
+        book = _workbook(path)
+        sheet = book[book.sheetnames[0]]
         for row_no, values in enumerate(sheet.iter_rows(values_only=True), 1):
             label = str(values[0]).strip() if values and values[0] is not None else ""
-            if not label: continue
+            if not label:
+                continue
             for col, year in enumerate(values[1:4], 2):
                 if isinstance(year, (int, float)) and int(year) == year:
                     value = values[col - 1]
@@ -152,8 +163,11 @@ def parse() -> dict[str, Any]:
     # The 2021 source explicitly states MAD and separates province, investment, and jobs columns.
     province21 = next((m for m in manifest.values() if "répartition de l'investissement et des emplois directs provisoires au titre de l'année 2021" in m["Dataset"].casefold()), None)
     if province21:
-        path = get_source(DOMAIN, province21); book = _workbook(path); sheet = book[book.sheetnames[0]]
-        matrix = list(sheet.iter_rows(values_only=True)); book.close()
+        path = get_source(DOMAIN, province21)
+        book = _workbook(path)
+        sheet = book[book.sheetnames[0]]
+        matrix = list(sheet.iter_rows(values_only=True))
+        book.close()
         header = next((i for i, row in enumerate(matrix) if len(row) >= 3 and "provinces" in str(row[0] or "").casefold()), None)
         if header is None:
             _exclude(exclusions, province21, path, "Could not identify the explicit province/investment/jobs header.", sheet.title)

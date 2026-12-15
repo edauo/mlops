@@ -11,7 +11,6 @@ from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 from uuid import UUID
 
-
 ROOT = Path(__file__).resolve().parents[2]
 RESOURCE = UUID("d00ae7d1-67d3-4e90-99ab-2db35c58f810")
 MAX_BYTES = 5 * 1024 * 1024

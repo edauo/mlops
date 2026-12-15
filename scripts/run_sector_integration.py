@@ -50,7 +50,7 @@ def main() -> None:
         if missing:
             lines += ["", "Ressources prévues au manifeste mais absentes du worktree:", ""]
             lines += [f"- `{row['resource_id']}` — {row['dataset_title']} (statut source: {row['source_status']})." for row in missing]
-        lines += ["", "## Provenance", "", f"Chaque observation contient l'URL data.gov.ma, les identifiants dataset/ressource, le chemin Raw, le SHA-256, la feuille, la ligne et la cellule source. Le Raw n'est pas modifié.", ""]
+        lines += ["", "## Provenance", "", "Chaque observation contient l'URL data.gov.ma, les identifiants dataset/ressource, le chemin Raw, le SHA-256, la feuille, la ligne et la cellule source. Le Raw n'est pas modifié.", ""]
         slug = {"Commerce_Exterieur": "commerce_exterieur"}.get(domain, domain.lower())
         (doc_root / f"{slug}.md").write_text("\n".join(lines), encoding="utf-8")
     overview = ["# Intégration sectorielle Beyond Numbers", "",

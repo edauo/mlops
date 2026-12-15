@@ -11,7 +11,6 @@ import re
 import subprocess
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parents[2]
 GOLD_FACT_SHA256 = "3a535e20e15f95e037bf643b5f3b0051fadf4f7ba4f278f42c66006ef0c7ca24"
 GOLD_COMMIT = "89e9ba294ccd5c15c5065270afea4639dc33b0de"

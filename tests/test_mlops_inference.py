@@ -3,18 +3,18 @@ import hashlib
 import json
 from types import SimpleNamespace
 
+import joblib
+import pytest
 from fastapi import HTTPException
 from pydantic import SecretStr, ValidationError
-import pytest
-import joblib
 
 from app.main import create_app
-from app.mlops.inference import ForecastRequest, HistoryPoint, load_verified_forecaster
-from app.mlops.monitoring import population_stability_index
-from app.mlops.explainability import permutation_importance_mae, ridge_coefficients
 from app.ml_contract import GOLD_FACT_SHA256
 from app.ml_contract.core import sha256_file
 from app.mlops.automl_data import prepare_chronological_splits
+from app.mlops.explainability import permutation_importance_mae, ridge_coefficients
+from app.mlops.inference import ForecastRequest, HistoryPoint, load_verified_forecaster
+from app.mlops.monitoring import population_stability_index
 
 
 class StubForecaster:
@@ -114,7 +114,8 @@ def test_xai_helpers_are_reproducible_and_non_causal():
 
     data = [[1.0, 0.0], [2.0, 0.0], [3.0, 0.0], [4.0, 0.0]]
     target = [2.0, 4.0, 6.0, 8.0]
-    predict = lambda rows: [2.0 * row[0] for row in rows]
+    def predict(rows):
+        return [2.0 * row[0] for row in rows]
     first = permutation_importance_mae(predict, data, target, ["signal", "constant"], seed=7)
     second = permutation_importance_mae(predict, data, target, ["signal", "constant"], seed=7)
     assert first == second

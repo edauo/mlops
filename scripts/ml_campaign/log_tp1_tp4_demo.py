@@ -14,7 +14,6 @@ from pathlib import Path
 import mlflow
 from mlflow.tracking import MlflowClient
 
-
 ROOT = Path(__file__).resolve().parents[2]
 EXPERIMENT_NAME = "beyond-numbers/mlops/tp1-tp4/toolchain-audit"
 EXISTING_MODEL_RUN = "549cded377ba40b89b3dda8c77655ba5"

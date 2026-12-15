@@ -1,9 +1,10 @@
+from types import SimpleNamespace
+
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from pydantic import SecretStr
 
 from app.mlops.inference import router
-from types import SimpleNamespace
 
 
 class StubForecaster:

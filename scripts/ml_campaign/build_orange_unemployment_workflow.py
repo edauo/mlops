@@ -9,15 +9,14 @@ import os
 from pathlib import Path
 
 from AnyQt.QtWidgets import QApplication
-from orangecanvas import config as canvas_config
-from orangecanvas.registry import WidgetRegistry, cache
-from orangecanvas.scheme import Scheme, SchemeLink, SchemeNode
-from orangewidget.utils.filedialogs import RecentPath
 from Orange.canvas.config import Config
 from Orange.data import Table
 from Orange.widgets.visualize.owboxplot import OWBoxPlot
 from Orange.widgets.visualize.owdistributions import OWDistributions
-
+from orangecanvas import config as canvas_config
+from orangecanvas.registry import WidgetRegistry, cache
+from orangecanvas.scheme import Scheme, SchemeLink, SchemeNode
+from orangewidget.utils.filedialogs import RecentPath
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "reports" / "ml" / "unemployment" / "vertical"

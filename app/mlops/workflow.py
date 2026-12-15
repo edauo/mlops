@@ -5,16 +5,15 @@ import hashlib
 import importlib.metadata
 import json
 import os
-from pathlib import Path
 import platform
 import subprocess
+from pathlib import Path
 
 import mlflow
 from mlflow.tracking import MlflowClient
 from prefect import flow, get_run_logger, task
 
 from app.mlops.assessment import assess_records
-
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_POLICY = ROOT / "configs" / "jalon_07_ml.json"

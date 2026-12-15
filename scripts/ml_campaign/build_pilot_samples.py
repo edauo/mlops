@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import argparse
 import csv
-import hashlib
 import json
 import sys
 from collections import defaultdict
@@ -13,7 +12,6 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from app.ml_contract.core import GOLD_FACT_SHA256, series_id, sha256_file
-
 
 FIELDS = [
     "series_id", "domain", "indicator_key", "indicator_label", "period_key",
@@ -175,11 +173,16 @@ def main() -> None:
     by_mission: dict[str, list[dict[str, str]]] = defaultdict(list)
     for row in records:
         # Recover mission from the exact deterministic selection predicates.
-        if row["domain"] == "HCP_Inflation": mission = "inflation"
-        elif row["domain"] == "HCP_Chomage": mission = "unemployment"
-        elif row["domain"] == "HCP_PIB": mission = "gdp"
-        elif row["domain"] == "Financement": mission = "credit"
-        else: mission = "regions"
+        if row["domain"] == "HCP_Inflation":
+            mission = "inflation"
+        elif row["domain"] == "HCP_Chomage":
+            mission = "unemployment"
+        elif row["domain"] == "HCP_PIB":
+            mission = "gdp"
+        elif row["domain"] == "Financement":
+            mission = "credit"
+        else:
+            mission = "regions"
         by_mission[mission].append(row)
 
     # Regions are admitted only when the same 12 geography keys exist for all selected indicators.

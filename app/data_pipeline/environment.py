@@ -5,7 +5,12 @@ import json
 from pathlib import Path
 
 from app.data_pipeline.parsers import (
-    assurances, demographie, education, energie, numerique, transport_logistique,
+    assurances,
+    demographie,
+    education,
+    energie,
+    numerique,
+    transport_logistique,
 )
 
 PARSERS = {

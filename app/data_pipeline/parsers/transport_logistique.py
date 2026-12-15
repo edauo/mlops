@@ -1,7 +1,7 @@
 """Parser for annual physical transport and logistics indicators."""
 
-from pathlib import Path
 import re
+from pathlib import Path
 
 from app.data_pipeline.parsers._common import observation, run, text, year
 

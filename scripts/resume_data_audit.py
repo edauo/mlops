@@ -19,6 +19,7 @@ from pathlib import Path
 from typing import Any
 
 import openpyxl
+
 try:
     import xlrd
 except ImportError:  # legacy reader is optional on machines without it
@@ -250,7 +251,6 @@ def audit() -> dict[str, Any]:
     file_hash_groups: dict[str, list[str]] = defaultdict(list)
     category_counts: Counter[str] = Counter()
     table_counts: Counter[str] = Counter()
-    duplicate_hashes: dict[str, list[str]] = defaultdict(list)
     run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     silver_row_count = 0
     hcp_report = DOMAIN_RUNS["hcp"] / "cleaning_report.csv"

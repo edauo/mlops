@@ -7,7 +7,12 @@ import re
 from pathlib import Path
 
 from app.data_pipeline.parsers.construction_common import (
-    RAW, key, normalize_region, number, source_for, text,
+    RAW,
+    key,
+    normalize_region,
+    number,
+    source_for,
+    text,
 )
 
 YEAR_RE = re.compile(r"^(?:19|20)\d{2}$")

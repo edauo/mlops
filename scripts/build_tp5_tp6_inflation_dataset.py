@@ -2,14 +2,13 @@
 
 import csv
 import json
-from pathlib import Path
 import sys
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from app.ml_contract import GOLD_FACT_SHA256, GoldSnapshot, series_id
 from app.ml_contract.core import sha256_file, validate_calendar
-
 
 GOLD = ROOT / "data" / "mlops" / "gold_snapshot"
 OUTPUT = ROOT / "data" / "ml" / "automl"

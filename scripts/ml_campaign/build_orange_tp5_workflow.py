@@ -9,12 +9,11 @@ from pathlib import Path
 
 import pandas as pd
 from AnyQt.QtWidgets import QApplication
+from Orange.canvas.config import Config
 from orangecanvas import config as canvas_config
 from orangecanvas.registry import WidgetRegistry, cache
 from orangecanvas.scheme import Scheme, SchemeLink, SchemeNode
 from orangewidget.utils.filedialogs import RecentPath
-from Orange.canvas.config import Config
-
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_SPLITS = ROOT / "work" / "mlops" / "automl-demo" / "inflation-national"

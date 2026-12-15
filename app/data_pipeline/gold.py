@@ -3,14 +3,14 @@
 import argparse
 import asyncio
 import csv
+import gzip
 import hashlib
+import io
 import json
 import math
 import re
 import shutil
 import sys
-import gzip
-import io
 from calendar import monthrange
 from datetime import date, datetime, timezone
 from pathlib import Path
@@ -114,7 +114,8 @@ def build_financement_silver() -> tuple[list[dict], dict]:
         matrix = list(sheet.iter_rows(values_only=True))
         max_row = len(matrix)
         max_col = max((len(r) for r in matrix), default=0)
-        cell = lambda r, c: matrix[r - 1][c - 1] if r <= max_row and c <= len(matrix[r - 1]) else None
+        def cell(r, c):
+            return matrix[r - 1][c - 1] if r <= max_row and c <= len(matrix[r - 1]) else None
         unit_note = str(cell(2, 1) or "").strip()
         row_options = (2, 3, 4, 5)
         unit_row = next((r for r in row_options if "encours en mdh" in str(cell(r, 1) or "").casefold()), None)
@@ -507,9 +508,8 @@ def build_records() -> tuple[list[dict], dict]:
                         numeric_value = None
                         reasons.append("value_not_finite_numeric")
                     try:
-                        pkey, _, _ = period(raw_period, frequency)
+                        period(raw_period, frequency)
                     except (ValueError, TypeError):
-                        pkey = ""
                         reasons.append("period_or_frequency_not_supported")
                     dimensions = {}
                     try:

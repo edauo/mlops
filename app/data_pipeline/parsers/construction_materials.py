@@ -9,7 +9,11 @@ from openpyxl import load_workbook
 from openpyxl.utils import get_column_letter
 
 from app.data_pipeline.parsers.construction_common import (
-    RAW, key, normalize_region, number, source_for, text,
+    RAW,
+    key,
+    number,
+    source_for,
+    text,
 )
 
 YEAR_RE = re.compile(r"^(?:19|20)\d{2}$")
@@ -121,7 +125,6 @@ def parse_material_sheet(path: Path, sheet, source: dict[str, str]) -> tuple[lis
     year_row, years = _year_columns(matrix, sheet.title)
     indicator_code, measure_type, default_unit, dimension_count = _indicator_info(
         sheet.title, matrix, year_row, years)
-    first_year_col = min(years)
     title = text(matrix[0][0] if matrix and matrix[0] else "")
     geography_level, region, locality = sheet_geography(sheet.title, source["source_title"], title)
     if not region:

@@ -10,7 +10,6 @@ from app.config import Settings
 from app.mlops.api import router as experimental_router
 from app.mlops.inference import load_verified_forecaster, router
 
-
 logger = logging.getLogger("uvicorn.error")
 settings = Settings()
 

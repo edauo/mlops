@@ -5,8 +5,8 @@ from __future__ import annotations
 import csv
 import json
 import re
-from pathlib import Path
 import unittest
+from pathlib import Path
 
 from app.data_pipeline.parsers import consommation, entrepreneuriat, immobilier
 

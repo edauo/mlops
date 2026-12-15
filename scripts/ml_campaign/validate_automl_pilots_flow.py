@@ -18,7 +18,6 @@ import mlflow
 from mlflow.tracking import MlflowClient
 from prefect import flow, get_run_logger, task
 
-
 DEFAULT_FLAML = ROOT / "work" / "mlops" / "automl-demo" / "flaml-tp5" / "flaml_tp5_report.json"
 DEFAULT_H2O = ROOT / "work" / "mlops" / "automl-demo" / "h2o-tp6" / "h2o_tp6_report.json"
 DEFAULT_OUTPUT = ROOT / "work" / "mlops" / "automl-demo" / "tp7-prefect-comparison" / "report.json"

@@ -1,7 +1,7 @@
 """Narrow parser for annual insurance-market series and AMO coverage by sex."""
 
-from pathlib import Path
 import re
+from pathlib import Path
 
 from app.data_pipeline.parsers._common import observation, run, text, year
 

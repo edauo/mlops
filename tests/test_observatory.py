@@ -9,7 +9,6 @@ from app.analytics import comparison, missing_periods, sensitivity, temporal_met
 from app.main import create_app
 from app.observatory import Criterion
 
-
 FIRST, LAST = date(2020, 1, 1), date(2022, 1, 1)
 
 

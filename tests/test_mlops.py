@@ -6,7 +6,6 @@ from fastapi.testclient import TestClient
 from app.main import create_app
 from app.mlops.assessment import assess_records
 
-
 POLICY = {
     "forecast_min_periods_for_temporal_split": 3,
     "exploration_min_entities": 30,

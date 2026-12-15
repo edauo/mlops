@@ -7,14 +7,18 @@ import math
 import re
 import warnings
 from collections import Counter
-from datetime import date, datetime
 from pathlib import Path
 from typing import Any
 
 from openpyxl import load_workbook
 
 from app.data_pipeline.parsers._market_io import (
-    base_row, get_source, read_manifest, sha256, workbook_inventory, write_outputs,
+    base_row,
+    get_source,
+    read_manifest,
+    sha256,
+    workbook_inventory,
+    write_outputs,
 )
 
 DOMAIN = "Consommation"

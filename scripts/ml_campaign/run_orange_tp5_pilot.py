@@ -8,7 +8,6 @@ import json
 import os
 import platform
 import subprocess
-import sys
 from pathlib import Path
 from statistics import mean
 
@@ -16,7 +15,6 @@ import joblib
 from Orange.data import Table
 from Orange.regression import LinearRegressionLearner
 from Orange.version import version as orange_version
-
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_SPLITS = ROOT / "work" / "mlops" / "automl-demo" / "inflation-national"

@@ -9,7 +9,6 @@ from pydantic import BaseModel, Field, model_validator
 from app.analytics import comparison, missing_periods, sensitivity, temporal_metrics
 from app.config import Settings
 
-
 router = APIRouter(prefix="/api", tags=["Observatoire économique"])
 Dimension = Literal["region", "sector"]
 Grain = Literal["year", "quarter", "month"]

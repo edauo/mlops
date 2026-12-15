@@ -1,11 +1,12 @@
 """Fixed, parameterized read-only economic tools; no LLM-generated SQL."""
 
-import asyncpg
 import csv
 from datetime import date
 from decimal import Decimal
 from pathlib import Path
 from urllib.parse import urlparse
+
+import asyncpg
 from fastapi import HTTPException
 
 from app.config import Settings

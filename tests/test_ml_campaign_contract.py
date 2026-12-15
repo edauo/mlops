@@ -2,7 +2,13 @@ import json
 import unittest
 from pathlib import Path
 
-from app.ml_contract import assert_no_temporal_leakage, expanding_folds, metric_bundle, series_id, validate_calendar
+from app.ml_contract import (
+    assert_no_temporal_leakage,
+    expanding_folds,
+    metric_bundle,
+    series_id,
+    validate_calendar,
+)
 
 
 class MLContractTests(unittest.TestCase):

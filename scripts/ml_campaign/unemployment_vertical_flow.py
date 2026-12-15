@@ -1,12 +1,18 @@
 """Run the existing DVC graph through Prefect and record evidence in unified MLflow."""
-import os,subprocess,json,hashlib
+import hashlib
+import json
+import os
+import subprocess
 from pathlib import Path
+
 ROOT=Path(__file__).resolve().parents[2]
 os.environ.setdefault('PREFECT_HOME',str(ROOT/'work/mlops/prefect'))
 os.environ.setdefault('DVC_SITE_CACHE_DIR',str(ROOT/'work/dvc-site-cache'))
 os.environ['MLFLOW_DISABLE_TELEMETRY']='1'
-from prefect import flow,task
 import mlflow
+from prefect import flow, task
+
+
 @task
 def reproduce():
     subprocess.run([str(ROOT/'.venv/Scripts/python.exe'),'-m','dvc','repro','unemployment_vertical_benchmark'],cwd=ROOT,check=True)
@@ -55,12 +61,15 @@ def record():
             })
             mlflow.log_metrics({**scores, 'evaluation_seconds': result['seconds']})
             mlflow.set_tags({'promotion':'not_approved','source':'certified_csv_snapshot','postgresql_extraction':'BLOCKED'})
-            for name in ['predictions.png','residuals.png','predictions.csv','benchmark.json','eda.json']:mlflow.log_artifact(str(out/name))
+            for name in ['predictions.png','residuals.png','predictions.csv','benchmark.json','eda.json']:
+                mlflow.log_artifact(str(out/name))
             runs.append(run.info.run_id)
     assert all(client.get_run(run_id).info.status == 'FINISHED' for run_id in runs)
     (out/'mlflow_runs.json').write_text(json.dumps({'tracking_uri':mlflow.get_tracking_uri(),'run_ids':runs},indent=2),encoding='utf-8')
     return runs
 @flow(name='Beyond Numbers — chômage vertical')
 def main():
-    reproduce();print(record())
-if __name__=='__main__':main()
+    reproduce()
+    print(record())
+if __name__=='__main__':
+    main()

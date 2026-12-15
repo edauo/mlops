@@ -44,7 +44,7 @@ def resolve(coro):
 
 def exercise_gold_routes():
     request = SimpleNamespace(app=SimpleNamespace(state=SimpleNamespace(settings=None)))
-    api = create_app()
+    create_app()
     assert {route.path for route in gold_api.router.routes} == {
         "/api/gold/domains", "/api/gold/indicators", "/api/gold/observations",
         "/api/gold/timeseries", "/api/gold/compare", "/api/gold/sources", "/api/gold/quality"}

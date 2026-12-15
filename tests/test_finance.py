@@ -15,7 +15,6 @@ from app.finance import (
 )
 from app.main import create_app
 
-
 DEFAULT = FinanceAssumptions(
     initial_investment=Decimal("10000"), sale_price=Decimal("100"), monthly_units=Decimal("100"),
     fixed_costs=Decimal("3000"), variable_cost_per_unit=Decimal("40"),

@@ -147,7 +147,8 @@ def write_outputs(domain: str, silver: list[dict[str, Any]], exclusions: list[di
             geography_key = f"CRUI:province:{dims['province']}"
             item = {"geography_key": geography_key, "label": dims["province"], "level": "province", "scheme": "CRUI", "parent_key": ""}
             if geography_key not in dimension_seen["geographies"]:
-                gold_dimensions["geographies"].append(item); dimension_seen["geographies"].add(geography_key)
+                gold_dimensions["geographies"].append(item)
+                dimension_seen["geographies"].add(geography_key)
         category_label = " | ".join(f"{k}={v}" for k, v in sorted(dims.items()))
         if category_label:
             category_scheme = row["domain"]
@@ -156,7 +157,8 @@ def write_outputs(domain: str, silver: list[dict[str, Any]], exclusions: list[di
             item = {"category_key": category_key, "label": category_label,
                     "dimension_name": dimension_name, "scheme": category_scheme}
             if category_key not in dimension_seen["categories"]:
-                gold_dimensions["categories"].append(item); dimension_seen["categories"].add(category_key)
+                gold_dimensions["categories"].append(item)
+                dimension_seen["categories"].add(category_key)
         grain = json.dumps([period_key, indicator_key, geography_key or None, sector_key or None,
                             category_key or None, row["source_row"]], ensure_ascii=False)
         fact_key = hashlib.sha256((source_key + grain).encode()).hexdigest()
@@ -185,7 +187,8 @@ def write_outputs(domain: str, silver: list[dict[str, Any]], exclusions: list[di
              "sheet_name": row["source_sheet"]}, source_key),
         ):
             if identity not in dimension_seen[key]:
-                gold_dimensions[key].append(item); dimension_seen[key].add(identity)
+                gold_dimensions[key].append(item)
+                dimension_seen[key].add(identity)
     dimensions_path = out / "gold_dimensions.json"
     dimensions_path.write_text(json.dumps(gold_dimensions, ensure_ascii=False, indent=2), encoding="utf-8")
     write_csv(gold_path, candidates, gold_fields)

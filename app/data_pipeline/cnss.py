@@ -7,7 +7,6 @@ from zipfile import ZipFile
 
 from openpyxl import load_workbook
 
-
 VERSION = "cnss-2022-margins-v1"
 INDICATOR = "cnss_declarants"
 BLOCKS = {"par region administrative": ("region", 12), "par secteur d'activite": ("sector", 10)}

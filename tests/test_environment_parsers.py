@@ -2,15 +2,20 @@
 
 import csv
 import json
-from pathlib import Path
 import unittest
+from pathlib import Path
 from urllib.parse import urlsplit
 
 import openpyxl
 import xlrd
 
 from app.data_pipeline.parsers import (
-    assurances, demographie, education, energie, numerique, transport_logistique,
+    assurances,
+    demographie,
+    education,
+    energie,
+    numerique,
+    transport_logistique,
 )
 
 ROOT = Path(__file__).resolve().parents[1]

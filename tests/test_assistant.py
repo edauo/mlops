@@ -6,7 +6,13 @@ import csv
 import pytest
 
 from app.assistant import service
-from app.assistant.analytics_engine import IncompatibleSeries, compare, compare_ratio, descriptive, time_series
+from app.assistant.analytics_engine import (
+    IncompatibleSeries,
+    compare,
+    compare_ratio,
+    descriptive,
+    time_series,
+)
 from app.assistant.conversation_memory import resolve_follow_up
 from app.assistant.evidence_validator import numeric_claims_supported
 from app.assistant.gold_access import get_snapshot

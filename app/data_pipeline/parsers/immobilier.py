@@ -12,7 +12,12 @@ from typing import Any
 from openpyxl import load_workbook
 
 from app.data_pipeline.parsers._market_io import (
-    base_row, get_source, read_manifest, sha256, workbook_inventory, write_outputs,
+    base_row,
+    get_source,
+    read_manifest,
+    sha256,
+    workbook_inventory,
+    write_outputs,
 )
 
 DOMAIN = "Immobilier"
@@ -68,7 +73,8 @@ def parse() -> dict[str, Any]:
             periods = {}
             for col, header in enumerate(matrix[2], 1):
                 parsed = _semester(str(header))
-                if parsed: periods[col] = parsed
+                if parsed:
+                    periods[col] = parsed
             if not unit:
                 exclusions.append({"resource_id": meta["ResourceID"], "source_file": path.relative_to(Path.cwd()).as_posix(),
                                    "source_sheet": sheet.title, "reason": "OPCI balance sheet has no explicit unit."})
@@ -77,7 +83,8 @@ def parse() -> dict[str, Any]:
                                    "source_sheet": sheet.title, "reason": "Could not parse semester periods."})
             for row_no, row in enumerate(matrix[3:], 4):
                 label = str(row[0]).strip() if row and row[0] is not None else ""
-                if not label: continue
+                if not label:
+                    continue
                 for col, (period, _end) in periods.items():
                     value = row[col - 1] if col - 1 < len(row) else None
                     _put(silver, meta, path, sheet.title, row_no, col, "opci_balance_sheet:" + label,
@@ -94,8 +101,10 @@ def parse() -> dict[str, Any]:
             current_habitat = ""
             current_group = ""
             for col, year in enumerate(matrix[2], 1):
-                if col >= 4 and "montants" in str(matrix[1][col - 1] or "").casefold(): current_group = "amount"
-                elif col >= 4 and "indice" in str(matrix[1][col - 1] or "").casefold(): current_group = "index"
+                if col >= 4 and "montants" in str(matrix[1][col - 1] or "").casefold():
+                    current_group = "amount"
+                elif col >= 4 and "indice" in str(matrix[1][col - 1] or "").casefold():
+                    current_group = "index"
                 elif col >= 4 and isinstance(year, (int, float)) and int(year) == year:
                     # Merged group heading cells are blank after the first year; continue its group.
                     pass
@@ -105,8 +114,10 @@ def parse() -> dict[str, Any]:
             active_group = "amount"
             for col in range(4, len(matrix[2]) + 1):
                 top_group = str(matrix[1][col - 1] or "").casefold()
-                if "montants" in top_group: active_group = "amount"
-                elif "indice" in top_group: active_group = "index"
+                if "montants" in top_group:
+                    active_group = "amount"
+                elif "indice" in top_group:
+                    active_group = "index"
                 if isinstance(matrix[2][col - 1], (int, float)) and int(matrix[2][col - 1]) == matrix[2][col - 1]:
                     year = str(int(matrix[2][col - 1]))
                     # These tables omit a printed unit for amount and the index reference/base.
@@ -121,7 +132,8 @@ def parse() -> dict[str, Any]:
                             current_city = city_cell
                         if habitat_cell:
                             current_habitat = habitat_cell
-                        if value is None: continue
+                        if value is None:
+                            continue
                         is_index = active_group == "index"
                         _put(silver, meta, path, sheet.title, row_no, col, label_group, year, value,
                              None, {"region": region, "agglomeration": current_city,

@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import argparse
 import csv
-import io
 import hashlib
+import io
 import json
 import logging
 import re
@@ -15,9 +15,8 @@ from datetime import date, datetime
 from pathlib import Path
 from zipfile import BadZipFile
 
-from openpyxl.utils.exceptions import InvalidFileException
-
 from openpyxl import load_workbook
+from openpyxl.utils.exceptions import InvalidFileException
 
 from app.data_pipeline.source import ROOT, atomic_write
 
@@ -150,7 +149,6 @@ def profile_table(rows, source_path: Path, sheet: str | None, category: str, raw
     if header:
         start = header["row_index_1based"] - 1
         keys = header["keys"]
-        labels = header["labels"]
         for row_idx, row in enumerate(rows[start + header_depth:], start + header_depth + 1):
             if not any(value is not None and str(value).strip() for value in row):
                 continue
@@ -228,7 +226,6 @@ def profile_table(rows, source_path: Path, sheet: str | None, category: str, raw
         except Exception as error:
             issues.append(f"validation_cnss_{type(error).__name__}")
     # Classify time, geo and sectors only from explicit column labels or text evidence.
-    all_text = " ".join(header["labels"] if header else [])
     time_cols = [key for key in (header["keys"] if header else []) if re.search(r"annee|année|date|periode|période|trimestre|mois|year", key)]
     geo_cols = [key for key in (header["keys"] if header else []) if re.search(r"region|région|province|ville|territoire|commune|milieu", key)]
     sector_cols = [key for key in (header["keys"] if header else []) if re.search(r"secteur|branche|activite|activité|industry", key)]

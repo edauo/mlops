@@ -10,7 +10,6 @@ import streamlit as st
 
 from app.config import Settings
 
-
 ROOT = Path(__file__).resolve().parents[1]
 AUDIT = ROOT / "docs" / "jalon_02_audit_donnees"
 

@@ -6,7 +6,10 @@ import pytest
 
 from app.data_pipeline.parsers.entrepreneuriat import target_domain
 from app.data_pipeline.parsers.sector_common import (
-    classify_block, parse_domain, section_domain, section_titles,
+    classify_block,
+    parse_domain,
+    section_domain,
+    section_titles,
 )
 
 # A reduced copy of the DEPF "MAJ site(sectoriel)" layout: one data.gov.ma resource

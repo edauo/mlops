@@ -2,7 +2,6 @@ import unittest
 
 from app.data_pipeline.parsers.sector_common import parse_domain
 
-
 DOMAINS = ("Industrie", "Agriculture", "Commerce_Exterieur", "Tourisme")
 GOLD_DOMAINS = set(DOMAINS) | {"Energie", "Construction", "Transport_Logistique", "Numerique", "Assurances"}
 GOLD_COLUMNS = {

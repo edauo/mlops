@@ -14,7 +14,6 @@ from statistics import mean
 import joblib
 import pandas as pd
 
-
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from app.ml_contract.core import sha256_file
@@ -49,8 +48,8 @@ def run(split_dir: Path, output_dir: Path, *, time_budget: int = 60):
     if not 10 <= time_budget <= 180:
         raise ValueError("FLAML time budget must be between 10 and 180 seconds")
 
-    from flaml import AutoML
     import mlflow
+    from flaml import AutoML
     from mlflow.tracking import MlflowClient
 
     output_dir.mkdir(parents=True, exist_ok=True)

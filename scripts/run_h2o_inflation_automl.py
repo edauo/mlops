@@ -14,10 +14,8 @@ from statistics import mean
 
 import pandas as pd
 
-
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from app.ml_contract.core import sha256_file
 
 
 def h2o_ice_path(path: Path) -> str:
@@ -82,8 +80,8 @@ def run(split_dir: Path, output_dir: Path, *, max_runtime_secs: int = 90):
     ).hexdigest()[:16]
 
     import h2o
-    from h2o.automl import H2OAutoML
     import mlflow
+    from h2o.automl import H2OAutoML
     from mlflow.tracking import MlflowClient
 
     tracking_uri = os.environ.get("MLFLOW_TRACKING_URI")

@@ -12,7 +12,6 @@ import joblib
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
-
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_CORPUS = ROOT / "data" / "rag" / "corpus.jsonl"
 DEFAULT_INDEX = ROOT / "outputs" / "rag" / "index.joblib"

@@ -3,7 +3,6 @@
 from collections import defaultdict
 from urllib.parse import urlparse
 
-
 ALLOWED_HOSTS = {"data.gov.ma", "www.data.gov.ma"}
 
 

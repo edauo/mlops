@@ -9,7 +9,6 @@ import asyncpg
 
 from app.config import Settings
 
-
 FIELDS = [
     "indicator_code", "indicator_label", "indicator_definition", "grain", "starts_on",
     "region_code", "region_label", "sector_code", "sector_label",

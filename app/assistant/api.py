@@ -13,7 +13,6 @@ from app.assistant.rag import DEFAULT_INDEX
 from app.assistant.service import answer
 from app.config import Settings
 
-
 router = APIRouter(prefix="/api/assistant", tags=["Assistant économique"])
 _sessions: OrderedDict[str, list[dict]] = OrderedDict()
 _session_contexts: OrderedDict[str, dict] = OrderedDict()
