@@ -8,7 +8,12 @@ import re
 import unittest
 from pathlib import Path
 
+import pytest
+
 from app.data_pipeline.parsers import consommation, entrepreneuriat, immobilier
+
+pytestmark = pytest.mark.requires_local_data("data/raw/download_manifest.csv")
+
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "data/processed/market_integration"

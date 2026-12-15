@@ -96,6 +96,7 @@ def test_single_theme_sheet_keeps_the_resource_domain():
     assert classify_block({}, 1, "Commerce_Exterieur") == ("Commerce_Exterieur", "")
 
 
+@pytest.mark.requires_local_data("data/raw/download_manifest.csv")
 def test_agriculture_delivery_contains_only_agricultural_or_fishing_series():
     result = parse_domain("Agriculture")
     agriculture = [row for row in result["silver"] if row["domain"] == "Agriculture"]

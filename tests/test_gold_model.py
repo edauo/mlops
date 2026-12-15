@@ -1,8 +1,11 @@
 from pathlib import Path
 
+import pytest
+
 from app.data_pipeline.gold import build_financement_silver, build_records, period, silver_inventory
 
 
+@pytest.mark.requires_local_data("data/raw/download_manifest.csv", "data/processed/lot1_cnss_consolidated")
 def test_candidate_facts_have_unique_grain_and_source_lineage():
     facts, dims = build_records()
     certification = dims["specialist_certification"]
@@ -77,6 +80,7 @@ def test_gold_schema_preserves_missing_sheet_as_nullable_source_metadata():
     assert "ALTER COLUMN sheet_name DROP NOT NULL" in migration
 
 
+@pytest.mark.requires_local_data("data/raw/download_manifest.csv")
 def test_silver_is_inventory_only_with_full_audit_counts():
     inventory = silver_inventory()
     assert len(inventory) == 683
@@ -84,6 +88,7 @@ def test_silver_is_inventory_only_with_full_audit_counts():
     assert sum(row["parse_status"] == "SILVER" for row in inventory) == 123
 
 
+@pytest.mark.requires_local_data("data/raw/download_manifest.csv")
 def test_financement_parser_preserves_native_stocks_and_cell_lineage():
     cells, report = build_financement_silver()
     assert len(cells) == 12846

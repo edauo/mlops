@@ -31,6 +31,7 @@ def test_query_understanding_routes_and_extracts_slots():
     assert trend.period == "2020-2022"
 
 
+@pytest.mark.requires_local_data("data/processed/gold/build/dim_indicator.csv")
 def test_gold_snapshot_has_expected_complete_fact_count_and_dimensions():
     snapshot = get_snapshot()
     assert sum(len(rows) for rows in snapshot.by_indicator.values()) == 365654
@@ -39,6 +40,7 @@ def test_gold_snapshot_has_expected_complete_fact_count_and_dimensions():
     assert len(snapshot.entities("sector")) == 32
 
 
+@pytest.mark.requires_local_data("data/processed/gold/build/dim_indicator.csv")
 def test_gold_returns_certified_cnss_observation_with_source():
     snapshot = get_snapshot()
     region = next(item for item in snapshot.entities("region")
@@ -87,6 +89,7 @@ def test_numeric_validator_rejects_unsupported_claims():
     assert not numeric_claims_supported("Rabat-Sale-Kenitra compte 102 595 entreprises en 2022", evidence)
 
 
+@pytest.mark.requires_local_data("data/processed/gold/build/dim_indicator.csv")
 def test_real_gold_query_answer_is_grounded_and_source_is_returned(monkeypatch):
     monkeypatch.setattr(service, "generate", lambda *args: "Les données indiquent 102 595 entreprises en 2022.")
     response = asyncio.run(service.answer(
@@ -99,6 +102,7 @@ def test_real_gold_query_answer_is_grounded_and_source_is_returned(monkeypatch):
     assert "102 595" in response["answer"]
 
 
+@pytest.mark.requires_local_data("data/processed/gold/build/dim_indicator.csv")
 def test_follow_up_year_executes_gold_series_query(monkeypatch):
     monkeypatch.setattr(service, "generate", lambda *args: "Les résultats proviennent des observations Gold.")
     history = [{"role": "user", "content": "Combien d'entreprises déclarantes CNSS à Casablanca-Settat en 2022 ?"},
@@ -108,6 +112,7 @@ def test_follow_up_year_executes_gold_series_query(monkeypatch):
     assert result["tool_result"]["observations"][0]["starts_on"].year == 2021
 
 
+@pytest.mark.requires_local_data("data/processed/gold/build/dim_indicator.csv")
 def test_future_period_is_reported_as_missing_without_extrapolation(monkeypatch):
     result = asyncio.run(service.answer(
         "Combien d'entreprises déclarantes CNSS à Casablanca-Settat en 2035 ?", [], Settings(_env_file=None)

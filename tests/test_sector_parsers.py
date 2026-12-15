@@ -1,6 +1,11 @@
 import unittest
 
+import pytest
+
 from app.data_pipeline.parsers.sector_common import parse_domain
+
+pytestmark = pytest.mark.requires_local_data("data/raw/download_manifest.csv")
+
 
 DOMAINS = ("Industrie", "Agriculture", "Commerce_Exterieur", "Tourisme")
 GOLD_DOMAINS = set(DOMAINS) | {"Energie", "Construction", "Transport_Logistique", "Numerique", "Assurances"}

@@ -7,6 +7,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 import openpyxl
+import pytest
 import xlrd
 
 from app.data_pipeline.parsers import (
@@ -17,6 +18,9 @@ from app.data_pipeline.parsers import (
     numerique,
     transport_logistique,
 )
+
+pytestmark = pytest.mark.requires_local_data("data/raw/download_manifest.csv")
+
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES = [

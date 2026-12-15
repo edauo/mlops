@@ -1,3 +1,5 @@
+import pytest
+
 from scripts.resume_data_audit import RAW, header_candidate, normalized_cell, raw_files
 
 
@@ -17,6 +19,7 @@ def test_year_matrix_with_title_is_detected_without_editing_headers():
     assert header_candidate(rows) == (1, "year_matrix")
 
 
+@pytest.mark.requires_local_data("data/raw/download_manifest.csv")
 def test_manifest_is_not_counted_as_a_business_file():
     paths = raw_files()
     assert paths
