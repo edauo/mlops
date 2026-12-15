@@ -129,6 +129,72 @@ def measure_type(label: str, unit: str) -> str:
     return "measure"
 
 
+# Section titles of the DEPF multi-sector "Indicateurs sectoriels" dashboards.
+# Those sheets are published under one data.gov.ma theme (e.g. "Agriculture et
+# pêche") but stack every sector one after the other; each block must be filed
+# under the Gold domain of its own section, not under the theme of the resource.
+SECTION_DOMAINS = {
+    "agriculture et peche": "Agriculture",
+    "agriculture": "Agriculture",
+    "elevage": "Agriculture",
+    "peche maritime": "Agriculture",
+    "mines": "Industrie",
+    "industries de transformation": "Industrie",
+    "energie et eau": "Energie",
+    "batiment et travaux publics": "Construction",
+    "transports": "Transport_Logistique",
+    "tourisme": "Tourisme",
+    "telecommunications": "Numerique",
+    "assurances": "Assurances",
+}
+
+
+def section_domain(value: object) -> str | None:
+    """Return the Gold domain announced by a sector section title, if any."""
+    key = re.sub(r"^\d+\s*[.)\-]\s*", "", norm(value)).strip(" :.")
+    return SECTION_DOMAINS.get(key)
+
+
+def section_titles(matrix: list[list[object]], header_rows: set[int]) -> dict[int, tuple[str, str]]:
+    """Map row index -> (title text, domain) for sector titles in a sheet.
+
+    A title is a row whose only text is a known sector name, or a period header
+    row whose first cell is that name (e.g. ``Assurances | 2005 | 2006``).
+    """
+    titles: dict[int, tuple[str, str]] = {}
+    for r, row in enumerate(matrix):
+        values = [v for v in row if v not in (None, "")]
+        if not values:
+            continue
+        target = section_domain(values[0])
+        if target and (len(values) == 1 or r in header_rows):
+            titles[r] = (str(values[0]).strip(), target)
+    return titles
+
+
+def classify_block(titles: dict[int, tuple[str, str]], header_row: int,
+                   default_domain: str) -> tuple[str, str]:
+    """Domain and section title of the block whose period header is ``header_row``.
+
+    Only sheets announcing at least two different sector domains are re-routed;
+    any other sheet keeps the domain of the resource it came from.
+    """
+    if len({domain for _, domain in titles.values()}) < 2:
+        return default_domain, ""
+    previous = [r for r in titles if r <= header_row]
+    if not previous:
+        return default_domain, ""
+    text, domain = titles[max(previous)]
+    # Prefer the sector-level title over a numbered sub-section ("1. Agriculture")
+    # of the same domain.
+    for r in sorted(previous, reverse=True):
+        if titles[r][1] != domain:
+            break
+        if not re.match(r"^\d", norm(titles[r][0])):
+            text = titles[r][0]
+    return domain, text
+
+
 def cell_value(matrix: list[list[object]], row: int, col: int) -> object:
     if row < 0 or row >= len(matrix) or col < 0 or col >= len(matrix[row]):
         return None
@@ -171,7 +237,10 @@ def extract_table(path: Path, sheet_name: str, matrix: list[list[object]], meta:
                         "temporal_header_rows": [r + 1 for r, _ in header_rows],
                         "temporal_data_rows": 0, "temporal_cells_expected": 0,
                         "temporal_cells_observed": 0, "blank_or_non_numeric_temporal_cells": 0})
+    titles = section_titles(matrix, {r for r, _ in header_rows})
+    multi_sector = len({target for _, target in titles.values()}) >= 2
     for header_index, (hrow, periods) in enumerate(header_rows):
+        row_domain, section_title = classify_block(titles, hrow, domain)
         block_end = header_rows[header_index + 1][0] if header_index + 1 < len(header_rows) else len(matrix)
         section_context = ""
         for previous_row in range(hrow - 1, max(-1, hrow - 9), -1):
@@ -243,6 +312,11 @@ def extract_table(path: Path, sheet_name: str, matrix: list[list[object]], meta:
                 if qualifiers:
                     indicator_label = f"{indicator_label} — {qualifiers}"
                 category = label
+            elif multi_sector and section_title:
+                # In a multi-sector sheet the nearest text row above the header can be
+                # another sector's footnote; the block's own sector title is the context.
+                indicator_label = f"{section_title} — {label}" if norm(section_title) not in norm(label) else label
+                category = ""
             else:
                 indicator_label = f"{section_context} — {label}" if section_context and norm(section_context) not in norm(label) else label
                 category = ""
@@ -250,15 +324,15 @@ def extract_table(path: Path, sheet_name: str, matrix: list[list[object]], meta:
                 raw_period, frequency = periods[c]
                 start_year = int((CAMPAIGN.fullmatch(raw_period) or [None, raw_period[:4]])[1][:4])
                 code = re.sub(r"[^a-z0-9]+", "_", norm(f"{indicator_label} {unit}")).strip("_")[:110] or "series"
-                indicator = f"{domain.lower()}:{code}"
+                indicator = f"{row_domain.lower()}:{code}"
                 publication_status = "REVIEW" if frequency == "campaign" else "CANDIDATE"
                 records.append({
-                    "domain": domain, "indicator_code": indicator, "indicator_label": indicator_label,
+                    "domain": row_domain, "source_domain": domain, "indicator_code": indicator, "indicator_label": indicator_label,
                     "measure_type": measure_type(f"{indicator_label} {manifest.get('Dataset', '')}" if row_is_dimension else label, unit), "aggregation": "non_additive",
                     "unit": unit, "frequency": frequency, "period_start": f"{start_year}-01-01",
                     "period_end": f"{start_year}-12-31" if frequency == "annual" else f"{start_year}-12-31",
                     "period_label": raw_period, "geography_key": "", "sector_key": "",
-                    "category_key": f"{domain}:source:{dimension_header}:{norm(category)}" if category else "",
+                    "category_key": f"{row_domain}:source:{dimension_header}:{norm(category)}" if category else "",
                     "category_label": category, "category_dimension": dimension_header if category else "",
                     "value": value, "value_raw": str(cell_value(matrix, r, c)),
                     "status": publication_status, "source_file": path.relative_to(ROOT).as_posix(),
@@ -358,7 +432,7 @@ def parse_domain(domain: str) -> dict:
     candidates = []
     for idx, row in enumerate(unique, 1):
         candidates.append({"fact_key": hashlib.sha256(f"{row['resource_id']}|{row['source_locator']}|{row['indicator_code']}".encode()).hexdigest(),
-            "domain": domain, "grain_key": json.dumps([row["period_label"], row["indicator_code"], row["category_key"] or None, row["source_row"]], ensure_ascii=False),
+            "domain": row["domain"], "grain_key": json.dumps([row["period_label"], row["indicator_code"], row["category_key"] or None, row["source_row"]], ensure_ascii=False),
             "period_key": f"{row['frequency']}:{row['period_label']}", "indicator_key": row["indicator_code"],
             "source_key": f"{row['resource_id']}:{row['source_sha256']}", "geography_key": row["geography_key"],
             "sector_key": row["sector_key"], "category_key": row["category_key"], "value": row["value"],

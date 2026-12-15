@@ -18,6 +18,20 @@ from app.data_pipeline.parsers._market_io import (
 )
 
 DOMAIN = "Entrepreneuriat"
+# data.gov.ma files the insurers' balance sheets and investments under the
+# enterprise theme, but they describe the insurance sector: publish them in the
+# Assurances Gold domain (no other resource of that domain carries these series).
+INSURANCE_DOMAIN = "Assurances"
+INSURANCE_DATASET_MARKERS = (
+    "compte de patrimoine des entreprises d'assurances",
+    "évolution des placements des entreprises d'assurance",
+)
+
+
+def target_domain(dataset_title: str) -> str:
+    """Gold domain of a resource listed under the Entrepreneuriat theme."""
+    title = dataset_title.casefold().replace("’", "'")
+    return INSURANCE_DOMAIN if any(marker in title for marker in INSURANCE_DATASET_MARKERS) else DOMAIN
 
 
 def _exclude(exclusions: list[dict[str, str]], record: dict[str, str], path: Path,
@@ -34,7 +48,7 @@ def _row(silver: list[dict[str, Any]], record: dict[str, str], path: Path, sheet
         return
     if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(float(value)):
         raise ValueError(f"Non-numeric value {record['ResourceID']} {sheet}!R{row_no}C{col_no}: {value!r}")
-    out = base_row(DOMAIN, record, path, sheet, row_no, col_no, label, period, float(value), unit,
+    out = base_row(target_domain(record["Dataset"]), record, path, sheet, row_no, col_no, label, period, float(value), unit,
                    dimensions, status, reason, measure_type=measure)
     out["source_cell"] = f"{sheet}!R{row_no}C{col_no}"
     silver.append(out)

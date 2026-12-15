@@ -4,6 +4,7 @@ from app.data_pipeline.parsers.sector_common import parse_domain
 
 
 DOMAINS = ("Industrie", "Agriculture", "Commerce_Exterieur", "Tourisme")
+GOLD_DOMAINS = set(DOMAINS) | {"Energie", "Construction", "Transport_Logistique", "Numerique", "Assurances"}
 GOLD_COLUMNS = {
     "fact_key", "domain", "grain_key", "period_key", "indicator_key", "source_key",
     "geography_key", "sector_key", "category_key", "value", "value_raw", "unit",
@@ -33,7 +34,10 @@ class SectorParserTests(unittest.TestCase):
                 result = parse_domain(domain)
                 for row in result["gold_candidates"]:
                     self.assertTrue(GOLD_COLUMNS.issubset(row))
-                    self.assertEqual(row["domain"], domain)
+                    # Multi-sector dashboards are split by section: a row may land in
+                    # another Gold domain, but its indicator stays in that domain.
+                    self.assertIn(row["domain"], GOLD_DOMAINS)
+                    self.assertTrue(row["indicator_key"].startswith(row["domain"].lower() + ":"))
                     self.assertTrue(row["source_locator"])
                     self.assertIn(row["publication_status"], {"CANDIDATE", "REVIEW"})
                     if row["publication_status"] == "CANDIDATE":

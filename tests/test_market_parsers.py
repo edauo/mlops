@@ -66,6 +66,12 @@ class MarketParserTests(unittest.TestCase):
         self.assertTrue(any("Exact overlapping values match" in row["decision_reason"] for row in silver))
         self.assertTrue(any(row["unit"] == "jobs" for row in candidates))
         self.assertTrue(any(row["unit"] == "MDH" for row in candidates))
+        # Insurers' balance sheets are filed under Assurances, not Entrepreneuriat.
+        self.assertTrue(all(row["domain"] == "Assurances" for row in candidates
+                            if row["indicator_key"].split(":", 1)[1].startswith("insurance_")))
+        self.assertTrue(all(row["domain"] == "Entrepreneuriat" for row in candidates
+                            if not row["indicator_key"].split(":", 1)[1].startswith("insurance_")))
+        self.assertTrue(any(row["domain"] == "Entrepreneuriat" for row in candidates))
 
 
     def test_realty_outputs_unresolved_units_and_periods_as_review(self) -> None:
