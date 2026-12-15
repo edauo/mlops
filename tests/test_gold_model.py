@@ -8,7 +8,9 @@ def test_candidate_facts_have_unique_grain_and_source_lineage():
     facts, dims = build_records()
     certification = dims["specialist_certification"]
     assert certification["candidates_examined"] == 470107
-    assert certification["review"] == 2290
+    # 105 Agriculture rows were REVIEW only because a mislabelled multi-sector
+    # block collided with another resource's indicator code (fixed in sector_common).
+    assert certification["review"] == 2185
     assert certification["accepted"] + certification["rejected"] + certification["review"] == certification["candidates_examined"]
     assert len(facts) == 365654 + certification["accepted"]
     assert len({(row["source_key"], row["grain_key"]) for row in facts}) == len(facts)
@@ -29,15 +31,21 @@ def test_candidate_facts_have_unique_grain_and_source_lineage():
     assert not any(row["domain"] == "Education" for row in facts)
     by_domain = {domain: sum(row["domain"] == domain for row in facts)
                  for domain in {row["domain"] for row in facts}}
-    assert by_domain["Construction"] == 457568
+    assert by_domain["Construction"] == 457605  # 457568 + 37 DEPF BTP rows
     assert {domain: by_domain[domain] for domain in (
         "Consommation", "Entrepreneuriat", "Agriculture", "Commerce_Exterieur",
         "Industrie", "Tourisme", "Assurances", "Demographie", "Energie",
         "Numerique", "Transport_Logistique") } == {
-        "Consommation": 1542, "Entrepreneuriat": 2844, "Agriculture": 906,
-        "Commerce_Exterieur": 1954, "Industrie": 163, "Tourisme": 541,
-        "Assurances": 253, "Demographie": 13, "Energie": 566,
-        "Numerique": 1413, "Transport_Logistique": 54}
+        "Consommation": 1542, "Entrepreneuriat": 6, "Agriculture": 323,
+        "Commerce_Exterieur": 1954, "Industrie": 392, "Tourisme": 639,
+        "Assurances": 3116, "Demographie": 13, "Energie": 714,
+        "Numerique": 1449, "Transport_Logistique": 169}
+    agriculture_codes = {row["indicator_key"] for row in facts if row["domain"] == "Agriculture"}
+    assert not [code for code in agriculture_codes
+                if any(term in code for term in ("mines", "energie_et_eau", "transports_", "tourisme_",
+                                                 "telecommunications", "assurance"))]
+    assert not [row for row in facts if row["domain"] == "Entrepreneuriat"
+                and "insurance" in row["indicator_key"]]
     assert sum(row["domain"].startswith("HCP_") for row in facts) == 352541
     assert sum(row["domain"] == "HCP_Chomage" for row in facts) == 6746
     assert sum(row["domain"] == "HCP_PIB" for row in facts) == 1951
