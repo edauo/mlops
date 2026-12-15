@@ -81,7 +81,7 @@ def main() -> None:
         used = sorted({row[fact_key] for row in keep if row[fact_key]})
         write_csv(out / f"{name}.csv", dim_fields, [rows[key] for key in used if key in rows])
     digest = hashlib.sha256((out / "fact_observation.csv").read_bytes()).hexdigest()
-    (TARGET / "fact_observation.sha256").write_text(digest + "\n", encoding="utf-8")
+    (TARGET / "fact_observation.sha256").write_bytes(digest.encode() + b"\n")
     print(f"{len(keep)} facts written to {out} (sha256 {digest})")
 
 

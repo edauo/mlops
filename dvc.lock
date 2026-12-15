@@ -121,8 +121,8 @@ stages:
       nfiles: 17
     - path: scripts/ml_campaign/audit_unemployment_vertical.py
       hash: md5
-      md5: ba7186f26c489e8e7db092058ef15b48
-      size: 3707
+      md5: 9eb00a155d6362fb5d2d9536035179f4
+      size: 3718
     outs:
     - path: reports/ml/unemployment/vertical/benchmark_series.csv
       hash: md5

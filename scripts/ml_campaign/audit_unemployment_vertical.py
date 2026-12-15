@@ -12,7 +12,7 @@ from app.ml_contract.core import GOLD_FACT_SHA256, GoldSnapshot
 root=Path(__file__).resolve().parents[2]
 # CI points these at the tests/fixtures/gold_sample snapshot; defaults are the DVC stage paths.
 snapshot=Path(os.environ.get('MEI_GOLD_SNAPSHOT_DIR') or root/'data/mlops/gold_snapshot')
-gold=GoldSnapshot(snapshot,os.environ.get('MEI_GOLD_SNAPSHOT_SHA256') or GOLD_FACT_SHA256)
+gold=GoldSnapshot(snapshot,os.environ.get('MEI_GOLD_SNAPSHOT_SHA256','').strip() or GOLD_FACT_SHA256)
 build=gold.root/'build'
 def dim(name,key):
     with (build/(name+'.csv')).open(encoding='utf-8-sig',newline='') as f:
