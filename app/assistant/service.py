@@ -175,7 +175,9 @@ async def _resolve_evidence(message: str, plan: QueryPlan, settings: Settings,
             warnings.append("Calcul non exécuté : le grain ou l'unité des observations est incompatible.")
             tool = "gold_analytics_incompatible"
             return evidence, sources, warnings, tool
-        else:
+        if result is None:
+            # No analytic operation applies: plain lookup. (Previously a ``try/else``
+            # clause, which ran on *every* successful analytic and overwrote the tool.)
             tool = "gold_observation_lookup"
         evidence.update({"dimension": dimension, "indicator": indicator, "observations": rows,
                          "analytics": result, "period_requested": period,
