@@ -58,7 +58,7 @@ def safe_api(path, params=None, body=None, timeout=10):
 
 
 def entities(dimension):
-    return {row["code"]: row["label"] for row in api("regions" if dimension == "region" else "sectors")}
+    return {row["code"]: row["label"] for row in api("regions" if dimension == "region" else "activity-sectors")}
 
 
 def period_label(period, grain):

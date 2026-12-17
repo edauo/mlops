@@ -117,7 +117,7 @@ async def regions(request: Request):
     return await entities_for(request, "region")
 
 
-@router.get("/sectors")
+@router.get("/activity-sectors")
 async def sectors(request: Request):
     return await entities_for(request, "sector")
 

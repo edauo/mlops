@@ -10,6 +10,7 @@ dependencies = [
   "asyncpg==0.32.0",
   "fastapi==0.143.1",
   "pydantic-settings==2.15.0",
+  "PyYAML==6.0.3",
   "streamlit==1.67.0",
   "uvicorn==0.54.0",
 ]

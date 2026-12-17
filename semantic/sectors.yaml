@@ -1,0 +1,107 @@
+# Catalogue des secteurs de Beyond Numbers.
+#
+# Un secteur pose une question, s'appuie sur des domaines Gold et sur des séries
+# nommées de semantic/indicators.yaml. Règle : un secteur sans données Gold
+# certifiées est « en préparation » et n'affiche aucun chiffre.
+#
+#   headline    : série principale (titre chiffré, graphique d'évolution)
+#   kpis        : 3 à 4 séries affichées en cartes (la première = headline)
+#   breakdown   : coupe affichée en répartition (barres) à la dernière période
+#   ranking     : coupe affichée en classement (régions, villes…)
+#   missing     : ce qui manque encore pour couvrir pleinement le secteur
+version: 1
+
+sectors:
+  - id: emploi
+    label: Emploi & chômage
+    question: Le chômage recule-t-il, et pour qui ?
+    gold_domains: [HCP_Chomage, CNSS]
+    headline: chomage_national
+    kpis: [chomage_national, chomage_jeunes, chomage_urbain, chomage_rural]
+    breakdown: chomage_par_age
+    ranking: salaries_par_region
+    caveats:
+      - Les taux trimestriels du HCP ne sont pas corrigés des variations saisonnières.
+      - Les salariés déclarés à la CNSS ne couvrent que l'emploi formel du secteur privé.
+
+  - id: prix
+    label: Prix & pouvoir d'achat
+    question: Les prix augmentent-ils plus vite qu'avant ?
+    gold_domains: [HCP_Inflation]
+    headline: ipc_general
+    kpis: [ipc_general, ipc_alimentaire, ipp_manufacture]
+    breakdown: ipc_par_division
+    ranking: ipc_par_ville
+    caveats:
+      - Un indice base 100 se lit en variation ; son niveau seul ne dit pas si les prix sont « chers ».
+    missing: ["Revenus et salaires réels, pour mesurer le pouvoir d'achat lui-même"]
+
+  - id: croissance
+    label: Croissance & production
+    question: L'économie produit-elle davantage ?
+    gold_domains: [HCP_PIB]
+    headline: pib_trimestriel
+    kpis: [pib_trimestriel, consommation_menages, investissement, exportations]
+    breakdown: pib_par_grand_secteur
+    caveats:
+      - Volumes aux prix de l'année précédente chaînés ; les composantes chaînées ne s'additionnent pas exactement.
+
+  - id: btp
+    label: BTP & logement
+    question: Le bâtiment et l'immobilier tiennent-ils ?
+    gold_domains: [HCP_PIB, Financement, CNSS]
+    headline: va_construction
+    kpis: [va_construction, credits_immobiliers, salaries_construction]
+    breakdown: va_secondaire_detail
+    caveats:
+      - "Couverture partielle : valeur ajoutée, crédit immobilier et emploi déclaré, sans indicateur du logement lui-même."
+    missing: [Mises en chantier et autorisations de construire, Indice des prix des actifs immobiliers, Ventes de ciment]
+
+  - id: finances_publiques
+    label: Finances publiques
+    question: Le budget de l'État est-il transparent et contrôlé ?
+    gold_domains: [Finances_Publiques]
+    headline: obi_score
+    kpis: [obi_score, obi_controle_legislatif, obi_audit, obi_participation]
+    breakdown: obi_composantes
+    caveats:
+      - L'Open Budget Survey est publiée tous les deux ans environ ; les scores ne mesurent pas le niveau du déficit ou de la dette.
+    missing: ["Recettes, dépenses et solde budgétaire du Trésor", "Dette publique"]
+
+  - id: banque
+    label: Banque & financement
+    question: Les banques prêtent-elles davantage, et à qui ?
+    gold_domains: [Financement]
+    headline: credits_equipement
+    kpis: [credits_equipement, credits_immobiliers, credits_consommation, credits_tresorerie]
+    breakdown: credits_par_objet
+    caveats:
+      - Encours en millions de dirhams courants, non corrigés de l'inflation ; la série s'arrête en septembre 2023.
+
+  - id: protection_sociale
+    label: Protection sociale
+    question: Combien de personnes bénéficient des prestations de la CNSS ?
+    gold_domains: [CNSS_Prestations, CNSS_AMO]
+    headline: beneficiaires_amo
+    kpis: [beneficiaires_amo, beneficiaires_vieillesse, beneficiaires_allocations]
+    breakdown: prestations_beneficiaires
+    caveats:
+      - "Deux années publiées seulement : une variation n'est pas une tendance."
+
+  - id: education
+    label: Éducation
+    question: L'école forme-t-elle davantage d'élèves, et dans quelles conditions ?
+    gold_domains: []
+    missing: [Effectifs scolarisés par cycle, Taux de scolarisation, Encadrement (élèves par enseignant)]
+
+  - id: territoires
+    label: Territoires
+    question: Comment l'activité se répartit-elle entre les régions ?
+    gold_domains: [CNSS]
+    headline: salaries_declares
+    kpis: [salaries_declares]
+    ranking: salaries_par_region
+    breakdown: salaries_par_secteur
+    caveats:
+      - Seules les données CNSS sont ventilées par région dans le Gold ; elles décrivent l'emploi déclaré, pas toute l'activité.
+    missing: [PIB régional, Chômage régional]

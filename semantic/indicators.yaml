@@ -1,0 +1,366 @@
+# Couche sémantique : séries Gold nommées, avec leur sens de lecture.
+#
+# Chaque série désigne exactement une suite d'observations de gold.v_observation
+# (domaine + indicateur + filtres de ventilation). Les filtres comparent la valeur
+# telle que publiée ; une valeur vide ("") désigne l'absence de ventilation.
+#
+#   type       rate   : taux en % (les écarts se lisent en points)
+#              level  : niveau en unités (effectifs, millions de DH) — écarts relatifs en %
+#              index  : indice base 100 — écarts relatifs en %
+#              score  : note bornée (0–100) — écarts en points
+#   unit       (facultatif) unité affichée quand celle publiée dans Gold est erronée
+#              (ex. salariés CNSS étiquetés « entreprises » dans la source régionale 2022)
+#   direction  higher_is_better | higher_is_worse | neutral
+#              (sert à colorer ▲/▼ : une hausse du chômage est défavorable)
+#
+# Ne figurent ici que des séries vérifiées dans le Gold publié (build du 2026-12-15).
+version: 1
+
+series:
+  chomage_national:
+    label: Taux de chômage national
+    short: Chômage
+    domain: HCP_Chomage
+    indicator: "HCP_Chomage:Taux de chômage selon les tranches d'âge et le milieu (Trimestriel)"
+    filters: {category: "Ensemble | National"}
+    type: rate
+    direction: higher_is_worse
+    source: HCP — Enquête nationale sur l'emploi
+  chomage_jeunes:
+    label: Chômage des 15–24 ans
+    short: 15–24 ans
+    domain: HCP_Chomage
+    indicator: "HCP_Chomage:Taux de chômage selon les tranches d'âge et le milieu (Trimestriel)"
+    filters: {category: "15 - 24 | National"}
+    type: rate
+    direction: higher_is_worse
+    source: HCP — Enquête nationale sur l'emploi
+  chomage_urbain:
+    label: Chômage en milieu urbain
+    short: Urbain
+    domain: HCP_Chomage
+    indicator: "HCP_Chomage:Taux de chômage selon les tranches d'âge et le milieu (Trimestriel)"
+    filters: {category: "Ensemble | Urbain"}
+    type: rate
+    direction: higher_is_worse
+    source: HCP — Enquête nationale sur l'emploi
+  chomage_rural:
+    label: Chômage en milieu rural
+    short: Rural
+    domain: HCP_Chomage
+    indicator: "HCP_Chomage:Taux de chômage selon les tranches d'âge et le milieu (Trimestriel)"
+    filters: {category: "Ensemble | Rural"}
+    type: rate
+    direction: higher_is_worse
+    source: HCP — Enquête nationale sur l'emploi
+
+  ipc_general:
+    label: Indice des prix à la consommation (national)
+    short: IPC général
+    domain: HCP_Inflation
+    indicator: "HCP_Inflation:Indice des prix à la consommation (Mensuel) (Base 100 2017)"
+    filters: {category: "National | (GR) GENERAL"}
+    type: index
+    direction: higher_is_worse
+    source: HCP — Indice des prix à la consommation
+  ipc_alimentaire:
+    label: Prix de l'alimentation et des boissons non alcoolisées
+    short: Alimentation
+    domain: HCP_Inflation
+    indicator: "HCP_Inflation:Indice des prix à la consommation (Mensuel) (Base 100 2017)"
+    filters: {category: "National | (01) PRODUITS ALIMENTAIRES ET BOISSONS NON ALCOOLISÉES"}
+    type: index
+    direction: higher_is_worse
+    source: HCP — Indice des prix à la consommation
+  ipp_manufacture:
+    label: Prix à la production de l'industrie manufacturière
+    short: Prix industriels
+    domain: HCP_Inflation
+    indicator: "HCP_Inflation:Indice des prix à la production  (Mensuel) Base 100 2018"
+    filters: {category: "Industries Manufacturières. hors « Cokéfaction et raffinage »"}
+    type: index
+    direction: neutral
+    source: HCP — Indice des prix à la production
+
+  pib_trimestriel:
+    label: PIB en volume (trimestriel, CVS)
+    short: PIB
+    domain: HCP_PIB
+    indicator: "HCP_PIB:Décomposition du PIB (CVS) aux prix de l'année precedente chainés (Trimestrielle Base 2014)"
+    filters: {category: "Produit intérieur brut PIB"}
+    type: level
+    direction: higher_is_better
+    source: HCP — Comptes nationaux trimestriels
+  consommation_menages:
+    label: Consommation finale des ménages (volume, CVS)
+    short: Consommation
+    domain: HCP_PIB
+    indicator: "HCP_PIB:Décomposition du PIB (CVS) aux prix de l'année precedente chainés (Trimestrielle Base 2014)"
+    filters: {category: "Dépenses de consommation finale des ménages"}
+    type: level
+    direction: higher_is_better
+    source: HCP — Comptes nationaux trimestriels
+  investissement:
+    label: Formation brute de capital (volume, CVS)
+    short: Investissement
+    domain: HCP_PIB
+    indicator: "HCP_PIB:Décomposition du PIB (CVS) aux prix de l'année precedente chainés (Trimestrielle Base 2014)"
+    filters: {category: "Formation Brute de Capital"}
+    type: level
+    direction: higher_is_better
+    source: HCP — Comptes nationaux trimestriels
+  exportations:
+    label: Exportations de biens et services (volume, CVS)
+    short: Exportations
+    domain: HCP_PIB
+    indicator: "HCP_PIB:Décomposition du PIB (CVS) aux prix de l'année precedente chainés (Trimestrielle Base 2014)"
+    filters: {category: "Exportations de biens et services"}
+    type: level
+    direction: higher_is_better
+    source: HCP — Comptes nationaux trimestriels
+
+  va_construction:
+    label: Valeur ajoutée de la construction (volume)
+    short: Construction
+    domain: HCP_PIB
+    indicator: "HCP_PIB:Produit intérieur brut\u00a0par secteur d’activité en volume aux prix de l’année précédente chaînés (Annuelle Base 2014)"
+    filters: {category: "Activités secondaires: Construction"}
+    type: level
+    direction: higher_is_better
+    source: HCP — Comptes nationaux annuels
+  credits_immobiliers:
+    label: Encours des crédits immobiliers
+    short: Crédits immobiliers
+    domain: Financement
+    indicator: "Financement:credit_objet_terme:Crédits  immobiliers"
+    filters: {}
+    type: level
+    direction: neutral
+    source: Bank Al-Maghrib — Crédits par objet économique
+  salaries_construction:
+    label: Salariés déclarés à la CNSS — construction
+    short: Salariés BTP
+    domain: CNSS
+    indicator: "CNSS:salaries_declares"
+    filters: {sector: "construction"}
+    unit: personnes
+    type: level
+    direction: higher_is_better
+    source: CNSS — Salariés déclarés
+
+  obi_score:
+    label: Score d'ouverture budgétaire (Open Budget Index)
+    short: Ouverture budgétaire
+    domain: Finances_Publiques
+    indicator: "Finances_Publiques:score_ouverture_budget"
+    filters: {}
+    type: score
+    direction: higher_is_better
+    source: International Budget Partnership — Open Budget Survey
+  obi_controle_legislatif:
+    label: Contrôle législatif du budget
+    short: Contrôle législatif
+    domain: Finances_Publiques
+    indicator: "Finances_Publiques:controle_legislatif"
+    filters: {}
+    type: score
+    direction: higher_is_better
+    source: International Budget Partnership — Open Budget Survey
+  obi_audit:
+    label: Supervision par l'institution supérieure d'audit
+    short: Audit
+    domain: Finances_Publiques
+    indicator: "Finances_Publiques:controle_institution_superieure_audit"
+    filters: {}
+    type: score
+    direction: higher_is_better
+    source: International Budget Partnership — Open Budget Survey
+  obi_participation:
+    label: Participation publique au processus budgétaire
+    short: Participation
+    domain: Finances_Publiques
+    indicator: "Finances_Publiques:participation_publique_processus_budgetaire"
+    filters: {}
+    type: score
+    direction: higher_is_better
+    source: International Budget Partnership — Open Budget Survey
+
+  credits_equipement:
+    label: Encours des crédits à l'équipement
+    short: Équipement
+    domain: Financement
+    indicator: "Financement:credit_objet_terme:Crédits à l'équipement"
+    filters: {}
+    type: level
+    direction: higher_is_better
+    source: Bank Al-Maghrib — Crédits par objet économique
+  credits_consommation:
+    label: Encours des crédits à la consommation
+    short: Consommation
+    domain: Financement
+    indicator: "Financement:credit_objet_terme:Crédits à la consommation"
+    filters: {}
+    type: level
+    direction: neutral
+    source: Bank Al-Maghrib — Crédits par objet économique
+  credits_tresorerie:
+    label: Encours des comptes débiteurs et crédits de trésorerie
+    short: Trésorerie
+    domain: Financement
+    indicator: "Financement:credit_objet_terme:Comptes débiteurs et crédits de trésorerie"
+    filters: {}
+    type: level
+    direction: neutral
+    source: Bank Al-Maghrib — Crédits par objet économique
+  # Échéances impayées : plusieurs valeurs différentes pour une même période dans Gold ;
+  # la série est écartée des cartes tant que le doublon n'est pas résolu en amont.
+  echeances_impayees:
+    label: Échéances impayées
+    short: Impayés
+    domain: Financement
+    indicator: "Financement:credit_objet_terme:Échéances impayées"
+    filters: {}
+    type: level
+    direction: higher_is_worse
+    source: Bank Al-Maghrib — Crédits par objet économique
+
+  beneficiaires_amo:
+    label: Bénéficiaires de l'assurance maladie obligatoire (CNSS)
+    short: Bénéficiaires AMO
+    domain: CNSS_Prestations
+    indicator: "CNSS_Prestations:Bénéficiaires — Assurance maladie obligatoire"
+    filters: {}
+    type: level
+    direction: neutral
+    source: CNSS — Prestations servies
+  beneficiaires_vieillesse:
+    label: Bénéficiaires d'une pension de vieillesse (CNSS)
+    short: Pensions de vieillesse
+    domain: CNSS_Prestations
+    indicator: "CNSS_Prestations:Bénéficiaires — Pension de vieillesse"
+    filters: {}
+    type: level
+    direction: neutral
+    source: CNSS — Prestations servies
+  beneficiaires_allocations:
+    label: Bénéficiaires des allocations familiales (CNSS)
+    short: Allocations familiales
+    domain: CNSS_Prestations
+    indicator: "CNSS_Prestations:Bénéficiaires — Allocations familiales"
+    filters: {}
+    type: level
+    direction: neutral
+    source: CNSS — Prestations servies
+
+  salaries_declares:
+    label: Salariés déclarés à la CNSS (ensemble)
+    short: Salariés déclarés
+    domain: CNSS
+    indicator: "CNSS:salaries_declares"
+    filters: {geography: "", sector: ""}
+    unit: personnes
+    type: level
+    direction: higher_is_better
+    source: CNSS — Salariés déclarés
+
+# Répartitions et classements : une coupe à la dernière période publiée.
+#   dimension : category | geography | sector (colonne de gold.v_observation)
+#   pattern   : expression régulière PostgreSQL sur cette colonne (configuration de confiance)
+#   exclude   : valeurs écartées (agrégats déjà affichés ailleurs)
+cuts:
+  chomage_par_age:
+    label: Taux de chômage par tranche d'âge (national)
+    domain: HCP_Chomage
+    indicator: "HCP_Chomage:Taux de chômage selon les tranches d'âge et le milieu (Trimestriel)"
+    dimension: category
+    pattern: " \\| National$"
+    exclude: ["Ensemble | National"]
+    strip: " | National"
+    type: rate
+    direction: higher_is_worse
+    source: HCP — Enquête nationale sur l'emploi
+  salaries_par_region:
+    unit: personnes
+    label: Salariés déclarés à la CNSS par région
+    domain: CNSS
+    indicator: "CNSS:salaries_declares"
+    dimension: geography
+    type: level
+    direction: higher_is_better
+    national: salaries_declares
+    source: CNSS — Salariés déclarés
+  salaries_par_secteur:
+    unit: personnes
+    label: Salariés déclarés à la CNSS par secteur d'activité
+    domain: CNSS
+    indicator: "CNSS:salaries_declares"
+    dimension: sector
+    type: level
+    direction: higher_is_better
+    national: salaries_declares
+    source: CNSS — Salariés déclarés
+  ipc_par_division:
+    label: Indice des prix par grande division de produits (national)
+    domain: HCP_Inflation
+    indicator: "HCP_Inflation:Indice des prix à la consommation (Mensuel) (Base 100 2017)"
+    dimension: category
+    pattern: "^National \\| \\([0-9]{2}\\) "
+    strip: "National | "
+    type: index
+    direction: higher_is_worse
+    source: HCP — Indice des prix à la consommation
+  ipc_par_ville:
+    label: Indice général des prix par ville
+    domain: HCP_Inflation
+    indicator: "HCP_Inflation:Indice des prix à la consommation (Mensuel) (Base 100 2017)"
+    dimension: category
+    pattern: " \\| \\(GR\\) GENERAL$"
+    exclude: ["National | (GR) GENERAL"]
+    strip: " | (GR) GENERAL"
+    type: index
+    direction: higher_is_worse
+    source: HCP — Indice des prix à la consommation
+  pib_par_grand_secteur:
+    label: Valeur ajoutée par grand secteur (volume)
+    domain: HCP_PIB
+    indicator: "HCP_PIB:Produit intérieur brut\u00a0par secteur d’activité en volume aux prix de l’année précédente chaînés (Annuelle Base 2014)"
+    dimension: category
+    pattern: "^Activités (primaires|secondaires|tertiaires)$"
+    type: level
+    direction: higher_is_better
+    source: HCP — Comptes nationaux annuels
+  va_secondaire_detail:
+    label: Valeur ajoutée des activités secondaires (volume)
+    domain: HCP_PIB
+    indicator: "HCP_PIB:Produit intérieur brut\u00a0par secteur d’activité en volume aux prix de l’année précédente chaînés (Annuelle Base 2014)"
+    dimension: category
+    pattern: "^Activités secondaires: "
+    strip: "Activités secondaires: "
+    type: level
+    direction: higher_is_better
+    source: HCP — Comptes nationaux annuels
+  credits_par_objet:
+    label: Encours de crédit par objet économique
+    domain: Financement
+    pattern_indicator: "^Financement:credit_objet_terme:(Crédits|Comptes)"
+    dimension: indicator
+    type: level
+    direction: neutral
+    source: Bank Al-Maghrib — Crédits par objet économique
+  obi_composantes:
+    label: Composantes de l'Open Budget Index
+    domain: Finances_Publiques
+    pattern_indicator: "^Finances_Publiques:(controle|participation|role)"
+    dimension: indicator
+    type: score
+    direction: higher_is_better
+    source: International Budget Partnership — Open Budget Survey
+  prestations_beneficiaires:
+    label: Bénéficiaires par prestation CNSS
+    domain: CNSS_Prestations
+    pattern_indicator: "^CNSS_Prestations:Bénéficiaires — "
+    dimension: indicator
+    strip: "Bénéficiaires — "
+    type: level
+    direction: neutral
+    source: CNSS — Prestations servies

@@ -80,7 +80,7 @@ def test_real_data_and_api_contract():
         assert {row["dimension"] for row in metadata} == {"region", "sector"}
         assert client.get("/api/indicators/cnss_declarants").json() == metadata
         assert client.get("/api/indicators/absent").status_code == 404
-        for dimension, endpoint, count in [("region", "regions", 12), ("sector", "sectors", 10)]:
+        for dimension, endpoint, count in [("region", "regions", 12), ("sector", "activity-sectors", 10)]:
             entities = client.get(f"/api/{endpoint}").json()
             assert len(entities) == count
             codes = [row["code"] for row in entities][:2]
