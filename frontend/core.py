@@ -57,6 +57,65 @@ def safe_api(path, params=None, body=None, timeout=10):
         return None
 
 
+def stream_events(path, body, timeout=60):
+    """Lit un flux NDJSON de l'API, événement par événement. Lève OSError/ValueError en cas d'échec."""
+    request = Request(f"{BASE}/api/{path}", data=json.dumps(body).encode(),
+                      headers={"Content-Type": "application/json", "Accept": "application/x-ndjson"})
+    with urllib.request.urlopen(request, timeout=timeout) as response:
+        for raw in response:
+            line = raw.decode("utf-8").strip()
+            if not line:
+                continue
+            event = json.loads(line)
+            if not isinstance(event, dict) or "type" not in event:
+                raise ValueError("flux inattendu")
+            yield event
+
+
+def streamed_explanation(body):
+    """Affiche tout de suite le résumé déterministe, puis le texte du LLM au fil de l'eau.
+
+    Le texte diffusé est provisoire : seule la réponse « final » (validée côté API contre les
+    chiffres Gold, ou remplacée par le résumé déterministe) est conservée. ``None`` si le flux
+    n'est pas disponible (l'appelant bascule alors sur l'appel classique).
+    """
+    try:
+        events = stream_events("assistant/explain-chart/stream", body)
+        first = next(events)
+    except (OSError, ValueError, StopIteration):
+        return None
+    if first["type"] == "final":
+        return {key: value for key, value in first.items() if key != "type"}
+    if first["type"] != "evidence":
+        return None
+    result = {key: value for key, value in first.items() if key not in {"type", "deterministic"}}
+    deterministic_slot = st.empty()
+    deterministic_slot.markdown(first["deterministic"])
+    final = {}
+
+    def deltas():
+        for event in events:
+            if event["type"] == "delta":
+                yield event["text"]
+            elif event["type"] in {"final", "error"}:
+                final.update(event)
+                return
+
+    draft_slot = st.empty()
+    try:
+        with draft_slot.container():
+            st.caption("Rédaction en cours · les chiffres seront vérifiés à la fin.")
+            st.write_stream(deltas())
+    except (OSError, ValueError):
+        final.clear()
+    draft_slot.empty()
+    deterministic_slot.empty()
+    if final.get("type") != "final":
+        return {**result, "answer": first["deterministic"], "provider": "deterministic_fallback",
+                "warnings": result.get("warnings", []) + ["LLM indisponible : résumé déterministe affiché."]}
+    return {**result, **{key: value for key, value in final.items() if key != "type"}}
+
+
 def entities(dimension):
     return {row["code"]: row["label"] for row in api("regions" if dimension == "region" else "activity-sectors")}
 
@@ -121,8 +180,10 @@ def explain_chart_panel(key, title, series, start=None, end=None, mode="series")
     focus = focus_slot.selectbox("Angle", list(FOCUS_LABELS), format_func=FOCUS_LABELS.get,
                                  key=f"{state_key}-focus")
     if button_slot.button("Expliquer ce graphe", key=f"{state_key}-button", type="primary", width="stretch"):
-        with st.spinner("Lecture des séries et rédaction de l’explication…"):
-            result = safe_api("assistant/explain-chart", body={**request, "focus": focus}, timeout=60)
+        result = streamed_explanation({**request, "focus": focus})
+        if result is None:
+            with st.spinner("Lecture des séries et rédaction de l’explication…"):
+                result = safe_api("assistant/explain-chart", body={**request, "focus": focus}, timeout=60)
         if result is None:
             st.warning("L’explication est indisponible pour le moment (API ou LLM injoignable).")
             return
@@ -161,7 +222,8 @@ def explain_chart_panel(key, title, series, start=None, end=None, mode="series")
     if result.get("provider") in {"deterministic", "deterministic_fallback"}:
         st.caption("Résumé déterministe · le LLM n’a pas rédigé ce texte.")
     else:
-        st.caption(f"Rédigé par {result.get('provider')} · {result.get('model', '')} · chiffres vérifiés contre Gold.")
+        st.caption(f"Rédigé par {result.get('provider')} · {result.get('model', '')} · chiffres vérifiés contre Gold"
+                   + (" · réponse déjà vérifiée, servie depuis le cache." if result.get("cached") else "."))
 
 
 def projection_margin(results):

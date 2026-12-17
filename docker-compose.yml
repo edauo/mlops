@@ -49,6 +49,8 @@ services:
       MEI_LLM_BASE_URL: ${MEI_LLM_BASE_URL:-http://host.docker.internal:11434}
       MEI_LLM_MODEL: ${MEI_LLM_MODEL:-qwen2.5:7b}
       MEI_LLM_API_KEY: ${MEI_LLM_API_KEY:-}
+      MEI_LLM_KEEP_ALIVE: ${MEI_LLM_KEEP_ALIVE:-30m}
+      MEI_LLM_NUM_PREDICT: ${MEI_LLM_NUM_PREDICT:-300}
       MEI_RAG_INDEX_PATH: outputs/rag/index.joblib
     volumes:
       - ./data:/opt/mei/data:ro
@@ -95,6 +97,36 @@ services:
       timeout: 5s
       retries: 5
 
+  # LLM local (profil « ollama ») : docker compose --profile ollama up -d
+  # puis MEI_LLM_BASE_URL=http://ollama:11434 dans .env pour que le backend l'utilise.
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["ollama"]
+    environment:
+      OLLAMA_KEEP_ALIVE: ${MEI_LLM_KEEP_ALIVE:-30m}
+      OLLAMA_NUM_PARALLEL: "2"
+    volumes:
+      - ollama:/root/.ollama
+    ports:
+      - "127.0.0.1:${MEI_OLLAMA_PORT:-11434}:11434"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  # Télécharge le modèle configuré une fois (idempotent).
+  ollama-pull:
+    image: ollama/ollama:latest
+    profiles: ["ollama"]
+    entrypoint: ["ollama", "pull", "${MEI_LLM_MODEL:-qwen2.5:3b}"]
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    depends_on:
+      ollama:
+        condition: service_healthy
+
   pipeline:
     build: .
     profiles: ["pipeline"]
@@ -118,3 +150,4 @@ services:
 
 volumes:
   pgdata:
+  ollama:

@@ -23,6 +23,9 @@ class Settings(BaseSettings):
     llm_provider: Literal["ollama", "openai_compatible"] = "ollama"
     llm_base_url: str = "http://127.0.0.1:11434"
     llm_model: str = "qwen2.5:7b"
+    # Ollama garde le modèle chargé entre deux requêtes ; réponses bornées pour rester rapides.
+    llm_keep_alive: str = "30m"
+    llm_num_predict: int = Field(default=300, ge=32, le=4096)
     llm_api_key: SecretStr = Field(
         default=SecretStr(""),
         validation_alias=AliasChoices("MEI_LLM_API_KEY", "NVIDIA_API_KEY"),

@@ -7,9 +7,13 @@ statistics are computed here, and the LLM only writes prose that the evidence va
 from __future__ import annotations
 
 import asyncio
+import hashlib
 import json
 import math
 import re
+import time
+from collections import OrderedDict
+from collections.abc import AsyncIterator
 from datetime import date
 from decimal import ROUND_HALF_UP, Decimal, InvalidOperation, localcontext
 from typing import Annotated, Literal
@@ -17,11 +21,12 @@ from urllib.parse import urlparse
 
 import asyncpg
 from fastapi import APIRouter, HTTPException, Request
+from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field, model_validator
 
 from app.assistant.evidence_validator import _numeric_values, numeric_claims_supported
 from app.assistant.gold_access import ALLOWED_HOSTS
-from app.assistant.llm import LLMUnavailable, generate
+from app.assistant.llm import LLMUnavailable, generate, stream_generate
 from app.config import Settings
 
 router = APIRouter(prefix="/api/assistant", tags=["Assistant économique"])
@@ -505,27 +510,170 @@ def collect_sources(raw_series: list[list[dict]], body: ExplainChartRequest) -> 
     return list(found.values())
 
 
+# --------------------------------------------------------------------------- cache
+
+CACHE_TTL_SECONDS = 24 * 3600
+CACHE_MAX_ENTRIES = 256
+LLM_TIMEOUT_SECONDS = 40
+_cache: OrderedDict[str, tuple[float, dict]] = OrderedDict()
+
+
+def gold_version(raw_series: list[list[dict]]) -> str:
+    """Empreinte des valeurs Gold lues : toute republication change la clé du cache."""
+    digest = hashlib.sha256()
+    for rows in raw_series:
+        for row in rows:
+            digest.update(f"{_iso(row.get('starts_on'))}|{row.get('value')}|{row.get('sha256') or ''}\n".encode())
+        digest.update(b"--\n")
+    return digest.hexdigest()[:16]
+
+
+def cache_key(body: ExplainChartRequest, raw_series: list[list[dict]], settings: Settings) -> str:
+    """Clé = hash(graphique, période, angle, version Gold, modèle) : une explication validée est réutilisée."""
+    identity = {"chart": body.model_dump(mode="json", exclude={"focus", "start", "end"}),
+                "period": [str(body.start), str(body.end)], "focus": body.focus,
+                "gold_version": gold_version(raw_series),
+                "llm": [settings.llm_provider, settings.llm_model], "prompt": hashlib.sha256(SYSTEM_PROMPT.encode()).hexdigest()[:8]}
+    return hashlib.sha256(json.dumps(identity, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+
+
+def cache_get(key: str) -> dict | None:
+    entry = _cache.get(key)
+    if entry is None:
+        return None
+    stored_at, value = entry
+    if time.monotonic() - stored_at > CACHE_TTL_SECONDS:
+        _cache.pop(key, None)
+        return None
+    _cache.move_to_end(key)
+    return value
+
+
+def cache_put(key: str, value: dict) -> None:
+    """Seuls les textes LLM validés sont gardés : un repli déterministe sera retenté plus tard."""
+    _cache[key] = (time.monotonic(), value)
+    _cache.move_to_end(key)
+    while len(_cache) > CACHE_MAX_ENTRIES:
+        _cache.popitem(last=False)
+
+
+HEADINGS = ("en bref", "ce qui ressort", "à ne pas conclure")
+
+
+def strip_heading_echo(text: str) -> str:
+    """Retire une première ligne qui se contente de recopier la liste des rubriques demandées."""
+    first, _, rest = text.partition("\n")
+    parts = [re.sub(r"[^\w\s]", "", part).strip().lower() for part in first.split(",")]
+    if len(parts) >= 2 and all(part in HEADINGS for part in parts):
+        return rest.strip()
+    return text
+
+
+def complete_sentences(text: str) -> str:
+    """Coupe une réponse tronquée (limite num_predict) après sa dernière phrase complète."""
+    text = strip_heading_echo(text.strip())
+    if not text or text[-1] in ".!?»*)":
+        return text
+    cut = max(text.rfind(". "), text.rfind(".\n"), text.rfind("! "), text.rfind("? "))
+    return text[:cut + 1].strip() if cut > len(text) // 3 else text
+
+
+def _jsonable(value):
+    return json.loads(json.dumps(value, default=str))
+
+
+def _payload(evidence: dict, warnings: list[str], text: str, provider: str, settings: Settings,
+             sources: list[dict], cached: bool = False) -> dict:
+    return {"answer": text, "provider": provider, "model": settings.llm_model,
+            "stats": _jsonable(evidence["series_stats"]), "pairs": _jsonable(evidence["pairs"]),
+            "snapshot": _jsonable(evidence["snapshot"]), "sources": sources, "warnings": warnings,
+            "cached": cached}
+
+
 async def explain(body: ExplainChartRequest, settings: Settings, raw_series: list[list[dict]]) -> dict:
     evidence, warnings = build_evidence(body, raw_series)
     if not any(stats.get("first") for stats in evidence["series_stats"]):
         return {"answer": "Aucune observation exploitable pour ce graphique.", "provider": "deterministic",
                 "model": settings.llm_model, "stats": evidence["series_stats"], "pairs": evidence["pairs"],
                 "sources": [], "warnings": warnings}
+    sources = collect_sources(raw_series, body)
+    key = cache_key(body, raw_series, settings)
+    cached = cache_get(key)
+    if cached:
+        return _payload(evidence, warnings, cached["answer"], cached["provider"], settings, sources, cached=True)
     provider = settings.llm_provider
+    validated = False
     try:
         text = await asyncio.wait_for(
-            asyncio.to_thread(generate, SYSTEM_PROMPT, llm_payload(evidence), settings, 40), timeout=41)
-        if not chart_claims_supported(text, evidence):
+            asyncio.to_thread(generate, SYSTEM_PROMPT, llm_payload(evidence), settings, LLM_TIMEOUT_SECONDS),
+            timeout=LLM_TIMEOUT_SECONDS + 1)
+        text = complete_sentences(text)
+        validated = chart_claims_supported(text, evidence)
+        if not validated:
             warnings = warnings + ["Un chiffre généré n'était pas dans les données : résumé déterministe affiché."]
             text, provider = deterministic_explanation(evidence), "deterministic_fallback"
     except (LLMUnavailable, asyncio.TimeoutError):
         warnings = warnings + ["LLM indisponible : résumé déterministe affiché."]
         text, provider = deterministic_explanation(evidence), "deterministic_fallback"
-    return {"answer": text, "provider": provider, "model": settings.llm_model,
-            "stats": json.loads(json.dumps(evidence["series_stats"], default=str)),
-            "pairs": json.loads(json.dumps(evidence["pairs"], default=str)),
-            "snapshot": json.loads(json.dumps(evidence["snapshot"], default=str)),
-            "sources": collect_sources(raw_series, body), "warnings": warnings}
+    if validated:
+        cache_put(key, {"answer": text, "provider": provider})
+    return _payload(evidence, warnings, text, provider, settings, sources)
+
+
+def _event(kind: str, **fields) -> bytes:
+    return (json.dumps({"type": kind, **fields}, ensure_ascii=False, default=str) + "\n").encode("utf-8")
+
+
+async def explain_stream(body: ExplainChartRequest, settings: Settings,
+                         raw_series: list[list[dict]]) -> AsyncIterator[bytes]:
+    """Flux NDJSON : « evidence » (résumé déterministe immédiat), « delta » (texte LLM), « final ».
+
+    Le texte LLM est validé en entier à la fin, exactement comme sans flux ; s'il cite un chiffre
+    absent des données (ou si le flux échoue), « final » porte le résumé déterministe.
+    """
+    evidence, warnings = build_evidence(body, raw_series)
+    if not any(stats.get("first") for stats in evidence["series_stats"]):
+        yield _event("final", answer="Aucune observation exploitable pour ce graphique.", provider="deterministic",
+                     model=settings.llm_model, validated=False, cached=False, warnings=warnings,
+                     stats=_jsonable(evidence["series_stats"]), pairs=[], snapshot=None, sources=[])
+        return
+    deterministic = deterministic_explanation(evidence)
+    sources = collect_sources(raw_series, body)
+    key = cache_key(body, raw_series, settings)
+    yield _event("evidence", deterministic=deterministic, cache_key=key,
+                 **{k: v for k, v in _payload(evidence, warnings, deterministic, "deterministic", settings,
+                                              sources).items() if k not in {"answer", "provider", "cached"}})
+    cached = cache_get(key)
+    if cached:
+        yield _event("final", answer=cached["answer"], provider=cached["provider"], model=settings.llm_model,
+                     validated=True, cached=True, warnings=warnings)
+        return
+    parts: list[str] = []
+    iterator = stream_generate(SYSTEM_PROMPT, llm_payload(evidence), settings, LLM_TIMEOUT_SECONDS)
+    deadline = time.monotonic() + LLM_TIMEOUT_SECONDS + 1
+    failure = None
+    try:
+        while True:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise asyncio.TimeoutError
+            chunk = await asyncio.wait_for(asyncio.to_thread(next, iterator, None), timeout=remaining)
+            if chunk is None:
+                break
+            parts.append(chunk)
+            yield _event("delta", text=chunk)
+    except (LLMUnavailable, asyncio.TimeoutError):
+        failure = "LLM indisponible : résumé déterministe affiché."
+    text = complete_sentences("".join(parts))
+    if failure is None and not chart_claims_supported(text, evidence):
+        failure = "Un chiffre généré n'était pas dans les données : résumé déterministe affiché."
+    if failure:
+        yield _event("final", answer=deterministic, provider="deterministic_fallback", model=settings.llm_model,
+                     validated=False, cached=False, warnings=warnings + [failure])
+        return
+    cache_put(key, {"answer": text, "provider": settings.llm_provider})
+    yield _event("final", answer=text, provider=settings.llm_provider, model=settings.llm_model,
+                 validated=True, cached=False, warnings=warnings)
 
 
 @router.post("/explain-chart")
@@ -538,3 +686,20 @@ async def explain_chart(body: ExplainChartRequest, request: Request):
         raise
     except Exception as error:  # never leak prompts, SQL or secrets
         raise HTTPException(503, f"Explication momentanément indisponible ({type(error).__name__}).") from error
+
+
+@router.post("/explain-chart/stream")
+async def explain_chart_stream(body: ExplainChartRequest, request: Request):
+    """Même explication que /explain-chart, mais diffusée au fil de l'eau (NDJSON)."""
+    settings: Settings = request.app.state.settings
+    raw_series = await fetch_series(settings, body)
+
+    async def events():
+        try:
+            async for chunk in explain_stream(body, settings, raw_series):
+                yield chunk
+        except Exception as error:  # never leak prompts, SQL or secrets
+            yield _event("error", message=f"Explication momentanément indisponible ({type(error).__name__}).")
+
+    return StreamingResponse(events(), media_type="application/x-ndjson",
+                             headers={"Cache-Control": "no-store", "X-Accel-Buffering": "no"})

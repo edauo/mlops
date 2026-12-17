@@ -74,6 +74,7 @@ def test_validator_accepts_evidence_numbers_and_rejects_invented_ones():
 def run_explain(generated):
     settings = Settings(_env_file=None, llm_provider="openai_compatible", llm_model="test-model")
     chart_explainer.generate = lambda *args, **kwargs: generated
+    chart_explainer._cache.clear()
     return asyncio.run(explain(body(), settings, [rows([10, 11, 12.5, 12, 13]), rows([4, 4.5, 5, 5.2, 5.9])]))
 
 
