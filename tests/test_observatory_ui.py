@@ -37,7 +37,7 @@ def test_synthetic_comparator_direction_and_weight(monkeypatch):
 
     monkeypatch.setattr("urllib.request.urlopen", fake_urlopen)
     ui = AppTest.from_file(Path(__file__).resolve().parents[1] / "frontend/home.py").run()
-    ui.sidebar.radio[0].set_value("Comparateur").run()
+    ui.switch_page("views/comparateur.py").run()
     ui.selectbox(key="direction-b").set_value("min").run()
     assert not ui.exception
     assert list(ui.dataframe[1].value["Rang"]) == [1, 1]

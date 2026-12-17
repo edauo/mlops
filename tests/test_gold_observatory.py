@@ -103,7 +103,7 @@ def test_observatory_page_lists_all_gold_domains_and_renders(monkeypatch):
 
     monkeypatch.setattr("urllib.request.urlopen", fake_urlopen)
     ui = AppTest.from_file(Path(__file__).resolve().parents[1] / "frontend/home.py", default_timeout=20).run()
-    ui.sidebar.radio[0].set_value("Observatoire").run()
+    ui.switch_page("views/observatoire.py").run()
     assert not ui.exception
     domain_box = ui.selectbox(key="observatory-domain")
     assert len(domain_box.options) == 20

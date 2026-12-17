@@ -9,6 +9,7 @@ import pandas as pd
 import streamlit as st
 
 from app.config import Settings
+from frontend.design import tokens as t
 
 ROOT = Path(__file__).resolve().parents[1]
 AUDIT = ROOT / "docs" / "jalon_02_audit_donnees"
@@ -43,7 +44,7 @@ def observatory() -> None:
         default=["Grand Casablanca-Settat", "Rabat-Salé-Kénitra"],
     )
     data = regions[regions["Région"].isin(selection)] if selection else regions
-    chart = alt.Chart(data).mark_bar(cornerRadiusEnd=5, color="#087b70").encode(
+    chart = alt.Chart(data).mark_bar(cornerRadiusEnd=5, color=t.ACCENT).encode(
         x=alt.X("Déclarants:Q", title="Nombre d’entreprises déclarantes"),
         y=alt.Y("Région:N", sort="-x", title=None),
         tooltip=["Région", alt.Tooltip("Déclarants:Q", format=",d")],

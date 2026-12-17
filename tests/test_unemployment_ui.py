@@ -31,7 +31,7 @@ def test_unemployment_page_shows_forecast_and_leaderboard(monkeypatch):
 
     monkeypatch.setattr("urllib.request.urlopen", fake_urlopen)
     ui = AppTest.from_file(Path(__file__).resolve().parents[1] / "frontend/home.py", default_timeout=20).run()
-    ui.sidebar.radio[0].set_value("Chômage & prévision").run()
+    ui.switch_page("views/chomage.py").run()
     assert not ui.exception
     assert any("Chômage & prévision" in item.value for item in ui.header)
     assert "ml/chomage/predict" in calls

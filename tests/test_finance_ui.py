@@ -36,7 +36,7 @@ def test_financial_simulator_streamlit_journey(monkeypatch):
 
     monkeypatch.setattr("urllib.request.urlopen", fake_urlopen)
     ui = AppTest.from_file(Path(__file__).resolve().parents[1] / "frontend/home.py", default_timeout=20).run()
-    ui.sidebar.radio[0].set_value("Simulateur financier").run()
+    ui.switch_page("views/simulateur.py").run()
     assert not ui.exception
     assert any("Simulateur financier" in item.value for item in ui.header)
     assert len(ui.dataframe) >= 2

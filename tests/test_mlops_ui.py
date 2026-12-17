@@ -23,11 +23,13 @@ def test_ml_page_shows_no_model_without_prediction(monkeypatch):
         return io.BytesIO(json.dumps(payload).encode())
 
     monkeypatch.setattr("urllib.request.urlopen", fake_urlopen)
-    ui = AppTest.from_file(Path(__file__).resolve().parents[1] / "frontend/home.py")
-    ui.query_params["page"] = "interne-modeles"
-    ui.run()
+    ui = AppTest.from_file(Path(__file__).resolve().parents[1] / "frontend/home.py").run()
+    ui.switch_page("views/interne_modeles.py").run()
     assert not ui.exception
     assert any("Suivi technique des modèles" in item.value for item in ui.header)
-    assert "Modèles & MLOps" not in ui.sidebar.radio[0].options
+    # La route existe mais reste cachée de la navigation utilisateur.
+    home = (Path(__file__).resolve().parents[1] / "frontend/home.py").read_text(encoding="utf-8")
+    assert 'st.Page("views/interne_modeles.py", title="Suivi technique des modèles", visibility="hidden")' in home
+    assert "MLOps" not in home
     assert any("Aucune prévision n'est publiée" in item.value for item in ui.warning)
     assert any(item.label == "Observations auditées" and item.value == "22" for item in ui.metric)
