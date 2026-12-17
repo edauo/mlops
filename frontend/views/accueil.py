@@ -1,58 +1,46 @@
-"""Page d'accueil."""
+"""Page d'accueil : entrer par son profil (« Je suis… ») ou par un secteur."""
 
-import altair as alt
-import pandas as pd
 import streamlit as st
 
-from frontend.core import format_number, projection_margin, safe_api
-from frontend.design import tokens as t
-from frontend.design.components import kpi_card, page_header, panel_title
+from frontend.core import safe_api
+from frontend.design.components import page_header, panel_title, sector_tile
+
+TILES_PER_ROW = 3
 
 
-def overview_page():
-    page_header("Explorer", "Vue d’ensemble",
-                "Plateforme d’intelligence économique sur le Maroc : données officielles data.gov.ma, prévision du chômage et assistant documentaire.")
-    with st.spinner("Lecture du catalogue…"):
-        catalog = safe_api("indicators") or []
-    domains = pd.DataFrame((safe_api("gold/domains") or {}).get("items") or [])
-    benchmark = safe_api("ml/chomage/benchmark")
-    results = (benchmark or {}).get("results") or []
-
-    k1, k2, k3, k4 = st.columns(4)
-    kpi_card(k1, "Observations Gold", format_number(domains["observations"].sum()) if "observations" in domains else "—",
-             "Couche Gold · data.gov.ma")
-    kpi_card(k2, "Domaines Gold", len(domains) if not domains.empty else "—", "Domaines publiés en Gold")
-    kpi_card(k3, "Indicateurs Observatoire", len({row["code"] for row in catalog}) if catalog else "—",
-             "Ventilés par région ou secteur")
-    margin = projection_margin(results)
-    kpi_card(k4, "Projection du chômage",
-             f"± {format_number(round(margin, 2))} pt" if margin is not None else "—",
-             "Marge d’erreur habituelle" if margin is not None else "Projection indisponible")
-
-    shortcuts = [
-        ("views/chomage.py", "Chômage & prévision", "Taux HCP et projection du trimestre suivant, avec sa marge d’erreur."),
-        ("views/observatoire.py", "Observatoire", "Indicateurs par région et par secteur, avec leurs sources."),
-        ("views/assistant.py", "Assistant IA", "Questions en langage naturel, réponses sourcées."),
-    ]
-    for column, (path, target, text) in zip(st.columns(3, gap="medium"), shortcuts, strict=True):
-        with column:
-            with st.container(border=True):
-                panel_title(target)
-                st.caption(text)
-                st.page_link(path, label="Ouvrir")
-
-    if not domains.empty and {"domain", "observations"} <= set(domains.columns):
-        with st.container(border=True):
-            panel_title("Couverture des données Gold par domaine")
-            chart = alt.Chart(domains).mark_bar(color=t.ACCENT, cornerRadiusEnd=3).encode(
-                x=alt.X("observations:Q", title="Observations", axis=alt.Axis(format="~s", tickCount=6)),
-                y=alt.Y("domain:N", sort="-x", title=None),
-                tooltip=list(domains.columns),
-            ).properties(height=max(200, 26 * len(domains)))
-            st.altair_chart(chart, width="stretch")
-            with st.expander("Tableau des domaines"):
-                st.dataframe(domains, hide_index=True, width="stretch")
-    st.caption("Données historiques issues des ressources publiées sur data.gov.ma.")
+def profile_entry() -> None:
+    profiles = (safe_api("journey/profiles") or {}).get("items") or []
+    if not profiles:
+        return
+    with st.container(border=True):
+        panel_title("Je suis…")
+        st.caption("Un parcours guidé en cinq étapes, avec les chiffres qui comptent pour votre situation.")
+        for column, profile in zip(st.columns(len(profiles)), profiles, strict=True):
+            if column.button(profile["label"], key=f"home-profile-{profile['id']}", width="stretch"):
+                st.session_state["journey-profile"] = profile["id"]
+                st.switch_page("views/parcours.py")
 
 
-overview_page()
+def sector_grid() -> None:
+    catalogue = safe_api("sectors")
+    st.subheader("Explorer par secteur", anchor=False)
+    if not catalogue or not catalogue.get("items"):
+        st.info("Le catalogue des secteurs est indisponible pour le moment (service de données injoignable).")
+        return
+    items = catalogue["items"]
+    ready = sum(item["status"] == "disponible" for item in items)
+    st.caption(f"{ready} secteurs sur {len(items)} disposent de données certifiées. "
+               "Les autres sont en préparation : aucun chiffre n'y est affiché.")
+    for start in range(0, len(items), TILES_PER_ROW):
+        row = items[start:start + TILES_PER_ROW]
+        for column, sector in zip(st.columns(TILES_PER_ROW, gap="medium"), row, strict=False):
+            with column:
+                if sector_tile(sector, key=f"home-sector-{sector['id']}"):
+                    st.session_state["sector_id"] = sector["id"]
+                    st.switch_page("views/secteur.py")
+
+
+page_header("Beyond Numbers", "L'économie marocaine, lisible en un coup d'œil",
+            "Données officielles certifiées (data.gov.ma), graphiques expliqués et chiffres toujours sourcés.")
+profile_entry()
+sector_grid()

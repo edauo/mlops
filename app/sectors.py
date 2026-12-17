@@ -168,7 +168,7 @@ def build_kpi(spec: SeriesSpec, rows: list[dict]) -> dict:
            "source": _source(rows, spec.source), "warnings": warnings,
            "query": {"domain": spec.domain, "indicator": spec.indicator, **spec.filters}}
     if not points:
-        kpi.update(latest=None, change=None, yoy=None, trend=None)
+        kpi.update(latest=None, change=None, yoy=None, trend=None, smoothed=[])
         return kpi
     last = points[-1]
     kpi.update(
@@ -184,6 +184,8 @@ def build_kpi(spec: SeriesSpec, rows: list[dict]) -> dict:
             kpi[key]["from_label"] = _period(kpi[key]["from_period"], frequency)
     if kpi["trend"]:
         kpi["trend"]["display"] = format_change(kpi["trend"])
+    per_year = derived.PERIODS_PER_YEAR.get(frequency or "", 1)
+    kpi["smoothed"] = (derived.moving_average(points, per_year, frequency) if per_year > 1 else [])
     return kpi
 
 

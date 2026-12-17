@@ -133,7 +133,7 @@ def test_unemployment_page_sends_series_identity_to_explainer(monkeypatch):
 
     monkeypatch.setattr("urllib.request.urlopen", fake_urlopen)
     ui = AppTest.from_file(Path(__file__).resolve().parents[1] / "frontend/home.py", default_timeout=20).run()
-    ui.switch_page("views/chomage.py").run()
+    ui.switch_page("views/chomage_detail.py").run()
     ui.multiselect(key="unemployment-filter-category").set_value(["Urbain", "Rural"]).run()
     ui.button(key="explain-chart-unemployment-button").click().run()
     assert not ui.exception
@@ -154,7 +154,7 @@ def test_unemployment_page_hides_empty_sections(monkeypatch):
 
     monkeypatch.setattr("urllib.request.urlopen", fake_urlopen)
     ui = AppTest.from_file(Path(__file__).resolve().parents[1] / "frontend/home.py", default_timeout=20).run()
-    ui.switch_page("views/chomage.py").run()
+    ui.switch_page("views/chomage_detail.py").run()
     assert not ui.exception
     page_html = " ".join(item.value for item in ui.markdown)
     assert "Classement des modèles" not in page_html

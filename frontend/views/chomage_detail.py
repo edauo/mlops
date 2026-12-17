@@ -35,7 +35,7 @@ def fetch_gold_observations(indicator):
 
 
 def unemployment_page():
-    page_header("Prévoir", "Chômage & prévision",
+    page_header("Emploi & chômage", "Les taux de chômage en détail",
                 "Séries officielles du HCP (data.gov.ma) et projection du trimestre suivant, avec sa marge d’erreur habituelle.")
 
     items = api("gold/indicators", {"domain": "HCP_Chomage", "limit": 500})["items"]
@@ -180,7 +180,7 @@ def unemployment_page():
         if forecast:
             forecast_period = pd.to_datetime(forecast["forecast_quarter"])
             kpi_card(k2, "Prévision T+1", f"{format_number(forecast['forecast_rate_pct'])} %",
-                     f"{quarter_label(forecast_period)} · baseline naïve", accent=True)
+                     f"{quarter_label(forecast_period)} · reconduction du dernier taux", accent=True)
         margin = projection_margin(results)
         if margin is not None:
             kpi_card(k3, "Marge d’erreur habituelle", f"± {format_number(round(margin, 2))} pt",

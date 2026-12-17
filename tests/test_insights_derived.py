@@ -44,8 +44,8 @@ def test_moving_average_skips_windows_with_gaps():
                                                   {"period": "2021-01-01", "value": 3.5},
                                                   {"period": "2021-04-01", "value": 4.5}]
     with_gap = points[:2] + points[3:]
-    assert derived.moving_average(with_gap, 4) == [{"period": "2021-04-01", "value": 4.75}][:0] or \
-        all(item["period"] != "2021-01-01" for item in derived.moving_average(with_gap, 4))
+    assert derived.moving_average(with_gap, 4) == []
+    assert derived.moving_average(points[3:], 4) == []  # moins de 4 points
 
 
 def test_share_of_total_needs_a_published_total():
