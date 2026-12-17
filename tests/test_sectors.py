@@ -173,3 +173,18 @@ def test_overview_route_is_cached(monkeypatch):
 def test_legacy_activity_sector_list_moved():
     paths = create_app(probe=lambda _: asyncio.sleep(0)).openapi()["paths"]
     assert "/api/activity-sectors" in paths and "/api/sectors" in paths
+
+
+def test_kpis_carry_underlying_trend_and_anomalies():
+    pytest.importorskip("statsmodels")
+    series, cuts = emploi_data()
+    values = [12.0 + 0.02 * i + (0.4, -0.1, -0.3, 0.0)[i % 4] for i in range(32)]
+    values[-2] += 3.0
+    series["chomage_national"] = quarterly([round(v, 1) for v in values], start_year=2018)
+    overview = sectors.build_overview(catalogue().sector("emploi"), catalogue(), series, cuts)
+    kpi = overview["kpis"][0]
+    assert kpi["underlying"]["method"] == "stl" and kpi["underlying"]["display"].endswith("pt")
+    assert kpi["anomalies"][-1]["label"] == "T3 2025" and kpi["anomalies"][-1]["side"] == "au-dessus"
+    assert kpi["anomalies"][-1]["display"] == "15,3%"
+    atypical = [i for i in overview["insights"] if i["text"].startswith("Point atypique")]
+    assert atypical and "T3 2025" in atypical[0]["text"] and atypical[0]["source"]["url"] == URL

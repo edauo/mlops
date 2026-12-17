@@ -9,6 +9,7 @@ from fastapi import APIRouter, HTTPException, Query, Request
 from pydantic import BaseModel, Field, model_validator
 
 from app.config import Settings
+from app.insights.metadata import indicator_metadata, semantic_overrides
 
 router = APIRouter(prefix="/api/gold", tags=["Gold data"])
 Code = Annotated[str, Field(min_length=1, max_length=256)]
@@ -49,7 +50,9 @@ async def indicators(request: Request,
             GROUP BY indicator_key, indicator, domain, measure_type, aggregation, unit, frequency,
               geography_scheme, sector_scheme, category_dimension
             ORDER BY domain, indicator, indicator_key LIMIT $2 OFFSET $3""", domain, limit, offset)
-    return {"items": [dict(row) for row in rows], "limit": limit, "offset": offset}
+    overrides = semantic_overrides()
+    items = [{**dict(row), **indicator_metadata(dict(row), overrides)} for row in rows]
+    return {"items": items, "limit": limit, "offset": offset}
 
 
 def filters(domain, indicator, geography, sector, category, start, end):

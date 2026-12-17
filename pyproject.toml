@@ -19,7 +19,7 @@ dependencies = [
 dev = ["httpx==0.28.1", "pytest==9.1.1", "ruff>=0.14,<1"]
 mlops = ["dvc==3.67.1", "mlflow==3.16.1", "prefect==3.9.0"]
 pipeline = ["openpyxl==3.1.5", "xlrd==2.0.2", "prefect==3.9.0"]
-assistant = ["joblib==1.6.0", "scikit-learn==1.9.1"]
+assistant = ["joblib==1.6.0", "scikit-learn==1.9.1", "statsmodels==0.15.0"]
 
 [tool.setuptools.packages.find]
 include = ["app*"]

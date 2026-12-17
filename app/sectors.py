@@ -18,7 +18,7 @@ from fastapi import APIRouter, HTTPException, Path, Request
 
 from app.assistant.chart_explainer import SERIES_SQL, _fr, _when, clean_series
 from app.config import Settings
-from app.insights import derived
+from app.insights import decomposition, derived
 from app.semantic import Catalogue, CutSpec, SectorSpec, SeriesSpec, catalogue
 
 router = APIRouter(prefix="/api/sectors", tags=["Secteurs"])
@@ -168,7 +168,8 @@ def build_kpi(spec: SeriesSpec, rows: list[dict]) -> dict:
            "source": _source(rows, spec.source), "warnings": warnings,
            "query": {"domain": spec.domain, "indicator": spec.indicator, **spec.filters}}
     if not points:
-        kpi.update(latest=None, change=None, yoy=None, trend=None, smoothed=[])
+        kpi.update(latest=None, change=None, yoy=None, trend=None, smoothed=[], underlying=None,
+                   anomalies=[])
         return kpi
     last = points[-1]
     kpi.update(
@@ -186,6 +187,19 @@ def build_kpi(spec: SeriesSpec, rows: list[dict]) -> dict:
         kpi["trend"]["display"] = format_change(kpi["trend"])
     per_year = derived.PERIODS_PER_YEAR.get(frequency or "", 1)
     kpi["smoothed"] = (derived.moving_average(points, per_year, frequency) if per_year > 1 else [])
+    kpi["underlying"] = decomposition.underlying_trend(points, frequency)
+    if kpi["underlying"]:
+        under = kpi["underlying"]
+        under["from_label"] = _period(under["from_period"], frequency)
+        under["label"] = _period(under["period"], frequency)
+        moved = derived.difference(under["from_trend"], under["trend"], spec.type)
+        under["display"] = (format_change({"value": moved, "unit": derived.change_unit(spec.type)})
+                            if moved is not None else None)
+    kpi["anomalies"] = [
+        {**item, "label": _period(item["period"], frequency),
+         "display": _with_unit(format_value(item["value"], spec.type), unit),
+         "expected_display": _with_unit(format_value(item["expected"], spec.type), unit)}
+        for item in decomposition.anomalies(points, frequency)]
     return kpi
 
 
@@ -264,6 +278,14 @@ def _headline_insights(headline: dict) -> list[dict]:
                   f"({trend['display']} sur {trend['points']} périodes, ajustement linéaire)."}
     if second:
         found.append({**second, "source": source, "period": period})
+    recent = [item for item in headline.get("anomalies") or []
+              if points and len(points) - 1 - next(i for i, p in enumerate(points) if p["period"] == item["period"]) < per_year]
+    if recent:
+        item = recent[-1]
+        found.append({"figure": item["display"], "source": source, "period": item["period"],
+                      "text": f"Point atypique en {item['label']} : {item['display']}, {item['side']} des "
+                              f"{item['expected_display']} attendus d'après la tendance et la saisonnalité "
+                              "(écart inhabituel au regard de l'historique)."})
     return found
 
 

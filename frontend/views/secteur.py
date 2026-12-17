@@ -82,7 +82,24 @@ def evolution_chart(kpi: dict) -> None:
                  alt.Tooltip("value:Q", title=unit, format=",.2f")],
     )
     layers.append(base.mark_line(strokeWidth=2))
+    unusual = pd.DataFrame(kpi.get("anomalies") or [])
+    if not unusual.empty:
+        unusual["period"] = pd.to_datetime(unusual["period"])
+        layers.append(alt.Chart(unusual).mark_point(size=140, filled=False, strokeWidth=2, color=t.INK).encode(
+            x="period:T", y="value:Q",
+            tooltip=[alt.Tooltip("label:N", title="Point atypique"), alt.Tooltip("display:N", title="Publié"),
+                     alt.Tooltip("expected_display:N", title="Attendu (tendance + saison)")]))
     st.altair_chart(alt.layer(*layers).properties(height=320).interactive(), width="stretch")
+    reading = []
+    under = kpi.get("underlying")
+    if under and under.get("display"):
+        reading.append(f"Tendance de fond, hors effets saisonniers ({under['from_label']} → {under['label']}) : "
+                       f"{under['display']}.")
+    if not unusual.empty:
+        reading.append("○ point atypique, nettement à l'écart de la tendance et de la saison : "
+                       + ", ".join(unusual["label"].tolist()) + ".")
+    if reading:
+        st.caption(" ".join(reading))
 
 
 def cut_chart(cut: dict) -> None:

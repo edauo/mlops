@@ -11,7 +11,7 @@ from tests.test_sectors import emploi_data
 HOME = Path(__file__).resolve().parents[1] / "frontend/home.py"
 
 
-def fake_backend(monkeypatch, calls):
+def fake_backend(monkeypatch, calls, tweak=None):
     cat = catalogue()
     available = {"HCP_Chomage", "CNSS"}
     listing = {"items": [sectors.sector_summary(sector, available) for sector in cat.sectors], "gold_checked": True}
@@ -19,6 +19,8 @@ def fake_backend(monkeypatch, calls):
     overview = sectors.build_overview(cat.sector("emploi"), cat, series, cuts)
     overview["sector"] = sectors.sector_summary(cat.sector("emploi"), available)
     overview = json.loads(json.dumps(overview, default=str))
+    if tweak:
+        tweak(overview)
     profiles = {"items": [{"id": "porteur", "label": "Porteur de projet", "pitch": "", "fields": []},
                           {"id": "diplome", "label": "Jeune diplômé", "pitch": "", "fields": []}]}
 
@@ -97,3 +99,23 @@ def test_profile_button_opens_the_journey(monkeypatch):
     ui.button(key="home-profile-diplome").click().run()
     assert ui.session_state["journey-profile"] == "diplome"
     assert "journey/profiles" in calls
+
+
+def test_sector_chart_shows_underlying_trend_and_atypical_points(monkeypatch):
+    def add_anomaly(overview):
+        headline = overview["kpis"][0]
+        point = headline["series"][5]
+        headline["underlying"] = {"method": "stl", "from_label": "T4 2024", "label": "T4 2025", "display": "-0,27 pt",
+                                  "from_period": "2024-10-01", "period": "2025-10-01"}
+        headline["anomalies"] = [{"period": point["period"], "value": point["value"], "label": "T2 2023",
+                                  "display": "13,1%", "expected_display": "12,2%", "side": "au-dessus"}]
+        overview["headline"] = headline
+
+    calls = []
+    fake_backend(monkeypatch, calls, add_anomaly)
+    ui = AppTest.from_file(HOME, default_timeout=20).run()
+    ui.switch_page("views/secteur.py").run()
+    assert not ui.exception
+    text = page_text(ui)
+    assert "Tendance de fond, hors effets saisonniers (T4 2024 → T4 2025) : -0,27 pt." in text
+    assert "point atypique" in text and "T2 2023" in text
