@@ -10,8 +10,10 @@ from fastapi.responses import JSONResponse
 
 from app.config import Settings
 from app.assistant.api import router as assistant_router
+from app.assistant.chart_explainer import router as chart_explainer_router
 from app.finance import router as finance_router
 from app.gold_api import router as gold_router
+from app.journey import router as journey_router
 from app.mlops.api import router as mlops_router
 from app.observatory import router as observatory_router
 
@@ -37,6 +39,8 @@ def create_app(
     application.include_router(finance_router)
     application.include_router(mlops_router)
     application.include_router(assistant_router)
+    application.include_router(chart_explainer_router)
+    application.include_router(journey_router)
 
     @application.middleware("http")
     async def request_observability(request, call_next):

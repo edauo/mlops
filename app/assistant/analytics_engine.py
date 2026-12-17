@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections import defaultdict
+from datetime import date
 from decimal import Decimal
 
 
@@ -13,6 +13,10 @@ class IncompatibleSeries(ValueError):
 def _compatible(rows: list[dict]) -> None:
     if len({str(row.get("unit")) for row in rows}) > 1:
         raise IncompatibleSeries("Les observations n'ont pas la même unité.")
+    frequencies = {row.get("frequency") or row.get("grain") for row in rows
+                   if row.get("frequency") or row.get("grain")}
+    if len(frequencies) > 1:
+        raise IncompatibleSeries("Les observations n'ont pas la même fréquence.")
     if len({row.get("indicator_code") for row in rows}) > 1:
         raise IncompatibleSeries("Les observations ne portent pas sur le même indicateur.")
     if len({row.get("starts_on") for row in rows}) > 1:
@@ -37,13 +41,23 @@ def time_series(rows: list[dict]) -> dict:
         return {"operation": "trend", "items": [], "metrics": None, "reason": "Aucune observation."}
     if len({row.get("unit") for row in ordered}) > 1 or len({row.get("indicator_code") for row in ordered}) > 1:
         raise IncompatibleSeries("La série mélange des indicateurs ou des unités.")
-    if all(row.get("grain") == "year" for row in ordered):
-        years = [row["starts_on"].year if hasattr(row["starts_on"], "year") else int(str(row["starts_on"])[:4])
-                 for row in ordered]
-        gaps = sorted(set(range(years[0], years[-1] + 1)) - set(years))
+    frequencies = {row.get("frequency") for row in ordered if row.get("frequency")}
+    frequency = next(iter(frequencies)) if len(frequencies) == 1 else None
+    if frequency in {"annual", "quarterly", "monthly"}:
+        def ordinal(row: dict) -> int:
+            raw = row["starts_on"]
+            period = raw if isinstance(raw, date) else date.fromisoformat(str(raw)[:10])
+            if frequency == "quarterly":
+                return period.year * 4 + (period.month - 1) // 3
+            if frequency == "monthly":
+                return period.year * 12 + period.month - 1
+            return period.year
+
+        ordinals = [ordinal(row) for row in ordered]
+        gaps = sorted(set(range(ordinals[0], ordinals[-1] + 1)) - set(ordinals))
         if gaps:
             return {"operation": "trend", "items": ordered, "metrics": None,
-                    "reason": f"La série annuelle a des lacunes ({', '.join(map(str, gaps))}); aucune variation n'est calculée."}
+                    "reason": f"La série {frequency} a des lacunes; aucune variation n'est calculée."}
     values = [Decimal(row["value"]) for row in ordered]
     if len(values) < 2:
         return {"operation": "trend", "items": ordered, "metrics": None,
@@ -53,7 +67,11 @@ def time_series(rows: list[dict]) -> dict:
     return {"operation": "trend", "items": ordered,
             "metrics": {"absolute_change": delta, "relative_change_pct": pct,
                         "first_period": ordered[0]["starts_on"], "last_period": ordered[-1]["starts_on"],
-                        "unit": ordered[0].get("unit")}, "reason": None}
+                        "unit": ordered[0].get("unit"), "frequency": frequency,
+                        "absolute_change_unit": ("points de pourcentage"
+                                                  if ordered[0].get("measure_type") == "rate"
+                                                  and ordered[0].get("unit") in {"%", "POURCENTAGE"}
+                                                  else ordered[0].get("unit"))}, "reason": None}
 
 
 def descriptive(rows: list[dict]) -> dict:

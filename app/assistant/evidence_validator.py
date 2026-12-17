@@ -8,6 +8,20 @@ from decimal import Decimal, InvalidOperation
 
 
 NUMBER = re.compile(r"(?<![\w])[-+]?\d+(?:[.,\u202f\u00a0 ]\d+)*(?:[.,]\d+)?(?!\w)")
+ISO_DATE = re.compile(r"\b(?:19|20)\d{2}-\d{2}-\d{2}\b")
+
+
+def _evidence_dates(value, key: str = "") -> set[str]:
+    dates: set[str] = set()
+    if isinstance(value, dict):
+        for child_key, child in value.items():
+            if child_key in {"starts_on", "ends_on", "date", "observation_date"} and child is not None:
+                dates.update(ISO_DATE.findall(str(child)))
+            dates.update(_evidence_dates(child, child_key))
+    elif isinstance(value, list):
+        for child in value:
+            dates.update(_evidence_dates(child, key))
+    return dates
 
 
 def _numeric_values(value, key: str = "") -> set[Decimal]:
@@ -54,7 +68,20 @@ def _numeric_values(value, key: str = "") -> set[Decimal]:
 
 def numeric_claims_supported(answer: str, evidence: dict) -> bool:
     allowed = _numeric_values(evidence)
-    clean_answer = re.sub(r"\[S\d+\]", "", answer, flags=re.IGNORECASE)
+    evidence_dates = _evidence_dates(evidence)
+    answer_dates = ISO_DATE.findall(answer)
+    if any(date not in evidence_dates for date in answer_dates):
+        return False
+    # Keep the year available for period checks, but don't treat a date's
+    # month and day as separate economic claims.
+    clean_answer = ISO_DATE.sub(lambda match: match.group()[:4], answer)
+    clean_answer = re.sub(r"\[S\d+\]", "", clean_answer, flags=re.IGNORECASE)
+    clean_answer = re.sub(r"\b[1-4](?:er|e|eme|ème|ᵉ)?\s+trimestre\b", "trimestre", clean_answer,
+                          flags=re.IGNORECASE)
+    clean_answer = re.sub(r"\btrimestre\s+[1-4]\b", "trimestre", clean_answer,
+                          flags=re.IGNORECASE)
+    clean_answer = re.sub(r"\b(?:row|ligne)\s*\d+\b", "row", clean_answer,
+                          flags=re.IGNORECASE)
     observations = evidence.get("observations", [])
     matches = list(NUMBER.finditer(clean_answer))
     for match in matches:

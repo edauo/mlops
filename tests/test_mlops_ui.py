@@ -24,8 +24,8 @@ def test_ml_page_shows_no_model_without_prediction(monkeypatch):
 
     monkeypatch.setattr("urllib.request.urlopen", fake_urlopen)
     ui = AppTest.from_file(Path(__file__).resolve().parents[1] / "frontend/home.py").run()
-    ui.sidebar.radio[0].set_value("Machine Learning").run()
+    ui.sidebar.radio[0].set_value("Modèles & MLOps").run()
     assert not ui.exception
-    assert any("Machine Learning" in item.value for item in ui.header)
+    assert any("Modèles & MLOps" in item.value for item in ui.header)
     assert any("Aucune prévision n'est publiée" in item.value for item in ui.warning)
     assert any(item.label == "Observations auditées" and item.value == "22" for item in ui.metric)

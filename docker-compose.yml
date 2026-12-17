@@ -48,6 +48,7 @@ services:
       MEI_LLM_PROVIDER: ${MEI_LLM_PROVIDER:-ollama}
       MEI_LLM_BASE_URL: ${MEI_LLM_BASE_URL:-http://host.docker.internal:11434}
       MEI_LLM_MODEL: ${MEI_LLM_MODEL:-qwen2.5:7b}
+      MEI_LLM_API_KEY: ${MEI_LLM_API_KEY:-}
       MEI_RAG_INDEX_PATH: outputs/rag/index.joblib
     volumes:
       - ./data:/opt/mei/data:ro

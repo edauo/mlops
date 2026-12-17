@@ -19,6 +19,7 @@ class QueryPlan:
     period: str | None = None
     region: str | None = None
     sector: str | None = None
+    category: str | None = None
     aggregation: str | None = None
     operation: str = "lookup"
     references: list[str] = field(default_factory=list)
@@ -30,6 +31,20 @@ class QueryPlan:
 
 def parse_period(text: str) -> str | None:
     value = normalize(text)
+    quarter_pattern = re.compile(
+        r"\b(?:(?P<year_first>(?:19|20)\d{2})\s*[-/]?\s*(?:q|t)\s*(?P<q_first>[1-4])"
+        r"|(?:q|t)\s*(?P<q_second>[1-4])\s*(?:de|en)?\s*(?P<year_second>(?:19|20)\d{2})"
+        r"|(?P<q_third>[1-4])(?:er|e|eme)?\s*trimestre\s*(?:de|en)?\s*(?P<year_third>(?:19|20)\d{2}))\b"
+    )
+    quarters = []
+    for match in quarter_pattern.finditer(value):
+        year = match.group("year_first") or match.group("year_second") or match.group("year_third")
+        quarter = match.group("q_first") or match.group("q_second") or match.group("q_third")
+        quarters.append(f"{year}-Q{quarter}")
+    if len(quarters) >= 2:
+        return f"{quarters[0]}/{quarters[1]}"
+    if quarters:
+        return quarters[0]
     span = re.search(r"\b(?:de|entre)\s+((?:19|20)\d{2})\s+(?:a|et|jusqu'a)\s+((?:19|20)\d{2})\b", value)
     if span:
         return f"{span.group(1)}-{span.group(2)}"

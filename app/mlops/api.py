@@ -5,12 +5,13 @@ from datetime import date
 from pathlib import Path
 from typing import Literal
 
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field, field_validator
 
 
 ROOT = Path(__file__).resolve().parents[2]
 REPORT = ROOT / "outputs" / "mlops" / "assessment.json"
+BENCHMARK_REPORT = Path(__file__).with_name("unemployment_benchmark.json")
 router = APIRouter(prefix="/api/ml", tags=["Machine learning expérimental"])
 
 
@@ -40,6 +41,16 @@ async def ml_status():
         rows=data["rows"], indicator_count=data["indicator_count"],
         max_periods_per_series=data["max_periods_per_series"], recommendation=report["recommendation"],
     )
+
+
+@router.get("/chomage/benchmark", summary="Benchmark expérimental du taux de chômage")
+def unemployment_benchmark():
+    if not BENCHMARK_REPORT.exists():
+        raise HTTPException(status_code=503, detail="Benchmark chômage indisponible.")
+    try:
+        return json.loads(BENCHMARK_REPORT.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as error:
+        raise HTTPException(status_code=503, detail="Benchmark chômage illisible.") from error
 
 
 class UnemploymentPredictionInput(BaseModel):

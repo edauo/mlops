@@ -42,10 +42,26 @@ def generate(system: str, user: str, settings: Settings, timeout: float = 45) ->
         raise LLMUnavailable(f"Fournisseur LLM indisponible ({type(error).__name__}).") from error
 
 
-def check_provider(settings: Settings, timeout: float = 1.5) -> bool:
+def check_provider(settings: Settings, timeout: float = 5) -> bool:
+    """True only if the provider answers AND lists the configured model (a retired slug is down)."""
     url = settings.llm_base_url.rstrip("/") + ("/api/tags" if settings.llm_provider == "ollama" else "/models")
     try:
-        with urlopen(url, timeout=timeout) as response:
-            return 200 <= response.status < 300
-    except (HTTPError, URLError, TimeoutError, OSError):
+        headers = {}
+        if settings.llm_provider == "openai_compatible":
+            key = settings.llm_api_key.get_secret_value()
+            if key:
+                headers["Authorization"] = f"Bearer {key}"
+        with urlopen(Request(url, headers=headers), timeout=timeout) as response:
+            if not 200 <= response.status < 300:
+                return False
+            listing = json.load(response)
+        if not isinstance(listing, dict):
+            return False
+    except (HTTPError, URLError, TimeoutError, OSError, ValueError):
         return False
+    if settings.llm_provider == "ollama":
+        names = {entry.get("name") for entry in listing.get("models", []) if isinstance(entry, dict)}
+        model = settings.llm_model
+        return model in names or (":" not in model and f"{model}:latest" in names)
+    ids = {entry.get("id") for entry in listing.get("data", []) if isinstance(entry, dict)}
+    return settings.llm_model in ids

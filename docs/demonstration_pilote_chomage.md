@@ -3,7 +3,7 @@
 1. Ouvrir `reports/ml/unemployment/vertical/chomage_beyond_numbers.ows` dans Orange. Dans la branche Gold, ouvrir Select Columns pour choisir les dimensions, puis Select Rows pour filtrer la fréquence et la catégorie. Ouvrir la table pour vérifier les lignes retenues. Dans la branche nationale, ouvrir la table des 80 trimestres, Distributions, Box Plot et le graphique comparant `period` à `value`.
 2. Ouvrir http://localhost:5003. Dans Experiments, choisir `beyond-numbers/unified/HCP_Chomage/vertical-h1` puis le run `naive`. Montrer les paramètres, la MAE et les résidus. Ouvrir les expériences H2O et FLAML. Montrer les protocoles avant de comparer les métriques.
 3. Ouvrir http://localhost:4200. Dans Flows, choisir **Beyond Numbers - chômage vertical**. Montrer les étapes de reproduction DVC et de suivi MLflow.
-4. Ouvrir http://localhost:8503 après confirmation de la connexion Gold. Montrer les filtres de l'Observatoire, la provenance d'un indicateur et une simulation.
+4. Ouvrir http://localhost:8503 après confirmation de la connexion Gold. Dans **Chômage et emploi**, montrer la série HCP, le benchmark et la baseline T+1 pour « Ensemble | National ». Le simulateur financier reste un parcours séparé fondé sur les hypothèses saisies.
 5. Ouvrir http://localhost:8003/docs après mise à jour du backend. Déplier `POST /api/ml/chomage/predict`, utiliser **Try it out** et envoyer `{"observed_quarter":"2025-10-01","observed_rate_pct":13.1}`. Attendre un taux de 13,1 au 1er janvier 2026 avec le statut expérimental.
 6. Ouvrir Docker Desktop, puis Containers. Vérifier les services et leurs ports. Ouvrir Kubernetes et vérifier le nœud avant toute démonstration de réplication.
 

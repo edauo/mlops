@@ -23,7 +23,7 @@ def test_assistant_page_displays_status_and_sources(monkeypatch):
 
     monkeypatch.setattr("urllib.request.urlopen", fake_urlopen)
     ui = AppTest.from_file(Path(__file__).resolve().parents[1] / "frontend/home.py").run()
-    ui.sidebar.radio[0].set_value("Assistant économique").run()
+    ui.sidebar.radio[0].set_value("Assistant IA").run()
     assert not ui.exception
-    assert any("Assistant économique" in item.value for item in ui.header)
+    assert any("Assistant IA" in item.value for item in ui.header)
     assert any("qwen2.5:7b" in item.value for item in ui.caption)

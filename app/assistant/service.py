@@ -24,7 +24,9 @@ Utilise uniquement les preuves structurées et les passages officiels fournis. L
 N'invente aucune donnée, période, source, calcul ou causalité. Distingue observations, calculs et hypothèses.
 Les résultats du simulateur sont des scénarios déterministes fondés sur les hypothèses utilisateur, jamais une prévision.
 Présente l'unité, la période et la provenance des chiffres. Si une donnée manque ou si la série est incompatible, dis-le clairement.
-Une seule période ne permet pas de conclure à une tendance. Le contexte de conversation sert à résoudre les références, pas à remplacer les preuves."""
+Pour un taux exprimé en %, exprime une différence absolue en points de pourcentage et distingue-la d'une variation relative en %.
+Reprends exactement les valeurs numériques fournies sans les arrondir. Une seule période ne permet pas de conclure à une tendance.
+Le contexte de conversation sert à résoudre les références, pas à remplacer les preuves."""
 
 STOP_WORDS = {"combien", "quelle", "quelles", "quel", "est", "sont", "pour", "dans", "avec", "donne", "moi", "valeur",
               "donnees", "indicateur", "nombre", "taux", "en", "de", "du", "la", "le", "des", "les", "au", "et",
@@ -43,16 +45,43 @@ def _match_entities(message: str, entities: list[dict]) -> list[dict]:
         label = normalize(entity["label"])
         if label and re.search(rf"(?<!\w){re.escape(label)}(?!\w)", text):
             matches.append(entity)
+        elif label and "|" in label:
+            parts = [part.strip() for part in label.split("|") if part.strip()]
+            found_parts = True
+            for part in parts:
+                numeric_range = re.fullmatch(r"(\d{1,2})\s*-\s*(\d{1,2})", part)
+                if numeric_range:
+                    pattern = rf"(?<!\w){numeric_range.group(1)}\s*-\s*{numeric_range.group(2)}(?!\w)"
+                else:
+                    pattern = rf"(?<!\w){re.escape(part)}(?!\w)"
+                if not re.search(pattern, text):
+                    found_parts = False
+                    break
+            if found_parts:
+                matches.append(entity)
         elif label and "-" in label and label.replace("-", " ") in text:
             matches.append(entity)
     return matches
 
 
-def _select_indicator(message: str, catalog: list[dict], dimension: str) -> tuple[dict | None, list[dict]]:
+def _match_hcp_categories(message: str, entities: list[dict]) -> list[dict]:
+    matches = _match_entities(message, entities)
+    text = normalize(message)
+    explicit_detail = re.search(r"\b(?:rural|urbain|homme|femme|diplome|diplomes|sexe)\b|\b\d{1,2}\s*[-–]\s*\d{1,2}\b", text)
+    if "national" in _tokens(message) and not explicit_detail:
+        overall = [item for item in entities
+                   if normalize(item.get("label", "")).replace("|", " ").split() == ["ensemble", "national"]]
+        if len(overall) == 1:
+            return overall
+    return matches
+
+
+def _select_indicator(message: str, catalog: list[dict], dimension: str,
+                      domain: str | None = None) -> tuple[dict | None, list[dict]]:
     terms = _tokens(message)
     scored = []
     for item in catalog:
-        if item.get("dimension") != dimension:
+        if item.get("dimension") != dimension or domain and item.get("domain") != domain:
             continue
         label_terms = _tokens(f"{item.get('label', '')} {item.get('code', '')} {item.get('domain', '')}")
         overlap = terms & label_terms
@@ -69,7 +98,7 @@ def _select_indicator(message: str, catalog: list[dict], dimension: str) -> tupl
         return None, []
     best_score = scored[0][0]
     tied = [item for score, item in scored if score == best_score]
-    if best_score < 2 or (len(tied) > 1 and len(terms & _tokens(tied[0].get("label", ""))) < 2):
+    if best_score < 2 or (len(tied) > 1 and len(terms & _tokens(tied[0].get("label", ""))) < 3):
         return None, [item for _, item in scored[:5]]
     return scored[0][1], [item for _, item in scored[:5]]
 
@@ -83,9 +112,35 @@ def _sources(rows: list[dict]) -> list[dict]:
     return list(found.values())
 
 
+def _period_label(row: dict) -> str:
+    value = row.get("starts_on")
+    raw = value.isoformat() if hasattr(value, "isoformat") else str(value or "")
+    if len(raw) < 7:
+        return raw
+    year, month = int(raw[:4]), int(raw[5:7])
+    frequency = row.get("frequency")
+    if frequency == "quarterly" or row.get("grain") == "quarter":
+        return f"{year} T{(month - 1) // 3 + 1}"
+    if frequency == "monthly" or row.get("grain") == "month":
+        return raw[:7]
+    return str(year)
+
+
+def _generation_evidence(evidence: dict) -> dict:
+    compact = dict(evidence)
+    observations = evidence.get("observations")
+    if observations:
+        compact["observations"] = [
+            {key: row.get(key) for key in ("starts_on", "ends_on", "value", "unit", "frequency",
+                                           "entity_label", "category_dimension", "measure_type")}
+            for row in observations
+        ]
+    return compact
+
+
 async def _resolve_evidence(message: str, plan: QueryPlan, settings: Settings,
                             simulation: ScenarioRequest | None, history: list[dict], memory_state: dict | None = None):
-    evidence: dict = {"query_plan": plan.model_dump(), "snapshot_path": str(data_tools.GOLD_DIR)}
+    evidence: dict = {"query_plan": plan.model_dump(), "gold_contract": "published Gold observations"}
     sources: list[dict] = []
     warnings: list[str] = []
     tool = None
@@ -97,56 +152,75 @@ async def _resolve_evidence(message: str, plan: QueryPlan, settings: Settings,
             if previous:
                 requested = previous
         query_plan = understand(requested, history)
-        catalog = await data_tools.get_catalog(settings)
-        regions = await data_tools.get_entities(settings, "region")
-        sectors = await data_tools.get_entities(settings, "sector")
         text = normalize(requested)
-        dimension = query_plan.aggregation if query_plan.aggregation in {"region", "sector"} else "region"
-        evidence["entity_universe"] = [row["label"] for row in (regions if dimension == "region" else sectors)]
-        candidates = _match_entities(requested, regions if dimension == "region" else sectors)
-        if not candidates and dimension == "region":
-            candidates = _match_entities(requested, sectors)
-            if candidates:
-                dimension = "sector"
-        indicator, alternatives = _select_indicator(requested, catalog, dimension)
+        is_hcp = bool(re.search(r"\b(hcp|chomage|chomeur|chomeurs)\b", text))
+        domain = "HCP_Chomage" if is_hcp else None
+        dimension = "category" if is_hcp else (
+            query_plan.aggregation if query_plan.aggregation in {"region", "sector"} else "region")
+        catalog = await data_tools.get_catalog(settings, domain=domain)
+        indicator, alternatives = _select_indicator(requested, catalog, dimension, domain)
         if not indicator:
             evidence.update({"message": "Je ne peux pas sélectionner un indicateur de façon fiable. Précisez son nom ou son thème.",
                              "indicator_candidates": alternatives,
-                             "available_dimensions": ["region", "sector"]})
+                             "available_dimensions": ["category"] if is_hcp else ["region", "sector"]})
             tool = "clarification_required"
             return evidence, sources, warnings, tool
+        if dimension == "category":
+            entities = await data_tools.get_entities(settings, dimension, indicator=indicator["code"], domain=domain)
+            candidates = _match_hcp_categories(requested, entities)
+            evidence["entity_universe"] = [row["label"] for row in entities]
+        else:
+            regions = await data_tools.get_entities(settings, "region")
+            sectors = await data_tools.get_entities(settings, "sector")
+            evidence["entity_universe"] = [row["label"] for row in (regions if dimension == "region" else sectors)]
+            candidates = _match_entities(requested, regions if dimension == "region" else sectors)
+            if not candidates and dimension == "region":
+                candidates = _match_entities(requested, sectors)
+                if candidates:
+                    dimension = "sector"
         plan.indicator = indicator["code"]
         plan.aggregation = dimension
         if dimension == "region":
             plan.region = ", ".join(item["label"] for item in candidates)
-        else:
+        elif dimension == "sector":
             plan.sector = ", ".join(item["label"] for item in candidates)
+        else:
+            plan.category = ", ".join(item["label"] for item in candidates)
         plan.period = query_plan.period or plan.period
         if not candidates:
-            evidence.update({"message": "Précisez la région ou le secteur à analyser.", "indicator": indicator,
-                             "available_entities": regions if dimension == "region" else sectors})
+            entity_label = "catégorie" if dimension == "category" else "région" if dimension == "region" else "secteur"
+            evidence.update({"message": f"Précisez la {entity_label} à analyser.", "indicator": indicator,
+                             "available_entities": entities if dimension == "category" else regions if dimension == "region" else sectors})
             tool = "clarification_required"
             return evidence, sources, warnings, tool
         period = query_plan.period
         if period == "CURRENT":
             period = str(date.today().year)
-        is_trend = query_plan.operation == "trend" or plan.intent == "trend"
+        is_trend = (query_plan.operation == "trend" or plan.intent == "trend"
+                    or query_plan.operation == "compare" and period is not None and "/" in period)
+        if dimension == "category" and len(candidates) > 1 and is_trend:
+            evidence["message"] = "Choisissez une seule catégorie HCP pour analyser une série temporelle."
+            tool = "clarification_required"
+            return evidence, sources, warnings, tool
         rows = await data_tools.observations(settings, dimension, [item["code"] for item in candidates],
                                              indicator["code"], period=period,
-                                             all_periods=is_trend)
+                                             all_periods=is_trend, domain=domain)
         sources = _sources(rows)
         if not rows:
             evidence.update({"indicator": indicator, "period_requested": period,
                              "message": "Aucune observation Gold ne correspond exactement à ces filtres."})
             tool = "gold_query_no_data"
-            if period and period.isdigit() and int(period) > date.today().year:
+            period_year = re.match(r"(?:19|20)\d{2}", period or "")
+            if period_year and int(period_year.group()) > date.today().year:
                 warnings.append("La période demandée est future; aucune valeur n'a été extrapolée.")
             return evidence, sources, warnings, tool
         resolved_labels = sorted({row["entity_label"] for row in rows})
         if dimension == "region":
             plan.region = ", ".join(resolved_labels)
-        else:
+        elif dimension == "sector":
             plan.sector = ", ".join(resolved_labels)
+        else:
+            plan.category = ", ".join(resolved_labels)
         if plan.intent == "source_lookup":
             evidence.update({"message": "Sources des observations de la question précédente.", "indicator": indicator,
                              "observations": rows, "source_lookup": True})
@@ -256,8 +330,11 @@ def _deterministic_answer(plan: QueryPlan, evidence: dict) -> str:
         if not analytics.get("metrics"):
             return analytics.get("reason", "La série ne permet pas de calculer une tendance.")
         metrics = analytics["metrics"]
-        return (f"Entre {metrics['first_period'].year} et {metrics['last_period'].year}, la variation observée est de "
-                f"{metrics['absolute_change']} {metrics['unit']} ({metrics['relative_change_pct']} %).")
+        first = _period_label({"starts_on": metrics["first_period"], "frequency": metrics.get("frequency")})
+        last = _period_label({"starts_on": metrics["last_period"], "frequency": metrics.get("frequency")})
+        change_unit = metrics.get("absolute_change_unit") or metrics.get("unit") or ""
+        return (f"Entre {first} et {last}, la variation observée est de "
+                f"{metrics['absolute_change']} {change_unit} ({metrics['relative_change_pct']} % en variation relative).")
     if analytics and analytics.get("operation") == "ratio":
         return (f"Le ratio entre {analytics['numerator']['entity_label']} (numérateur) et "
                 f"{analytics['denominator']['entity_label']} (dénominateur) est {analytics['value']} "
@@ -268,13 +345,21 @@ def _deterministic_answer(plan: QueryPlan, evidence: dict) -> str:
         if analytics and analytics.get("operation") == "comparison":
             rows = analytics["items"]
             details = "; ".join(f"{r['entity_label']} : {r['value']} {r['unit']}" for r in rows)
-            return f"Comparaison de {indicator['label']} ({rows[0]['starts_on'].year}) : {details}. Écart absolu : {analytics['absolute_difference']} {analytics['unit']}."
-        details = "; ".join(f"{row['entity_label']} : {row['value']} {row['unit']} ({row['starts_on'].year})" for row in rows)
+            return f"Comparaison de {indicator['label']} ({_period_label(rows[0])}) : {details}. Écart absolu : {analytics['absolute_difference']} {analytics['unit']}."
+        details = "; ".join(f"{row['entity_label']} : {row['value']} {row['unit']} ({_period_label(row)})" for row in rows)
         return f"Observation Gold pour {indicator['label']} : {details}."
-    return "Je ne trouve pas de preuve suffisante dans le snapshot Gold local pour répondre."
+    return "Je ne trouve pas de preuve suffisante dans les observations Gold disponibles pour répondre."
 
 
 def _format_french_grouping(answer: str) -> str:
+    preserved_dates: list[str] = []
+
+    def preserve_date(match: re.Match) -> str:
+        preserved_dates.append(match.group())
+        return f"__ISO_DATE_{len(preserved_dates) - 1}__"
+
+    answer = re.sub(r"\b(?:19|20)\d{2}-\d{2}-\d{2}\b", preserve_date, answer)
+
     def format_match(match: re.Match) -> str:
         raw = match.group()
         if re.fullmatch(r"(?:19|20)\d{2}", raw):
@@ -283,7 +368,10 @@ def _format_french_grouping(answer: str) -> str:
         integer = f"{int(integer):,}".replace(",", " ")
         fraction = fraction.rstrip("0") if dot else ""
         return integer + ("," + fraction if fraction else "")
-    return re.sub(r"(?<!\w)\d+(?:\.\d+)?(?!\w)", format_match, answer)
+    answer = re.sub(r"(?<!\w)\d+(?:\.\d+)?(?!\w)", format_match, answer)
+    for index, date in enumerate(preserved_dates):
+        answer = answer.replace(f"__ISO_DATE_{index}__", date)
+    return answer
 
 
 async def answer(message: str, history: list[dict], settings: Settings,
@@ -304,7 +392,8 @@ async def answer(message: str, history: list[dict], settings: Settings,
     else:
         conversation = [{"role": item["role"], "content": item["content"][:1000]} for item in history[-8:]]
         payload = json.dumps({"question": message, "resolved_query": resolved_message, "conversation": conversation,
-                             "evidence": evidence, "sources": sources}, ensure_ascii=False, default=str)
+                             "evidence": _generation_evidence(evidence), "sources": sources},
+                            ensure_ascii=False, default=str)
         provider = settings.llm_provider
         try:
             generated = await asyncio.wait_for(

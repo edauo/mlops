@@ -147,3 +147,21 @@ def test_rag_indexes_official_provenance_only(tmp_path):
     assert any(item["kind"] == "indicator_definition" for item in corpus)
     assert build_index(corpus_path, index_path) == len(corpus)
     assert retrieve("Définition indicateur test", index_path)
+
+
+def test_llm_status_requires_the_configured_model(monkeypatch):
+    import io as _io
+    import json as _json
+
+    from app.assistant import llm
+    from app.config import Settings
+
+    listing = {"data": [{"id": "vendor/model-a"}, {"id": "vendor/model-b:free"}]}
+
+    class _Response(_io.BytesIO):
+        status = 200
+
+    monkeypatch.setattr(llm, "urlopen", lambda *args, **kwargs: _Response(_json.dumps(listing).encode()))
+    base = {"llm_provider": "openai_compatible", "llm_base_url": "https://example.invalid/v1"}
+    assert llm.check_provider(Settings(**base, llm_model="vendor/model-b:free"))
+    assert not llm.check_provider(Settings(**base, llm_model="vendor/model-a:free"))

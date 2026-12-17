@@ -1,0 +1,202 @@
+{
+  "question": "Do lagged employment-by-branch shares improve the 1-step-ahead national unemployment forecast?",
+  "source": "Gold CSV snapshot data/mlops/gold_snapshot/build (read-only)",
+  "target": {
+    "indicator": "HCP_Chomage:Taux de chômage selon les tranches d'âge et le milieu (Trimestriel)",
+    "category": "Ensemble | National",
+    "sources": [
+      "07162000-1293-447c-8a64-5849f2119595:716bf6972b85f43bd86753e533dac590282587928cbd326354af9e3f44f12e63"
+    ]
+  },
+  "exogenous": {
+    "agri": {
+      "indicator": "HCP_Chomage:Taux d'emploi par branche d'activité de la population active occupée (Trimestriel)",
+      "category": "Agriculture, forêt et pêche | National",
+      "sources": [
+        "19f37e5e-f051-4d37-98ad-1abf41c0e927:936de38e1e6e654f72726b86d6c2caabcad7de1ef1c5be432c1127a41d63c346"
+      ]
+    },
+    "ind": {
+      "indicator": "HCP_Chomage:Taux d'emploi par branche d'activité de la population active occupée (Trimestriel)",
+      "category": "Industrie (y compris bâtiment) | National",
+      "sources": [
+        "19f37e5e-f051-4d37-98ad-1abf41c0e927:936de38e1e6e654f72726b86d6c2caabcad7de1ef1c5be432c1127a41d63c346"
+      ]
+    },
+    "serv": {
+      "indicator": "HCP_Chomage:Taux d'emploi par branche d'activité de la population active occupée (Trimestriel)",
+      "category": "Services | National",
+      "sources": [
+        "19f37e5e-f051-4d37-98ad-1abf41c0e927:936de38e1e6e654f72726b86d6c2caabcad7de1ef1c5be432c1127a41d63c346"
+      ]
+    }
+  },
+  "protocol": {
+    "train": "2006Q1-2017Q4",
+    "validation": "2018Q1-2022Q4 (20 origins)",
+    "test": "2023Q1-2025Q4 (12 origins)",
+    "scheme": "one-step-ahead expanding window; StandardScaler fit on training window per origin; alpha in [0.1, 1.0, 10.0, 100.0] chosen on validation MAE; test diagnostic only",
+    "leakage": "features at origin t use only quarters <= t; branch shares published with y_t"
+  },
+  "reference_report": {
+    "naive": {
+      "val_mae": 0.615,
+      "test_mae": 0.45
+    },
+    "ridge_lags8_report": {
+      "val_mae": 0.844,
+      "test_mae": 0.323
+    }
+  },
+  "results": {
+    "naive": {
+      "validation": {
+        "mae": 0.615,
+        "rmse": 0.8046738469715542
+      },
+      "test": {
+        "mae": 0.44999999999999957,
+        "rmse": 0.5244044240850754
+      }
+    },
+    "seasonal_naive": {
+      "validation": {
+        "mae": 1.2099999999999997,
+        "rmse": 1.5927962832704
+      },
+      "test": {
+        "mae": 0.6416666666666665,
+        "rmse": 0.8391463916782735
+      }
+    },
+    "ridge_lags": {
+      "validation": {
+        "mae": 0.8813606753893535,
+        "rmse": 1.1590884558716148
+      },
+      "test": {
+        "mae": 0.3471258945876416,
+        "rmse": 0.47617840150236074
+      },
+      "features": [
+        "lag1",
+        "lag2",
+        "lag3",
+        "lag4"
+      ],
+      "alpha": 0.1,
+      "val_mae_by_alpha": {
+        "0.1": 0.8813606753893535,
+        "1.0": 0.8816318532028639,
+        "10.0": 0.8858178299537236,
+        "100.0": 1.045917398524781
+      },
+      "coefficients_standardized_full_refit": {
+        "intercept": 10.399999999999999,
+        "lag1": 0.6951723548274623,
+        "lag2": 0.7182431755906752,
+        "lag3": -0.17764016520224063,
+        "lag4": 0.3152939854319063
+      }
+    },
+    "ridge_lags_branch": {
+      "validation": {
+        "mae": 0.8543704635182635,
+        "rmse": 1.0495870760815817
+      },
+      "test": {
+        "mae": 0.40875231945119134,
+        "rmse": 0.5212045571305812
+      },
+      "features": [
+        "lag1",
+        "lag2",
+        "lag3",
+        "lag4",
+        "agri_t",
+        "ind_t",
+        "serv_t",
+        "agri_tm1",
+        "ind_tm1",
+        "serv_tm1",
+        "d_agri"
+      ],
+      "alpha": 10.0,
+      "val_mae_by_alpha": {
+        "0.1": 0.8828678307279979,
+        "1.0": 0.8771077387681678,
+        "10.0": 0.8543704635182635,
+        "100.0": 0.923624527632618
+      },
+      "coefficients_standardized_full_refit": {
+        "intercept": 10.399999999999999,
+        "lag1": 0.36335490394393594,
+        "lag2": 0.5085582424537195,
+        "lag3": -0.0018793456501126702,
+        "lag4": 0.15815351934811156,
+        "agri_t": -0.14455180722140692,
+        "ind_t": -0.1765230847691198,
+        "serv_t": 0.22089931643556437,
+        "agri_tm1": -0.11694420649491442,
+        "ind_tm1": 0.11634784770123612,
+        "serv_tm1": 0.10126834210437552,
+        "d_agri": -0.10435962126945542
+      }
+    },
+    "ridge_lag1_agri": {
+      "validation": {
+        "mae": 0.9023534420730623,
+        "rmse": 1.1506703613254143
+      },
+      "test": {
+        "mae": 0.4266560074424722,
+        "rmse": 0.5369164835940711
+      },
+      "features": [
+        "lag1",
+        "agri_t",
+        "agri_tm1",
+        "d_agri"
+      ],
+      "alpha": 0.1,
+      "val_mae_by_alpha": {
+        "0.1": 0.9023534420730623,
+        "1.0": 0.9056265799660842,
+        "10.0": 0.9438603388201546,
+        "100.0": 1.177350328937734
+      },
+      "coefficients_standardized_full_refit": {
+        "intercept": 10.399999999999997,
+        "lag1": 0.8026618788097671,
+        "agri_t": -0.35152650339986774,
+        "agri_tm1": -0.36853625947008245,
+        "d_agri": 0.027967464780691016
+      }
+    }
+  },
+  "paired_test": {
+    "naive": {
+      "test_points_better_than_naive": 0,
+      "test_points_better_than_ridge_lags": 3
+    },
+    "seasonal_naive": {
+      "test_points_better_than_naive": 5,
+      "test_points_better_than_ridge_lags": 2
+    },
+    "ridge_lags": {
+      "test_points_better_than_naive": 9,
+      "test_points_better_than_ridge_lags": 0
+    },
+    "ridge_lags_branch": {
+      "test_points_better_than_naive": 8,
+      "test_points_better_than_ridge_lags": 6
+    },
+    "ridge_lag1_agri": {
+      "test_points_better_than_naive": 6,
+      "test_points_better_than_ridge_lags": 6
+    }
+  },
+  "notes": [
+    "Report Ridge used 8 own lags, unscaled, alpha in [0.1,1,10]; this pilot uses 4 lags + scaling, so ridge_lags is not an exact replication of the report's Ridge."
+  ]
+}
