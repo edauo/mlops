@@ -23,12 +23,14 @@ BASE = Settings().backend_url.rstrip("/")
 PAGE_SECTIONS = {
     "EXPLORER": ["Vue d’ensemble", "Observatoire", "Comparateur"],
     "ACCOMPAGNER": ["Mon parcours"],
-    "PRÉVOIR": ["Chômage & prévision", "Modèles & MLOps", "Simulateur financier"],
+    "PRÉVOIR": ["Chômage & prévision", "Simulateur financier"],
     "COMPRENDRE": ["Assistant IA", "Sources & méthodologie"],
 }
 PAGES = [page for pages in PAGE_SECTIONS.values() for page in pages]
+# Page interne (hors navigation) : suivi technique des modèles, atteint par ?page=interne-modeles.
+INTERNAL_MODELS_PAGE = "interne-modeles"
 LEGACY_PAGES = {"Accueil": "Vue d’ensemble", "Chômage et emploi": "Chômage & prévision",
-                "Sources et méthodologie": "Sources & méthodologie", "Machine Learning": "Modèles & MLOps"}
+                "Sources et méthodologie": "Sources & méthodologie"}
 
 INK = "#17324a"
 MUTED = "#4d6370"
@@ -682,7 +684,7 @@ def assistant_page():
         - Le LLM rédige à partir de résultats et de passages fournis par les outils; les requêtes SQL et les calculs lui sont interdits.
         - Les comparaisons sont descriptives et ne mesurent pas la rentabilité d'un projet.
         - Les simulations sont déterministes et reposent sur les hypothèses saisies par l'utilisateur.
-        - Le benchmark chômage (Naïve, SARIMA, Ridge) est expérimental : aucun modèle n'est promu en production.
+        - La projection du chômage est expérimentale et toujours affichée avec sa marge d'erreur habituelle.
         - L'historique est conservé en mémoire de session Streamlit et côté API en mémoire de processus, sans stockage durable.
         """)
 
@@ -789,8 +791,8 @@ def explain_chart_panel(key, title, series, start=None, end=None, mode="series")
 
 
 def unemployment_page():
-    page_header("Prévoir · pilote ML", "Chômage & prévision",
-                "Séries officielles du HCP (couche Gold, data.gov.ma) et benchmark de prévision trimestrielle à horizon T+1.")
+    page_header("Prévoir", "Chômage & prévision",
+                "Séries officielles du HCP (data.gov.ma) et projection du trimestre suivant, avec sa marge d’erreur habituelle.")
 
     items = api("gold/indicators", {"domain": "HCP_Chomage", "limit": 500})["items"]
     indicators = {row["indicator_key"]: row["indicator"] for row in items}
@@ -935,13 +937,12 @@ def unemployment_page():
             forecast_period = pd.to_datetime(forecast["forecast_quarter"])
             kpi_card(k2, "Prévision T+1", f"{format_number(forecast['forecast_rate_pct'])} %",
                      f"{quarter_label(forecast_period)} · baseline naïve", accent=True)
-        if results:
-            best_val = min(results, key=lambda item: item["validation_mae"])
-            best_test = min(results, key=lambda item: item["test"]["mae"])
-            kpi_card(k3, "Meilleure MAE validation", f"{fmt3(best_val['validation_mae'])} pt",
-                     f"{MODEL_LABELS.get(best_val['model'], best_val['model'])} · {benchmark.get('validation', '')}")
-            kpi_card(k4, "Meilleure MAE diagnostic", f"{fmt3(best_test['test']['mae'])} pt",
-                     f"{MODEL_LABELS.get(best_test['model'], best_test['model'])} · {benchmark.get('test', '')}")
+        margin = projection_margin(results)
+        if margin is not None:
+            kpi_card(k3, "Marge d’erreur habituelle", f"± {format_number(round(margin, 2))} pt",
+                     "Écart moyen observé entre projection et taux publié")
+            kpi_card(k4, "Fiabilité de la projection", projection_reliability(margin),
+                     f"Vérifiée sur {benchmark_period_label(benchmark.get('test', ''))}")
         else:
             kpi_card(k3, "Points observés", len(frame), f"{start_label} → {latest_label}")
             kpi_card(k4, "Fréquence", {"quarterly": "Trimestrielle", "quarter": "Trimestrielle", "monthly": "Mensuelle",
@@ -1012,7 +1013,7 @@ def unemployment_page():
             st.altair_chart(chart.properties(height=340, background="#ffffff").interactive(), width="stretch")
             legend = "Observé" + (" · Prévision T+1 en pointillé orange" if forecast else "")
             if benchmark:
-                legend += " · zone grisée : validation et diagnostic"
+                legend += " · zone grisée : période de vérification de la projection"
             st.caption(f"{legend}. Source : HCP · {len(frame)} observations · {start_label} à {latest_label}")
 
     if model_column is not None:
@@ -1033,23 +1034,16 @@ def unemployment_page():
                 st.dataframe(pd.DataFrame(comparison_rows), hide_index=True, width="stretch")
                 st.caption("Même indicateur et même fréquence HCP ; chaque évolution reste associée à sa catégorie.")
             elif results:
-                st.markdown('<div class="bn-panel-title">Classement des modèles</div>', unsafe_allow_html=True)
-                metric_choice = st.segmented_control(
-                    "Métrique", ["Diagnostic (test)", "Validation"], default="Diagnostic (test)",
-                    key="unemployment-leaderboard-metric", label_visibility="collapsed",
-                )
-                if metric_choice == "Validation":
-                    key = lambda item: item["validation_mae"]  # noqa: E731
-                    st.caption(f"MAE de validation {benchmark.get('validation', '')} (points)")
-                else:
-                    key = lambda item: item["test"]["mae"]  # noqa: E731
-                    st.caption(f"MAE de diagnostic {benchmark.get('test', '')} (points)")
-                scale_max = max(float(key(item)) for item in results) * 1.25
-                st.markdown(leaderboard_html(results, key, scale_max), unsafe_allow_html=True)
-                st.markdown('<div class="bn-note">Aucun modèle n’est promu : la sélection se fait sur la validation, '
-                            'le test 2023–2025 reste un diagnostic déjà observé.</div>', unsafe_allow_html=True)
-                st.button("Voir le détail des modèles", key="unemployment-open-models",
-                          on_click=go_to, args=("Modèles & MLOps",), width="stretch")
+                st.markdown('<div class="bn-panel-title">Fiabilité de la projection</div>', unsafe_allow_html=True)
+                margin = projection_margin(results)
+                if margin is not None:
+                    st.markdown(
+                        f"Sur {benchmark_period_label(benchmark.get('test', ''))}, la projection s’est écartée "
+                        f"en moyenne de **{format_number(round(margin, 2))} point** du taux finalement publié.")
+                    st.caption("La projection reconduit le dernier taux publié : c’est un repère, pas une prévision "
+                               "de conjoncture.")
+                st.markdown('<div class="bn-note">Projection expérimentale : à lire avec sa marge d’erreur, '
+                            'jamais comme un chiffre officiel.</div>', unsafe_allow_html=True)
 
     explain_column, data_column = st.columns(2, gap="medium")
     with explain_column:
@@ -1083,12 +1077,41 @@ def unemployment_page():
                     st.dataframe(frame[provenance_columns].drop_duplicates(), hide_index=True, width="stretch")
             if forecast:
                 with st.expander("Traçabilité de la prévision"):
-                    st.write(f"Run MLflow : {forecast.get('benchmark_mlflow_run_id')}")
-                    st.write(f"SHA-256 du jeu de benchmark : {forecast.get('benchmark_dataset_sha256')}")
+                    st.write(f"Référence d’exécution : {forecast.get('benchmark_mlflow_run_id')}")
+                    st.write(f"Empreinte SHA-256 des données de vérification : {forecast.get('benchmark_dataset_sha256')}")
+
+
+def projection_margin(results):
+    """Marge d’erreur habituelle de la projection publiée (baseline naïve), en points."""
+    naive = next((item for item in results or [] if item.get("model") == "naive"), None)
+    if naive is None or naive.get("test", {}).get("mae") is None:
+        return None
+    return float(naive["test"]["mae"])
+
+
+def projection_reliability(margin):
+    if margin < 0.5:
+        return "Bonne"
+    if margin < 1:
+        return "Moyenne"
+    return "Faible"
+
+
+def benchmark_period_label(period):
+    """« 2023Q1–2025Q4 » → « T1 2023 – T4 2025 » (libellé lisible)."""
+    parts = str(period).replace("\u2013", "-").split("-")
+    labels = []
+    for part in parts:
+        part = part.strip()
+        if len(part) == 6 and part[4] == "Q":
+            labels.append(f"T{part[5]} {part[:4]}")
+        elif part:
+            labels.append(part)
+    return " – ".join(labels) if labels else "la période de vérification"
 
 
 def models_page():
-    page_header("Prévoir", "Modèles & MLOps",
+    page_header("Interne", "Suivi technique des modèles",
                 "Benchmark de prévision du chômage, état du volet Machine Learning et traçabilité MLflow / DVC.")
     benchmark = safe_api("ml/chomage/benchmark")
     results = (benchmark or {}).get("results") or []
@@ -1171,12 +1194,13 @@ def overview_page():
     kpi_card(k2, "Domaines Gold", len(domains) if not domains.empty else "—", "Domaines publiés en Gold")
     kpi_card(k3, "Indicateurs Observatoire", len({row["code"] for row in catalog}) if catalog else "—",
              "Ventilés par région ou secteur")
-    kpi_card(k4, "Meilleure MAE chômage",
-             f"{fmt3(min(item['test']['mae'] for item in results))} pt" if results else "—",
-             f"Diagnostic {benchmark.get('test', '')}" if results else "Benchmark indisponible")
+    margin = projection_margin(results)
+    kpi_card(k4, "Projection du chômage",
+             f"± {format_number(round(margin, 2))} pt" if margin is not None else "—",
+             "Marge d’erreur habituelle" if margin is not None else "Projection indisponible")
 
     shortcuts = [
-        ("Chômage & prévision", "Taux HCP, prévision T+1 et classement des modèles."),
+        ("Chômage & prévision", "Taux HCP et projection du trimestre suivant, avec sa marge d’erreur."),
         ("Observatoire", "Indicateurs par région et par secteur, avec leurs sources."),
         ("Assistant IA", "Questions en langage naturel, réponses sourcées."),
     ]
@@ -1227,6 +1251,9 @@ def main():
         st.session_state.main_navigation = requested_page if requested_page in PAGES else PAGES[0]
     page = st.sidebar.radio("Navigation", PAGES, key="main_navigation", label_visibility="collapsed")
     render_sidebar_status()
+    if st.query_params.get("page") == INTERNAL_MODELS_PAGE:
+        models_page()
+        return
 
     if page == "Mon parcours":
         journey.journey_page(api, safe_api, page_header)
@@ -1234,8 +1261,6 @@ def main():
         overview_page()
     elif page == "Chômage & prévision":
         unemployment_page()
-    elif page == "Modèles & MLOps":
-        models_page()
     elif page == "Simulateur financier":
         financial_simulator()
     elif page == "Assistant IA":

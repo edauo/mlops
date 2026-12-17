@@ -37,4 +37,6 @@ def test_unemployment_page_shows_forecast_and_leaderboard(monkeypatch):
     assert "ml/chomage/predict" in calls
     page_html = " ".join(item.value for item in ui.markdown)
     assert "Prévision T+1" in page_html and "9,4 %" in page_html
-    assert "Ridge" in page_html and "0,323" in page_html
+    assert "Marge d’erreur habituelle" in page_html and "± 0,45 pt" in page_html
+    # Le vocabulaire technique des modèles ne s'affiche plus côté utilisateur.
+    assert "MAE" not in page_html and "Ridge" not in page_html
