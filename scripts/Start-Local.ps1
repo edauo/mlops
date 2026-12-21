@@ -9,13 +9,16 @@ $ErrorActionPreference = 'Stop'
 Set-Location (Split-Path -Parent $PSScriptRoot)
 $python = (Resolve-Path '.venv/Scripts/python.exe').Path
 $env:PYTHONPATH = (Get-Location).Path
-$settingsJson = & $python -c 'from app.config import Settings; s=Settings(); print(s.model_dump_json(exclude={"db_password"}))'
-if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-$settings = $settingsJson | ConvertFrom-Json
 switch ($Service) {
-    backend { & $python -m uvicorn app.main:app --host 127.0.0.1 --port $settings.api_port }
+    backend {
+        $apiPort = & $python -c 'from app.config import Settings; print(Settings().api_port)'
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        & $python -m uvicorn app.main:app --host 127.0.0.1 --port $apiPort
+    }
     frontend {
-        & $python -m streamlit run frontend/home.py --server.address 127.0.0.1 --server.port $settings.ui_port --server.headless true --browser.gatherUsageStats false
+        $uiPort = & $python -c 'from app.config import Settings; print(Settings().ui_port)'
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        & $python -m streamlit run frontend/home.py --server.address 127.0.0.1 --server.port $uiPort --server.headless true --browser.gatherUsageStats false
     }
     migrate { & $python -m app.migrate }
     mlflow {
